@@ -2,16 +2,20 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
+
 using Microsoft.ML.OnnxRuntime;
 
 using OpenCvSharp;
+
+using Vision.Desktop.Effects;
 
 namespace Vision.Desktop.Video;
 
 public sealed class FramePipeline : IDisposable
 {
     private readonly Lock _stageLock = new();
-    private readonly FrameComposer _composer = new();
+    private readonly FrameComposer _composer = new(); 
+    public TeleportEffect Teleport { get; } = new();
     private BackgroundCompositor? _compositor;
     private readonly byte[] _output = new byte[OutputFormat.BufferSize];
     private int _busy;
@@ -58,7 +62,7 @@ public sealed class FramePipeline : IDisposable
             if (_compositor is null) return;
             try
             {
-                _compositor.Apply(_output);
+                _compositor.Apply(_output, Teleport);
             }
             catch (Exception ex) when (ex is OnnxRuntimeException or OpenCVException)
             {
@@ -70,7 +74,11 @@ public sealed class FramePipeline : IDisposable
     public void SetBackgroundCompositor(BackgroundCompositor? compositor)
     {
         lock (_stageLock)
+        {
             _compositor = compositor;
+            if (compositor is null)
+                Teleport.Reset();
+        }
     }
     public void Dispose() => _composer.Dispose();
 }

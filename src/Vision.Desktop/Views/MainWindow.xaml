@@ -10,7 +10,9 @@
         MinWidth="620" MinHeight="360"
         Icon="/Assets/appicon.ico"
         Background="#111111">
-
+    <Window.InputBindings>
+        <KeyBinding Key="T" Command="{Binding TeleportCommand}" />
+    </Window.InputBindings>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -26,6 +28,8 @@
                         Command="{Binding MirrorCommand}" />
                 <Button Content="Tła" Style="{StaticResource AccentButton}"
                         Command="{Binding Backgrounds.TogglePanelCommand}" />
+                <Button Content="Teleportacja (T)" Style="{StaticResource AccentButton}"
+                        Command="{Binding TeleportCommand}" />
             </WrapPanel>
         </Border>
 

@@ -97,6 +97,16 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    [RelayCommand]
+    private void Teleport()
+    {
+        if (!Backgrounds.IsActive)
+        {
+            Status = "Wybierz tło w panelu, żeby użyć teleportacji";
+            return;
+        }
+        _pipeline.Teleport.Toggle();
+    }
     private void OnFrameReceived(byte[] jpeg, int deviceRotation)
     {
         Interlocked.Increment(ref _frameCount);
