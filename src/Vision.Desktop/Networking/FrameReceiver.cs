@@ -1,0 +1,64 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+
+using Vision.Protocol.Frames;
+
+namespace Vision.Desktop.Networking;
+
+public sealed class FrameReceiver(int port) : IDisposable
+{
+    private readonly CancellationTokenSource _cts = new();
+    private TcpListener? _listener;
+
+    public event Action<byte[], int>? FrameReceived;
+    public event Action<string>? StatusChanged;
+
+    public void Start()
+    {
+        _listener = new TcpListener(IPAddress.Any, port);
+        _listener.Start();
+        _ = Task.Run(() => AcceptLoopAsync(_cts.Token));
+        StatusChanged?.Invoke($"Czekam na telefon (port {port})");
+    }
+
+    private async Task AcceptLoopAsync(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                using var client = await _listener!.AcceptTcpClientAsync(ct);
+                client.NoDelay = true;
+                StatusChanged?.Invoke($"Połączono z {client.Client.RemoteEndPoint}");
+
+                await ReceiveLoopAsync(client.GetStream(), ct);
+                StatusChanged?.Invoke("Rozłączono, czekam na telefon");
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or SocketException)
+            {
+                StatusChanged?.Invoke("Błąd połączenia: " + ex.Message);
+            }
+        }
+    }
+
+    private async Task ReceiveLoopAsync(Stream stream, CancellationToken ct)
+    {
+        while (await FrameReader.ReadFrameAsync(stream, ct) is { } frame)
+            FrameReceived?.Invoke(frame.Payload, frame.Header.Rotation);
+    }
+
+    public void Dispose()
+    {
+        _cts.Cancel();
+        _listener?.Stop();
+        _cts.Dispose();
+    }
+}
