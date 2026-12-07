@@ -41,5 +41,13 @@
   <ItemGroup>
     <ProjectReference Include="..\Vision.Protocol\Vision.Protocol.csproj" />
   </ItemGroup>
-
+  
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(VISION_KEYSTORE)</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>vision</AndroidSigningKeyAlias>
+    <AndroidSigningStorePass>env:VISION_KEY_PASS</AndroidSigningStorePass>
+    <AndroidSigningKeyPass>env:VISION_KEY_PASS</AndroidSigningKeyPass>
+  </PropertyGroup>
 </Project>
