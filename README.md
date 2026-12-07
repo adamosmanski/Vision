@@ -1,4 +1,8 @@
 # Vision
+[![Downloads](https://img.shields.io/github/downloads/adamosmanski/Vision/total)](https://github.com/adamosmanski/Vision/releases)
+[![Release](https://img.shields.io/github/v/release/adamosmanski/Vision?include_prereleases)](https://github.com/adamosmanski/Vision/releases)
+[![License](https://img.shields.io/github/license/adamosmanski/Vision)](LICENSE)
+
 
 **English** | [Polski](README.pl.md)
 
