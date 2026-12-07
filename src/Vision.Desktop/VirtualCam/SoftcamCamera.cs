@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Vision.Desktop.Video;
+
+namespace Vision.Desktop.VirtualCam;
+
+public sealed class SoftcamCamera : IDisposable
+{
+    private readonly nint _handle;
+    private readonly Lock _lock = new();
+    private bool _disposed;
+
+    public SoftcamCamera()
+    {
+        _handle = SoftcamNative.scCreateCamera(OutputFormat.Width, OutputFormat.Height, OutputFormat.FrameRate);
+        if (_handle == 0)
+            throw new InvalidOperationException("Softcam nie utworzył kamery. Czy inna aplikacja już jej używa?");
+    }
+
+    public void Send(byte[] frame)
+    {
+        lock (_lock)
+        {
+            if (!_disposed)
+                SoftcamNative.scSendFrame(_handle, frame);
+        }
+    }
+
+    public void Dispose()
+    {
+        lock (_lock)
+        {
+            if (_disposed) return;
+            _disposed = true;
+            SoftcamNative.scDeleteCamera(_handle);
+        }
+    }
+}

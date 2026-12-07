@@ -45,5 +45,29 @@
         <Setter Property="Margin" Value="4,0,12,6" />
         <Setter Property="Cursor" Value="Hand" />
     </Style>
+    
+    <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
 
+    <Style x:Key="BackgroundTile" TargetType="ListBoxItem">
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Frame" Background="#262626" BorderBrush="Transparent"
+                        BorderThickness="2" CornerRadius="8" Padding="3">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Frame" Property="BorderBrush" Value="#555555" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>
