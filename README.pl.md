@@ -2,17 +2,17 @@
 
 [English](README.md) | **Polski**
 
-Telefon z Androidem jako kamerka internetowa dla komputera z Windows — z własnym tłem i efektem teleportacji.
+Telefon z Androidem jako kamerka internetowa dla komputera z Windows - z własnym tłem i efektem teleportacji.
 
 Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („DirectShow Softcam”) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
 
 ## Funkcje
 
-- **Telefon jako kamerka** — obraz z przedniego lub tylnego aparatu, wybór rozdzielczości (do 1080p) i jakości obrazu.
-- **Automatyczne łączenie** — telefon sam znajduje komputer w sieci lokalnej, bez wpisywania adresu IP.
-- **Kamera wirtualna** — obraz trafia do każdej aplikacji obsługującej kamery DirectShow.
-- **Własne tło** — zdjęcie albo pętla wideo zamiast prawdziwego tła; wycinanie osoby działa na karcie graficznej (DirectML), a bez niej na procesorze.
-- **Teleportacja** — efekt znikania i pojawiania się w smudze światła (klawisz **T**).
+- **Telefon jako kamerka** - obraz z przedniego lub tylnego aparatu, wybór rozdzielczości (do 1080p) i jakości obrazu.
+- **Automatyczne łączenie** - telefon sam znajduje komputer w sieci lokalnej, bez wpisywania adresu IP.
+- **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow.
+- **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła; wycinanie osoby działa na karcie graficznej (DirectML), a bez niej na procesorze.
+- **Teleportacja** - efekt znikania i pojawiania się w smudze światła (klawisz **T**).
 
 ## Wymagania
 
@@ -28,7 +28,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 ### Komputer
 
 1. Pobierz `Vision-Setup-<wersja>.exe` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases).
-2. Uruchom instalator. Windows może pokazać ostrzeżenie SmartScreen, bo instalator nie jest podpisany certyfikatem — wybierz **Więcej informacji → Uruchom mimo to**.
+2. Uruchom instalator. Windows może pokazać ostrzeżenie SmartScreen, bo instalator nie jest podpisany certyfikatem - wybierz **Więcej informacji → Uruchom mimo to**.
 3. Instalator rejestruje kamerę wirtualną i dodaje reguły zapory dla sieci **prywatnych** (porty TCP 5000 i UDP 5001).
 
 ### Telefon
@@ -55,7 +55,7 @@ Podgląd w oknie pokazuje dokładnie to, co widzą inni.
 **Telefon nie znajduje komputera**
 - Oba urządzenia muszą być w tej samej sieci. Sieci gości w routerach często blokują komunikację między urządzeniami.
 - W Windowsie sieć musi być oznaczona jako **prywatna** (*Ustawienia → Sieć i Internet → właściwości sieci*), bo reguły zapory dotyczą tylko sieci prywatnych.
-- Sprawdź, czy Vision działa na komputerze — pasek statusu pokazuje „Czekam na telefon”.
+- Sprawdź, czy Vision działa na komputerze - pasek statusu pokazuje „Czekam na telefon”.
 
 **Aplikacja nie widzi kamery „DirectShow Softcam”**
 - Zamknij aplikację (np. Discorda także z zasobnika systemowego) i uruchom ją ponownie — lista kamer jest odczytywana przy starcie.
