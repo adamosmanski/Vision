@@ -1,75 +1,79 @@
 # Vision
 
-Telefon z Androidem jako kamerka internetowa dla komputera z Windows — z własnym tłem i efektem teleportacji.
+**English** | [Polski](README.pl.md)
 
-Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („DirectShow Softcam”) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
+Turn your Android phone into a webcam for your Windows PC — with custom backgrounds and a teleportation effect.
 
-## Funkcje
+Vision streams video from your phone's camera over Wi-Fi to your computer, where it appears as a regular webcam ("DirectShow Softcam") in Teams, Zoom, Discord, OBS, or any browser.
 
-- **Telefon jako kamerka** — obraz z przedniego lub tylnego aparatu, wybór rozdzielczości (do 1080p) i jakości obrazu.
-- **Automatyczne łączenie** — telefon sam znajduje komputer w sieci lokalnej, bez wpisywania adresu IP.
-- **Kamera wirtualna** — obraz trafia do każdej aplikacji obsługującej kamery DirectShow.
-- **Własne tło** — zdjęcie albo pętla wideo zamiast prawdziwego tła; wycinanie osoby działa na karcie graficznej (DirectML), a bez niej na procesorze.
-- **Teleportacja** — efekt znikania i pojawiania się w smudze światła (klawisz **T**).
+## Features
 
-## Wymagania
+- **Phone as a webcam** — use the front or rear camera, choose the resolution (up to 1080p) and image quality.
+- **Automatic connection** — your phone automatically discovers your computer on the local network without requiring you to enter an IP address.
+- **Virtual camera** — video is available to any application that supports DirectShow cameras.
+- **Custom backgrounds** — use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML), or on the CPU if no supported GPU is available.
+- **Teleportation** — disappear and reappear in a trail of light (press **T**).
+
+## Requirements
 
 | | Minimum |
 |---|---|
-| Komputer | Windows 10 lub 11, 64-bit |
-| Telefon | Android 6.0 lub nowszy, z aparatem |
-| Sieć | telefon i komputer w tej samej sieci lokalnej (Wi-Fi lub kabel + Wi-Fi) |
-| Własne tło | zalecana karta graficzna z obsługą DirectX 12 |
+| Computer | Windows 10 or 11, 64-bit |
+| Phone | Android 6.0 or later, with a camera |
+| Network | Phone and computer on the same local network (Wi-Fi or Ethernet + Wi-Fi) |
+| Custom backgrounds | A graphics card supporting DirectX 12 is recommended |
 
-## Instalacja
+## Installation
 
-### Komputer
+### Computer
 
-1. Pobierz `Vision-Setup-<wersja>.exe` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases).
-2. Uruchom instalator. Windows może pokazać ostrzeżenie SmartScreen, bo instalator nie jest podpisany certyfikatem — wybierz **Więcej informacji → Uruchom mimo to**.
-3. Instalator rejestruje kamerę wirtualną i dodaje reguły zapory dla sieci **prywatnych** (porty TCP 5000 i UDP 5001).
+1. Download `Vision-Setup-<version>.exe` from the [Releases](https://github.com/adamosmanski/Vision/releases) page.
+2. Run the installer. Windows may display a SmartScreen warning because the installer is not signed with a code-signing certificate — select **More info → Run anyway**.
+3. The installer registers the virtual camera and adds firewall rules for **private** networks (TCP port 5000 and UDP port 5001).
 
-### Telefon
+### Phone
 
-1. Pobierz `Vision-<wersja>.apk` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases) bezpośrednio na telefon.
-2. Otwórz plik i zezwól na instalację z tego źródła, gdy Android o to poprosi.
+1. Download `Vision-<version>.apk` from the [Releases](https://github.com/adamosmanski/Vision/releases) page directly to your phone.
+2. Open the file and allow installation from this source when prompted by Android.
 
-## Użycie
+## Usage
 
-1. Uruchom **Vision** na komputerze.
-2. Uruchom **Vision** na telefonie i dotknij **Połącz z komputerem**. Przy pierwszym połączeniu zezwól na dostęp do aparatu.
-3. W Teams, Zoomie, Discordzie lub innej aplikacji wybierz kamerę **DirectShow Softcam**.
+> The application interface is currently in Polish; English names are given in brackets.
 
-Po stronie komputera:
+1. Launch **Vision** on your computer.
+2. Launch **Vision** on your phone and tap **Połącz z komputerem** (*Connect to computer*). Allow camera access when prompted during the first connection.
+3. In Teams, Zoom, Discord, or another application, select **DirectShow Softcam** as your camera.
 
-- **Obróć o 90°** i **Odbij lustrzanie** zmieniają obraz wysyłany do kamery wirtualnej.
-- **Tła** otwiera panel z tłami. **Dodaj tło…** kopiuje wybrane zdjęcie lub film do biblioteki (`%AppData%\Vision\Backgrounds`). Ostatnio wybrane tło jest zapamiętywane.
-- **Teleportacja (T)** działa, gdy włączone jest tło.
+On the computer:
 
-Podgląd w oknie pokazuje dokładnie to, co widzą inni.
+- **Obróć o 90°** (*Rotate 90°*) and **Odbij lustrzanie** (*Mirror*) modify the video sent to the virtual camera.
+- **Tła** (*Backgrounds*) opens the background selection panel. **Dodaj tło…** (*Add background…*) copies the selected image or video to the library (`%AppData%\Vision\Backgrounds`). The most recently selected background is remembered.
+- **Teleportacja (T)** (*Teleportation*) works when a background is enabled.
 
-## Rozwiązywanie problemów
+The preview window displays exactly what other people see.
 
-**Telefon nie znajduje komputera**
-- Oba urządzenia muszą być w tej samej sieci. Sieci gości w routerach często blokują komunikację między urządzeniami.
-- W Windowsie sieć musi być oznaczona jako **prywatna** (*Ustawienia → Sieć i Internet → właściwości sieci*), bo reguły zapory dotyczą tylko sieci prywatnych.
-- Sprawdź, czy Vision działa na komputerze — pasek statusu pokazuje „Czekam na telefon”.
+## Troubleshooting
 
-**Aplikacja nie widzi kamery „DirectShow Softcam”**
-- Zamknij aplikację (np. Discorda także z zasobnika systemowego) i uruchom ją ponownie — lista kamer jest odczytywana przy starcie.
-- Aplikacje 32-bitowe nie widzą 64-bitowej kamery wirtualnej.
+**Phone cannot find the computer**
+- Both devices must be on the same network. Guest networks on routers often block communication between connected devices.
+- In Windows, the network must be set to **Private** (*Settings → Network & Internet → Network properties*), because the firewall rules apply only to private networks.
+- Make sure Vision is running on your computer — the status bar should display "Czekam na telefon" (*Waiting for phone*).
 
-**Obraz klatkuje**
-- Użyj sieci 5 GHz albo podłącz komputer kablem do routera.
-- Obniż rozdzielczość lub jakość na telefonie.
-- W ustawieniach baterii telefonu wyłącz ograniczenia dla Vision.
+**Application cannot detect the "DirectShow Softcam" camera**
+- Close the application (for example, also exit Discord from the system tray) and launch it again — the camera list is loaded at startup.
+- 32-bit applications cannot detect the 64-bit virtual camera.
 
-**Obraz zamarza po wygaszeniu ekranu telefonu**
-- Android zatrzymuje aparat, gdy aplikacja przechodzi w tło. Vision nie pozwala ekranowi zgasnąć samoczynnie, ale ręczne zablokowanie telefonu przerwie przesyłanie.
+**Video is stuttering**
+- Use a 5 GHz Wi-Fi network or connect your computer to the router via Ethernet.
+- Lower the resolution or image quality on your phone.
+- Disable battery optimization restrictions for Vision in your phone's battery settings.
 
-## Budowanie ze źródeł
+**Video freezes when the phone screen turns off**
+- Android stops the camera when the application moves to the background. Vision prevents the screen from turning off automatically, but manually locking your phone will interrupt streaming.
 
-Wymagane: Visual Studio 2026 z obciążeniami **Programowanie aplikacji klasycznych .NET** i **Programowanie aplikacji wieloplatformowych .NET (MAUI)** oraz zestawem Android SDK. Wersja .NET SDK jest określona w `global.json`.
+## Building from source
+
+Requirements: Visual Studio 2026 with the **.NET desktop development** and **.NET Multi-platform App UI development (MAUI)** workloads, along with the Android SDK. The .NET SDK version is specified in `global.json`.
 
 ```bash
 git clone https://github.com/adamosmanski/Vision.git
@@ -78,39 +82,39 @@ dotnet build Vision.slnx
 dotnet test
 ```
 
-Kamera wirtualna wymaga jednorazowej rejestracji Softcama (jako administrator):
+The virtual camera requires one-time Softcam registration (run as administrator):
 
 ```bash
 regsvr32 third_party\softcam\softcam.dll
 ```
 
-### Struktura repozytorium
+### Repository structure
 
 ```
 src/
-  Vision.Protocol/   protokół wspólny dla telefonu i komputera (klatki, wykrywanie, porty)
-  Vision.Desktop/    aplikacja Windows (WPF, MVVM): odbiór obrazu, kamera wirtualna, tła, efekty
-  Vision.Mobile/     aplikacja Android (.NET MAUI, CameraX): przechwytywanie i wysyłanie obrazu
-tests/               testy jednostkowe
-tools/               narzędzia deweloperskie (np. Vision.TestSender: wysyła obraz testowy bez telefonu)
-third_party/         biblioteki zewnętrzne dołączane do aplikacji
-installer/           skrypt instalatora Windows
-docs/                dokumentacja
+  Vision.Protocol/   shared protocol for phone and computer (frames, discovery, ports)
+  Vision.Desktop/    Windows application (WPF, MVVM): video reception, virtual camera, backgrounds, effects
+  Vision.Mobile/     Android application (.NET MAUI, CameraX): camera capture and video streaming
+tests/               unit tests
+tools/               developer tools (e.g. Vision.TestSender: sends test video without a phone)
+third_party/         third-party libraries bundled with the application
+installer/           Windows installer script
+docs/                documentation
 ```
 
-### Jak to działa
+### How it works
 
 ```
-Telefon (CameraX) → JPEG → TCP :5000 → FrameReceiver → FramePipeline → Softcam → Teams / Zoom / Discord
+Phone (CameraX) → JPEG → TCP :5000 → FrameReceiver → FramePipeline → Softcam → Teams / Zoom / Discord
                                                          │
-                                                         ├ FrameComposer: obrót, odbicie, kadr 1280×720
-                                                         └ BackgroundCompositor: maska osoby (RVM), tło, teleportacja
+                                                         ├ FrameComposer: rotation, mirroring, 1280×720 framing
+                                                         └ BackgroundCompositor: person mask (RVM), background, teleportation
 ```
 
-Telefon znajduje komputer, rozsyłając zapytanie UDP na port 5001; komputer odpowiada numerem portu i swoją nazwą.
+The phone discovers the computer by broadcasting a UDP request on port 5001. The computer responds with its port number and name.
 
-## Licencja
+## License
 
-Vision jest udostępniany na licencji [GNU GPL v3.0](LICENSE).
+Vision is distributed under the [GNU GPL v3.0](LICENSE) license.
 
-Projekt korzysta z bibliotek i modeli innych autorów — szczegóły w [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+The project uses libraries and models created by other authors — see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for details.
