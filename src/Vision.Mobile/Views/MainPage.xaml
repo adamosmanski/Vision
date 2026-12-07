@@ -1,0 +1,102 @@
+﻿
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Vision.Mobile.ViewModels"
+             x:Class="Vision.Mobile.Views.MainPage"
+             x:DataType="vm:MainViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#0E0E12">
+
+    <ContentPage.Resources>
+        <Color x:Key="Accent">#512BD4</Color>
+        <Color x:Key="AccentLight">#8B6CF0</Color>
+        <Color x:Key="Surface">#1A1A22</Color>
+        <Color x:Key="Card">#24242E</Color>
+        <Color x:Key="TextMuted">#9A9AA8</Color>
+
+        <Style x:Key="CardLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CharacterSpacing" Value="0.5" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <Border Margin="12,12,12,8" StrokeThickness="0" BackgroundColor="Black"
+                StrokeShape="RoundRectangle 24">
+            <Grid>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="6">
+                    <Label Text="📷" FontSize="40" HorizontalOptions="Center" />
+                    <Label Text="Podgląd pojawi się po połączeniu"
+                           TextColor="{StaticResource TextMuted}" FontSize="14"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <Grid x:Name="PreviewHost" />
+
+                <Border VerticalOptions="Start" HorizontalOptions="Center"
+                        Margin="16" Padding="14,7" StrokeThickness="0"
+                        BackgroundColor="#B3000000" StrokeShape="RoundRectangle 16">
+                    <Label Text="{Binding Status}" TextColor="White" FontSize="13"
+                           MaxLines="2" LineBreakMode="TailTruncation"
+                           HorizontalTextAlignment="Center" />
+                </Border>
+
+                <Button Text="⇄" Command="{Binding SwitchCameraCommand}"
+                        VerticalOptions="End" HorizontalOptions="End" Margin="16"
+                        WidthRequest="56" HeightRequest="56" CornerRadius="28"
+                        Padding="0" FontSize="22" TextColor="White"
+                        BackgroundColor="#B3000000"
+                        SemanticProperties.Description="Przełącz przednią i tylną kamerę" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" BackgroundColor="{StaticResource Surface}"
+                StrokeThickness="0" Padding="20,18,20,24"
+                StrokeShape="RoundRectangle 28,28,0,0">
+            <VerticalStackLayout Spacing="16">
+
+                <BoxView WidthRequest="40" HeightRequest="4" CornerRadius="2"
+                         Color="#3A3A48" HorizontalOptions="Center" />
+
+                <Button Text="Połącz z komputerem"
+                        Command="{Binding ConnectCommand}"
+                        HeightRequest="54" CornerRadius="27"
+                        FontSize="16" FontAttributes="Bold"
+                        TextColor="White" BackgroundColor="{StaticResource Accent}" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Border BackgroundColor="{StaticResource Card}" StrokeThickness="0"
+                            Padding="14,12" StrokeShape="RoundRectangle 18">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="ROZDZIELCZOŚĆ" Style="{StaticResource CardLabel}" />
+                            <Picker ItemsSource="{Binding Resolutions}"
+                                    SelectedItem="{Binding SelectedResolution}"
+                                    TextColor="White" FontSize="16" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1" BackgroundColor="{StaticResource Card}" StrokeThickness="0"
+                            Padding="14,12" StrokeShape="RoundRectangle 18">
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="JAKOŚĆ" Style="{StaticResource CardLabel}" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding JpegQuality, StringFormat='{0:F0}'}"
+                                       TextColor="{StaticResource AccentLight}"
+                                       FontSize="13" FontAttributes="Bold" />
+                            </Grid>
+                            <Slider Minimum="30" Maximum="95"
+                                    Value="{Binding JpegQuality}"
+                                    MinimumTrackColor="{StaticResource Accent}"
+                                    MaximumTrackColor="#3A3A48"
+                                    ThumbColor="{StaticResource AccentLight}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
