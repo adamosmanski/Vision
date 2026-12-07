@@ -2,20 +2,26 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
+using Microsoft.ML.OnnxRuntime;
+
+using OpenCvSharp;
 
 namespace Vision.Desktop.Video;
 
 public sealed class FramePipeline : IDisposable
 {
+    private readonly Lock _stageLock = new();
     private readonly FrameComposer _composer = new();
+    private BackgroundCompositor? _compositor;
     private readonly byte[] _output = new byte[OutputFormat.BufferSize];
     private int _busy;
     private int _userRotation;
     private volatile bool _mirror;
-
+    public double ProcessingMs { get; private set; }
+    public double MattingMs => _compositor?.MattingMs ?? 0;
     public event Action<byte[]>? FrameReady;
 
-    public double ProcessingMs { get; private set; }
+    public event Action<string>? StageFailed;
 
     public void RotateClockwise() => Interlocked.Exchange(ref _userRotation, (_userRotation + 90) % 360);
 
@@ -34,6 +40,7 @@ public sealed class FramePipeline : IDisposable
 
                 if (_composer.Compose(jpeg, rotation, _mirror, _output))
                 {
+                    ApplyBackground();
                     ProcessingMs = ProcessingMs * 0.9 + Stopwatch.GetElapsedTime(started).TotalMilliseconds * 0.1;
                     FrameReady?.Invoke(_output);
                 }
@@ -44,6 +51,26 @@ public sealed class FramePipeline : IDisposable
             }
         });
     }
-
+    private void ApplyBackground()
+    {
+        lock (_stageLock)
+        {
+            if (_compositor is null) return;
+            try
+            {
+                _compositor.Apply(_output);
+            }
+            catch (Exception ex) when (ex is OnnxRuntimeException or OpenCVException)
+            {
+                _compositor = null;
+                StageFailed?.Invoke("Podmiana tła przerwana: " + ex.Message);
+            }
+        }
+    }
+    public void SetBackgroundCompositor(BackgroundCompositor? compositor)
+    {
+        lock (_stageLock)
+            _compositor = compositor;
+    }
     public void Dispose() => _composer.Dispose();
 }
