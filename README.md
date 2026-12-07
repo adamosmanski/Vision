@@ -6,17 +6,17 @@
 
 **English** | [Polski](README.pl.md)
 
-Turn your Android phone into a webcam for your Windows PC — with custom backgrounds and a teleportation effect.
+Turn your Android phone into a webcam for your Windows PC - with custom backgrounds and a teleportation effect.
 
 Vision streams video from your phone's camera over Wi-Fi to your computer, where it appears as a regular webcam ("DirectShow Softcam") in Teams, Zoom, Discord, OBS, or any browser.
 
 ## Features
 
-- **Phone as a webcam** — use the front or rear camera, choose the resolution (up to 1080p) and image quality.
-- **Automatic connection** — your phone automatically discovers your computer on the local network without requiring you to enter an IP address.
-- **Virtual camera** — video is available to any application that supports DirectShow cameras.
-- **Custom backgrounds** — use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML), or on the CPU if no supported GPU is available.
-- **Teleportation** — disappear and reappear in a trail of light (press **T**).
+- **Phone as a webcam** - use the front or rear camera, choose the resolution (up to 1080p) and image quality.
+- **Automatic connection** - your phone automatically discovers your computer on the local network without requiring you to enter an IP address.
+- **Virtual camera** - video is available to any application that supports DirectShow cameras.
+- **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML), or on the CPU if no supported GPU is available.
+- **Teleportation** - disappear and reappear in a trail of light (press **T**).
 
 ## Requirements
 
