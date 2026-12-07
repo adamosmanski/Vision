@@ -6,6 +6,7 @@
     <AssemblyName>Vision</AssemblyName>
     <RootNamespace>Vision.Desktop</RootNamespace>
     <ApplicationIcon>Assets\appicon.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="Assets\appicon.ico" />
@@ -13,6 +14,8 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="OpenCvSharp4" Version="4.14.0.20261127" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.14.0.20261127" />
   </ItemGroup>
 
   <ItemGroup>
@@ -24,6 +27,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
-
+  
+<ItemGroup>
+  <None Include="..\..\third_party\softcam\softcam.dll" Link="softcam.dll">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+  </None>
+</ItemGroup> 
+  
 
 </Project>
