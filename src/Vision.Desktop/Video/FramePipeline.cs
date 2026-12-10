@@ -7,7 +7,7 @@ using Microsoft.ML.OnnxRuntime;
 
 using OpenCvSharp;
 
-using Vision.Desktop.Effects;
+using Vision.Desktop.Effects.Teleport;
 
 namespace Vision.Desktop.Video;
 

@@ -4,7 +4,6 @@ using System.Runtime.InteropServices;
 using OpenCvSharp;
 using Vision.Desktop.Video;
 
-
 namespace Vision.Desktop.Backgrounds;
 
 public sealed class VideoBackground : IBackgroundSource

@@ -98,13 +98,14 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     }
 
     [RelayCommand]
-    private void Teleport()
+    private async Task TeleportAsync()
     {
-        if (!Backgrounds.IsActive)
-        {
-            Status = "Wybierz tło w panelu, żeby użyć teleportacji";
-            return;
-        }
+        if (!await Backgrounds.EnsureTeleportReadyAsync()) return;
+
+        // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
+        // if (Backgrounds.SelectedItem is not { IsNone: false } && !Backgrounds.HasCleanPlate)
+        //     Status = "Wskazówka: najpierw „Zapamiętaj tło” (Z) – wtedy znikniesz bez śladu";
+
         _pipeline.Teleport.Toggle();
     }
     private void OnFrameReceived(byte[] jpeg, int deviceRotation)

@@ -12,6 +12,8 @@
         Background="#111111">
     <Window.InputBindings>
         <KeyBinding Key="T" Command="{Binding TeleportCommand}" />
+        <!-- TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości. -->
+        <!-- <KeyBinding Key="Z" Command="{Binding Backgrounds.CaptureBackgroundCommand}" /> -->
     </Window.InputBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -28,6 +30,12 @@
                         Command="{Binding MirrorCommand}" />
                 <Button Content="Tła" Style="{StaticResource AccentButton}"
                         Command="{Binding Backgrounds.TogglePanelCommand}" />
+                <!-- TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości. -->
+                <!--
+                <Button Content="Zapamiętaj tło (Z)" Style="{StaticResource AccentButton}"
+                        Command="{Binding Backgrounds.CaptureBackgroundCommand}"
+                        ToolTip="Po 3 s robi zdjęcie pustej sceny – wyjdź wtedy z kadru" />
+                -->
                 <Button Content="Teleportacja (T)" Style="{StaticResource AccentButton}"
                         Command="{Binding TeleportCommand}" />
             </WrapPanel>
