@@ -29,6 +29,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private readonly WriteableBitmap _previewBitmap = new(OutputFormat.Width, OutputFormat.Height, 96, 96, PixelFormats.Bgr24, null);
     private readonly byte[] _previewBuffer = new byte[OutputFormat.BufferSize];
+    private readonly byte[] _blankFrame = new byte[OutputFormat.BufferSize];
 
     private SoftcamCamera? _virtualCamera;
     private int _previewPending;
@@ -39,6 +40,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private LocalCamera? _camera;
     private volatile VideoSourceItem _source = VideoSourceItem.Phone;
     private string _phoneStatus = string.Empty;
+    private volatile bool _outputEnabled;
+    private volatile bool _phoneConnected;
+    private volatile bool _cameraRunning;
     private Func<string> _virtualCameraText = () => string.Empty;
 
     public SourcesViewModel Sources { get; }
@@ -77,6 +81,18 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             Status = message;
         });
         _receiver.FrameReceived += OnFrameReceived;
+        _receiver.Connected += () =>
+        {
+            _phoneConnected = true;
+            NotifySourceState();
+        };
+        _receiver.Disconnected += () =>
+        {
+            _phoneConnected = false;
+            NotifySourceState();
+            if (_source.IsPhone)
+                ClearOutput();
+        };
         _receiver.StatusChanged += s => _dispatcher.BeginInvoke(() =>
         {
             _phoneStatus = s;
@@ -84,7 +100,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 Status = s;
         });
         _pipeline.FrameReady += OnFrameComposed;
-        _statsTimer.Tick += (_, _) => UpdateStats();
+        _statsTimer.Tick += (_, _) =>
+        {
+            UpdateStats();
+            UpdateVirtualCameraUsage();
+        };
         Loc.LanguageChanged += OnLanguageChanged;
     }
 
@@ -102,6 +122,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     [ObservableProperty]
     public partial bool IsVirtualCameraActive { get; set; }
+
+    /// <summary>Czy kamerę wirtualną używa teraz jakaś aplikacja (Teams, Zoom, Discord...).</summary>
+    [ObservableProperty]
+    public partial bool IsVirtualCameraInUse { get; set; }
 
     public string? ActivePanel
     {
@@ -285,7 +309,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         try
         {
             _virtualCamera = new SoftcamCamera();
-            _virtualCameraText = () => Loc.T("VirtualCam.Active");
+            _virtualCameraText = () => Loc.T(IsVirtualCameraInUse ? "VirtualCam.InUse" : "VirtualCam.Active");
             IsVirtualCameraActive = true;
         }
         catch (DllNotFoundException)
@@ -334,6 +358,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             _source = item;
             await StopCameraAsync();
+            NotifySourceState();
+            ClearOutput();
             _pipeline.ResetRotation();
             _pipeline.SetMirror(DefaultMirror(item));
 
@@ -346,12 +372,20 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             Status = Loc.T("Camera.Starting", item.Name);
             var camera = new LocalCamera();
             camera.FrameArrived += OnCameraFrame;
-            camera.Failed += message => _dispatcher.BeginInvoke(() => Status = Loc.T("Camera.Stopped", message));
+            camera.Failed += message =>
+            {
+                _cameraRunning = false;
+                NotifySourceState();
+                ClearOutput();
+                _dispatcher.BeginInvoke(() => Status = Loc.T("Camera.Stopped", message));
+            };
 
             try
             {
                 await camera.StartAsync(item.Id);
                 _camera = camera;
+                _cameraRunning = true;
+                NotifySourceState();
                 Status = Loc.T("Camera.Active", item.Name);
             }
             catch (Exception ex)
@@ -371,6 +405,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         if (_camera is null) return;
 
+        _cameraRunning = false;
         _camera.FrameArrived -= OnCameraFrame;
         await _camera.DisposeAsync();
         _camera = null;
@@ -378,6 +413,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void OnCameraFrame(byte[] bgra, int width, int height)
     {
+        _outputEnabled = true;
         Interlocked.Increment(ref _frameCount);
         _pipeline.SubmitRaw(bgra, width, height);
     }
@@ -386,6 +422,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         if (!_source.IsPhone) return;
 
+        _outputEnabled = true;
         Interlocked.Increment(ref _frameCount);
         Interlocked.Add(ref _byteCount, jpeg.Length);
         _pipeline.Submit(jpeg, deviceRotation);
@@ -393,6 +430,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void OnFrameComposed(byte[] frame)
     {
+        // Klatka, która dokończyła się już po rozłączeniu, nie może przywrócić starego obrazu.
+        if (!_outputEnabled) return;
+
         _virtualCamera?.Send(frame);
 
         if (Interlocked.Exchange(ref _previewPending, 1) == 1) return;
@@ -400,11 +440,51 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Buffer.BlockCopy(frame, 0, _previewBuffer, 0, OutputFormat.BufferSize);
         _dispatcher.BeginInvoke(() =>
         {
-            _previewBitmap.WritePixels(
-                new Int32Rect(0, 0, OutputFormat.Width, OutputFormat.Height),
-                _previewBuffer, OutputFormat.Stride, 0);
+            if (_outputEnabled)
+            {
+                _previewBitmap.WritePixels(
+                    new Int32Rect(0, 0, OutputFormat.Width, OutputFormat.Height),
+                    _previewBuffer, OutputFormat.Stride, 0);
+            }
             Interlocked.Exchange(ref _previewPending, 0);
         });
+    }
+
+    /// <summary>Czy wybrane źródło (telefon lub kamera komputera) jest teraz połączone – kropka na pasku stanu.</summary>
+    public bool IsSourceConnected => _source.IsPhone ? _phoneConnected : _cameraRunning;
+
+    private void NotifySourceState() =>
+        _dispatcher.BeginInvoke(() => OnPropertyChanged(nameof(IsSourceConnected)));
+
+    // Po rozłączeniu źródła: czarny podgląd (jak przed połączeniem) i czarny obraz w kamerze wirtualnej
+    // zamiast ostatniej zamrożonej klatki.
+    private void ClearOutput()
+    {
+        _outputEnabled = false;
+        _virtualCamera?.Send(_blankFrame);
+        _dispatcher.BeginInvoke(() => _previewBitmap.WritePixels(
+            new Int32Rect(0, 0, OutputFormat.Width, OutputFormat.Height),
+            _blankFrame, OutputFormat.Stride, 0));
+    }
+
+    private void UpdateVirtualCameraUsage()
+    {
+        if (_virtualCamera is null) return;
+
+        bool inUse;
+        try
+        {
+            inUse = _virtualCamera.IsConnected;
+        }
+        catch (EntryPointNotFoundException)
+        {
+            // Starsza wersja softcam.dll bez scIsConnected – zostaje sam stan „gotowa”.
+            return;
+        }
+
+        if (inUse == IsVirtualCameraInUse) return;
+        IsVirtualCameraInUse = inUse;
+        VirtualCameraStatus = _virtualCameraText();
     }
 
     private void UpdateStats()

@@ -10,7 +10,8 @@
   <data name="Startup.Failed" xml:space="preserve"><value>Impossibile modificare l'avvio automatico: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Scheda grafica (consigliato)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processore (CPU)</value></data>
-  <data name="VirtualCam.Active" xml:space="preserve"><value>Fotocamera virtuale attiva</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>Fotocamera virtuale pronta</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>Fotocamera virtuale in uso</value></data>
   <data name="VirtualCam.Missing" xml:space="preserve"><value>Fotocamera virtuale mancante (softcam.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Fotocamera virtuale: {0}</value></data>
   <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam non è riuscito a creare la fotocamera. È già usata da un'altra app?</value></data>

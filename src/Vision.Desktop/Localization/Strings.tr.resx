@@ -10,7 +10,8 @@
   <data name="Startup.Failed" xml:space="preserve"><value>Otomatik başlatma değiştirilemedi: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Ekran kartı (önerilen)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>İşlemci (CPU)</value></data>
-  <data name="VirtualCam.Active" xml:space="preserve"><value>Sanal kamera etkin</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>Sanal kamera hazır</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>Sanal kamera kullanımda</value></data>
   <data name="VirtualCam.Missing" xml:space="preserve"><value>Sanal kamera bulunamadı (softcam.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Sanal kamera: {0}</value></data>
   <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam kamerayı oluşturamadı. Başka bir uygulama zaten kullanıyor olabilir mi?</value></data>

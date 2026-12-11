@@ -10,7 +10,8 @@
   <data name="Startup.Failed" xml:space="preserve"><value>Couldn't change the startup setting: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Graphics card (recommended)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processor (CPU)</value></data>
-  <data name="VirtualCam.Active" xml:space="preserve"><value>Virtual camera active</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>Virtual camera ready</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>Virtual camera in use</value></data>
   <data name="VirtualCam.Missing" xml:space="preserve"><value>Virtual camera missing (softcam.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Virtual camera: {0}</value></data>
   <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam couldn't create the camera. Is another app already using it?</value></data>

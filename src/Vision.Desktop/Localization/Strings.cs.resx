@@ -10,7 +10,8 @@
   <data name="Startup.Failed" xml:space="preserve"><value>Automatické spuštění nelze změnit: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Grafická karta (doporučeno)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
-  <data name="VirtualCam.Active" xml:space="preserve"><value>Virtuální kamera je aktivní</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>Virtuální kamera připravena</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>Virtuální kamera se používá</value></data>
   <data name="VirtualCam.Missing" xml:space="preserve"><value>Chybí virtuální kamera (softcam.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Virtuální kamera: {0}</value></data>
   <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nedokázal vytvořit kameru. Nepoužívá ji už jiná aplikace?</value></data>

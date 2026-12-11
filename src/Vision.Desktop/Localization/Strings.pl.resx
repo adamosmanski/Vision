@@ -10,7 +10,8 @@
   <data name="Startup.Failed" xml:space="preserve"><value>Nie udało się zmienić autostartu: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Karta graficzna (zalecane)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor</value></data>
-  <data name="VirtualCam.Active" xml:space="preserve"><value>Kamera wirtualna aktywna</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>Kamera wirtualna gotowa</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>Kamera wirtualna w użyciu</value></data>
   <data name="VirtualCam.Missing" xml:space="preserve"><value>Brak kamery wirtualnej (softcam.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Kamera wirtualna: {0}</value></data>
   <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nie utworzył kamery. Czy inna aplikacja już jej używa?</value></data>

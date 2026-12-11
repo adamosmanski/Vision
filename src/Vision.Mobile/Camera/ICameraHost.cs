@@ -7,6 +7,7 @@ namespace Vision.Mobile.Camera;
 public interface ICameraHost
 {
     Task<bool> StartCameraAsync();
+    void StopCamera();
     void SwitchCamera();
     void ApplyCameraSettings();
 }

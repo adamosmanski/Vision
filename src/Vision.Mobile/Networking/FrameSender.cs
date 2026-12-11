@@ -51,7 +51,7 @@ public sealed class FrameSender : IDisposable
         catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException)
         {
             Dispose();
-            Disconnected?.Invoke("Połączenie przerwane: " + ex.Message);
+            Disconnected?.Invoke(ex.Message);
         }
         finally
         {

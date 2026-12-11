@@ -17,6 +17,8 @@ public sealed class FrameReceiver(int port) : IDisposable
 
     public event Action<byte[], int>? FrameReceived;
     public event Action<string>? StatusChanged;
+    public event Action? Connected;
+    public event Action? Disconnected;
 
     public void Start()
     {
@@ -35,9 +37,17 @@ public sealed class FrameReceiver(int port) : IDisposable
                 using var client = await _listener!.AcceptTcpClientAsync(ct);
                 client.NoDelay = true;
                 StatusChanged?.Invoke(Loc.T("Phone.Connected", client.Client.RemoteEndPoint));
+                Connected?.Invoke();
 
-                await ReceiveLoopAsync(client.GetStream(), ct);
-                StatusChanged?.Invoke(Loc.T("Phone.Disconnected"));
+                try
+                {
+                    await ReceiveLoopAsync(client.GetStream(), ct);
+                    StatusChanged?.Invoke(Loc.T("Phone.Disconnected"));
+                }
+                finally
+                {
+                    Disconnected?.Invoke();
+                }
             }
             catch (OperationCanceledException)
             {

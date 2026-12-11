@@ -10,7 +10,8 @@
   <data name="Startup.Failed" xml:space="preserve"><value>Não foi possível alterar a inicialização automática: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Placa de vídeo (recomendado)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processador (CPU)</value></data>
-  <data name="VirtualCam.Active" xml:space="preserve"><value>Câmera virtual ativa</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>Câmera virtual pronta</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>Câmera virtual em uso</value></data>
   <data name="VirtualCam.Missing" xml:space="preserve"><value>Câmera virtual ausente (softcam.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Câmera virtual: {0}</value></data>
   <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>O Softcam não conseguiu criar a câmera. Outro aplicativo já a está usando?</value></data>

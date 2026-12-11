@@ -18,6 +18,7 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
     private Preview? _preview;
     private ImageAnalysis? _analysis;
     private readonly IExecutorService _analysisExecutor = Executors.NewSingleThreadExecutor()!;
+    private bool _disconnected;
 
     public CameraPreviewHandler() : base(ViewHandler.ViewMapper) { }
 
@@ -35,6 +36,8 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         future.AddListener(new Java.Lang.Runnable(() =>
         {
+            if (_disconnected) return;
+
             _provider = future.Get()!.JavaCast<ProcessCameraProvider>()!;
 
             _preview = new Preview.Builder().Build()!.JavaCast<Preview>()!;
@@ -68,7 +71,7 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
     private void Bind()
     {
-        if (_provider is null || _preview is null) return;
+        if (_disconnected || _provider is null || _preview is null || VirtualView is null) return;
 
         var selector = VirtualView.UseFrontCamera
             ? CameraSelector.DefaultFrontCamera!
@@ -83,8 +86,12 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
     protected override void DisconnectHandler(PreviewView platformView)
     {
+        // Zwalnia aparat: po rozłączeniu telefon przestaje go używać.
+        _disconnected = true;
         VirtualView.RebindRequested -= Bind;
         _provider?.UnbindAll();
+        _analysis?.ClearAnalyzer();
+        _analysisExecutor.Shutdown();
         base.DisconnectHandler(platformView);
     }
 }
