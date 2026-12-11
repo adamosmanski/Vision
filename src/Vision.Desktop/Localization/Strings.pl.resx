@@ -49,19 +49,19 @@
   <data name="Backgrounds.VideoOpenFailed" xml:space="preserve"><value>Nie można otworzyć wideo: {0}</value></data>
   <data name="Backgrounds.ImageReadFailed" xml:space="preserve"><value>Nie można odczytać obrazu: {0}</value></data>
   <data name="Pipeline.BackgroundFailed" xml:space="preserve"><value>Podmiana tła przerwana: {0}</value></data>
-  <data name="Style.Blink" xml:space="preserve"><value>Mrugnięcie</value></data>
-  <data name="Style.Crows" xml:space="preserve"><value>Kruki</value></data>
-  <data name="Style.Beam" xml:space="preserve"><value>Promień światła</value></data>
-  <data name="Style.Substitution" xml:space="preserve"><value>Zamiana</value></data>
-  <data name="Style.Vortex" xml:space="preserve"><value>Wir</value></data>
-  <data name="Style.SmokeBurst" xml:space="preserve"><value>Kłąb dymu</value></data>
-  <data name="Style.Flash" xml:space="preserve"><value>Żółty błysk</value></data>
-  <data name="Style.Portal" xml:space="preserve"><value>Portal z iskier</value></data>
-  <data name="Style.Leaves" xml:space="preserve"><value>Liście</value></data>
-  <data name="Style.Apparition" xml:space="preserve"><value>Aportacja</value></data>
-  <data name="Style.Lightning" xml:space="preserve"><value>Piorun</value></data>
-  <data name="Style.Speed" xml:space="preserve"><value>Prędkość</value></data>
-  <data name="Style.Rain" xml:space="preserve"><value>Cyfrowy deszcz</value></data>
+  <data name="Style.Blink" xml:space="preserve"><value>Instant Transmission</value></data>
+  <data name="Style.Crows" xml:space="preserve"><value>Karasu Bunshin</value></data>
+  <data name="Style.Beam" xml:space="preserve"><value>Ranger Teleport</value></data>
+  <data name="Style.Substitution" xml:space="preserve"><value>Kawarimi no Jutsu</value></data>
+  <data name="Style.Vortex" xml:space="preserve"><value>Kamui</value></data>
+  <data name="Style.SmokeBurst" xml:space="preserve"><value>BAMF!</value></data>
+  <data name="Style.Flash" xml:space="preserve"><value>Hiraishin no Jutsu</value></data>
+  <data name="Style.Portal" xml:space="preserve"><value>Sling Ring</value></data>
+  <data name="Style.Leaves" xml:space="preserve"><value>Shunshin no Jutsu</value></data>
+  <data name="Style.Apparition" xml:space="preserve"><value>Apparition</value></data>
+  <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
+  <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
+  <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
   <data name="Color.Red" xml:space="preserve"><value>Czerwony</value></data>
   <data name="Color.Blue" xml:space="preserve"><value>Niebieski</value></data>
   <data name="Color.Green" xml:space="preserve"><value>Zielony</value></data>
@@ -81,6 +81,7 @@
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleportacja (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Dodaj tło...</value></data>
   <data name="Ui.TeleportInfo" xml:space="preserve"><value>Działa z własnym tłem. Skrót klawiszowy: T.</value></data>
+  <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspiracja: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Kolor promienia</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projekt na GitHubie</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Kamera wirtualna</value></data>

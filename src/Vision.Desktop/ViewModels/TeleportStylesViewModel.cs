@@ -12,8 +12,28 @@ namespace Vision.Desktop.ViewModels;
 
 public sealed class TeleportStyleItem(ITeleportStyle style) : LocalizedText(() => style.Name)
 {
+    // Skąd pochodzi pomysł na efekt – nazwy serii się nie tłumaczy.
+    private static readonly Dictionary<string, string> Inspirations = new()
+    {
+        ["blink"] = "Dragon Ball Z",
+        ["crows"] = "Naruto",
+        ["beam"] = "Power Rangers",
+        ["substitution"] = "Naruto",
+        ["vortex"] = "Naruto",
+        ["bamf"] = "X-Men",
+        ["flash"] = "Naruto",
+        ["portal"] = "Doctor Strange",
+        ["leaves"] = "Naruto",
+        ["apparition"] = "Harry Potter",
+        ["lightning"] = "Thor",
+        ["speed"] = "The Flash",
+        ["rain"] = "The Matrix",
+    };
+
     public string Id => style.Id;
     public string Glyph => style.Glyph;
+    public string Inspiration => Inspirations.GetValueOrDefault(style.Id, string.Empty);
+    public string Tooltip => string.IsNullOrEmpty(Inspiration) ? Name : $"{Name}\n{Loc.T("Ui.InspiredBy", Inspiration)}";
 }
 
 public sealed class TeleportColorItem(BeamColor color, Brush brush) : LocalizedText(() => color.Name)

@@ -49,19 +49,19 @@
   <data name="Backgrounds.VideoOpenFailed" xml:space="preserve"><value>動画を開けません: {0}</value></data>
   <data name="Backgrounds.ImageReadFailed" xml:space="preserve"><value>画像を読み込めません: {0}</value></data>
   <data name="Pipeline.BackgroundFailed" xml:space="preserve"><value>背景の置き換えを停止しました: {0}</value></data>
-  <data name="Style.Blink" xml:space="preserve"><value>瞬き</value></data>
-  <data name="Style.Crows" xml:space="preserve"><value>カラス</value></data>
-  <data name="Style.Beam" xml:space="preserve"><value>光の柱</value></data>
-  <data name="Style.Substitution" xml:space="preserve"><value>変わり身</value></data>
-  <data name="Style.Vortex" xml:space="preserve"><value>渦</value></data>
-  <data name="Style.SmokeBurst" xml:space="preserve"><value>煙玉</value></data>
-  <data name="Style.Flash" xml:space="preserve"><value>黄色い閃光</value></data>
-  <data name="Style.Portal" xml:space="preserve"><value>火花のポータル</value></data>
-  <data name="Style.Leaves" xml:space="preserve"><value>木の葉</value></data>
+  <data name="Style.Blink" xml:space="preserve"><value>瞬間移動</value></data>
+  <data name="Style.Crows" xml:space="preserve"><value>烏分身</value></data>
+  <data name="Style.Beam" xml:space="preserve"><value>Ranger Teleport</value></data>
+  <data name="Style.Substitution" xml:space="preserve"><value>変わり身の術</value></data>
+  <data name="Style.Vortex" xml:space="preserve"><value>神威</value></data>
+  <data name="Style.SmokeBurst" xml:space="preserve"><value>BAMF!</value></data>
+  <data name="Style.Flash" xml:space="preserve"><value>飛雷神の術</value></data>
+  <data name="Style.Portal" xml:space="preserve"><value>Sling Ring</value></data>
+  <data name="Style.Leaves" xml:space="preserve"><value>瞬身の術</value></data>
   <data name="Style.Apparition" xml:space="preserve"><value>姿くらまし</value></data>
-  <data name="Style.Lightning" xml:space="preserve"><value>雷</value></data>
-  <data name="Style.Speed" xml:space="preserve"><value>スピード</value></data>
-  <data name="Style.Rain" xml:space="preserve"><value>デジタルレイン</value></data>
+  <data name="Style.Lightning" xml:space="preserve"><value>ムジョルニア</value></data>
+  <data name="Style.Speed" xml:space="preserve"><value>スピードフォース</value></data>
+  <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
   <data name="Color.Red" xml:space="preserve"><value>赤</value></data>
   <data name="Color.Blue" xml:space="preserve"><value>青</value></data>
   <data name="Color.Green" xml:space="preserve"><value>緑</value></data>
@@ -81,6 +81,7 @@
   <data name="Ui.TeleportButton" xml:space="preserve"><value>テレポート (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>背景を追加...</value></data>
   <data name="Ui.TeleportInfo" xml:space="preserve"><value>カスタム背景で動作します。ショートカット: T</value></data>
+  <data name="Ui.InspiredBy" xml:space="preserve"><value>元ネタ: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光の色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub のプロジェクト</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>仮想カメラ</value></data>

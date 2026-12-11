@@ -49,19 +49,19 @@
   <data name="Backgrounds.VideoOpenFailed" xml:space="preserve"><value>无法打开视频: {0}</value></data>
   <data name="Backgrounds.ImageReadFailed" xml:space="preserve"><value>无法读取图片: {0}</value></data>
   <data name="Pipeline.BackgroundFailed" xml:space="preserve"><value>背景替换已停止: {0}</value></data>
-  <data name="Style.Blink" xml:space="preserve"><value>眨眼</value></data>
-  <data name="Style.Crows" xml:space="preserve"><value>乌鸦</value></data>
-  <data name="Style.Beam" xml:space="preserve"><value>光束</value></data>
+  <data name="Style.Blink" xml:space="preserve"><value>瞬间移动</value></data>
+  <data name="Style.Crows" xml:space="preserve"><value>乌鸦分身</value></data>
+  <data name="Style.Beam" xml:space="preserve"><value>Ranger Teleport</value></data>
   <data name="Style.Substitution" xml:space="preserve"><value>替身术</value></data>
-  <data name="Style.Vortex" xml:space="preserve"><value>漩涡</value></data>
-  <data name="Style.SmokeBurst" xml:space="preserve"><value>烟雾</value></data>
-  <data name="Style.Flash" xml:space="preserve"><value>黄色闪光</value></data>
-  <data name="Style.Portal" xml:space="preserve"><value>火花传送门</value></data>
-  <data name="Style.Leaves" xml:space="preserve"><value>落叶</value></data>
+  <data name="Style.Vortex" xml:space="preserve"><value>神威</value></data>
+  <data name="Style.SmokeBurst" xml:space="preserve"><value>BAMF!</value></data>
+  <data name="Style.Flash" xml:space="preserve"><value>飞雷神之术</value></data>
+  <data name="Style.Portal" xml:space="preserve"><value>Sling Ring</value></data>
+  <data name="Style.Leaves" xml:space="preserve"><value>瞬身之术</value></data>
   <data name="Style.Apparition" xml:space="preserve"><value>幻影显形</value></data>
-  <data name="Style.Lightning" xml:space="preserve"><value>雷电</value></data>
-  <data name="Style.Speed" xml:space="preserve"><value>极速</value></data>
-  <data name="Style.Rain" xml:space="preserve"><value>数字雨</value></data>
+  <data name="Style.Lightning" xml:space="preserve"><value>雷神之锤</value></data>
+  <data name="Style.Speed" xml:space="preserve"><value>神速力</value></data>
+  <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
   <data name="Color.Red" xml:space="preserve"><value>红色</value></data>
   <data name="Color.Blue" xml:space="preserve"><value>蓝色</value></data>
   <data name="Color.Green" xml:space="preserve"><value>绿色</value></data>
@@ -81,6 +81,7 @@
   <data name="Ui.TeleportButton" xml:space="preserve"><value>传送 (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>添加背景...</value></data>
   <data name="Ui.TeleportInfo" xml:space="preserve"><value>需配合自定义背景使用。快捷键: T。</value></data>
+  <data name="Ui.InspiredBy" xml:space="preserve"><value>灵感来源: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光束颜色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub 项目</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>虚拟摄像头</value></data>
