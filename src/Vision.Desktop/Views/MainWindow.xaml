@@ -311,12 +311,17 @@
 
                         <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,1,0,0"
                                 Padding="0,8,0,0" Margin="0,8,0,0">
-                            <DockPanel>
-                                <Button DockPanel.Dock="Right" Content="&#xE8A7;" Style="{StaticResource IconButton}"
-                                        ToolTip="{loc:T Ui.GitHub}" Command="{Binding OpenRepositoryCommand}" />
-                                <TextBlock Text="{Binding AppVersion}" Foreground="{StaticResource MutedTextBrush}"
-                                           FontSize="12" VerticalAlignment="Center" Margin="4,0,0,0" />
-                            </DockPanel>
+                            <StackPanel>
+                                <Button Content="{loc:T Ui.Support}" ToolTip="{loc:T Ui.SupportHint}"
+                                        Style="{StaticResource SecondaryButton}" Margin="4,0,4,8"
+                                        Command="{Binding OpenSupportCommand}" />
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="&#xE8A7;" Style="{StaticResource IconButton}"
+                                            ToolTip="{loc:T Ui.GitHub}" Command="{Binding OpenRepositoryCommand}" />
+                                    <TextBlock Text="{Binding AppVersion}" Foreground="{StaticResource MutedTextBrush}"
+                                               FontSize="12" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                </DockPanel>
+                            </StackPanel>
                         </Border>
 
                         <ScrollViewer VerticalScrollBarVisibility="Auto">

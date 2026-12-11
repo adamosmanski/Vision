@@ -140,6 +140,12 @@ Telefon (CameraX) → JPEG → TCP :5000 → FrameReceiver → FramePipeline →
 
 Telefon znajduje komputer, rozsyłając zapytanie UDP na port 5001; komputer odpowiada numerem portu i swoją nazwą.
 
+## Wsparcie
+
+Vision jest darmowy i ma otwarty kod. Jeśli Ci się przydaje, możesz postawić mi kawę:
+
+<a href="https://buycoffee.to/laos144" target="_blank"><img src="https://buycoffee.to/static/img/share/share-button-primary--pl.png" width="234" alt="Postaw kawę dla Laos144 na buycoffee.to"></a>
+
 ## Licencja
 
 Vision jest udostępniany na licencji [GNU GPL v3.0](LICENSE).

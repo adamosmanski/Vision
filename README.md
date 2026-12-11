@@ -2,6 +2,7 @@
 [![Downloads](https://img.shields.io/github/downloads/adamosmanski/Vision/total)](https://github.com/adamosmanski/Vision/releases)
 [![Release](https://img.shields.io/github/v/release/adamosmanski/Vision?include_prereleases)](https://github.com/adamosmanski/Vision/releases)
 [![License](https://img.shields.io/github/license/adamosmanski/Vision)](LICENSE)
+[![buycoffee.to](https://img.shields.io/badge/buycoffee.to-%E2%98%95-FFDD00)](https://buycoffee.to/laos144)
 
 
 **English** | [Polski](README.pl.md)
@@ -143,6 +144,12 @@ Phone (CameraX) → JPEG → TCP :5000 → FrameReceiver → FramePipeline → S
 ```
 
 The phone discovers the computer by broadcasting a UDP request on port 5001. The computer responds with its port number and name.
+
+## Support
+
+Vision is free and open source. If it's useful to you, you can buy me a coffee:
+
+<a href="https://buycoffee.to/laos144" target="_blank"><img src="https://buycoffee.to/static/img/share/share-button-primary--pl.png" width="234" alt="Buy me a coffee on buycoffee.to"></a>
 
 ## License
 

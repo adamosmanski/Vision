@@ -84,6 +84,8 @@
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Ispirato a {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Colore del raggio</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Progetto su GitHub</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Offrimi un caffè</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision è gratuito. Se ti è utile, puoi sostenere il progetto.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Fotocamera virtuale</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>In Teams, Zoom o Discord scegli la fotocamera “DirectShow Softcam”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Avvia prima Vision, poi l'app per le chiamate.</value></data>
