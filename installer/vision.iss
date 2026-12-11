@@ -2,12 +2,12 @@
 ;
 ; Budowanie (z katalogu głównego repozytorium):
 ;   dotnet publish src/Vision.Desktop -c Release -r win-x64 --self-contained true -o artifacts/pc
-;   iscc /DAppVersion=2.0.0 installer/vision.iss
+;   iscc /DAppVersion=2.1.0 installer/vision.iss
 ;
 ; Wynik: artifacts/Vision-Setup-<wersja>.exe
 
 #ifndef AppVersion
-  #define AppVersion "2.0.0"
+  #define AppVersion "2.1.0"
 #endif
 
 #define AppName "Vision"

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0
+
+- **Support link** - "Buy me a coffee" button (buycoffee.to) in the desktop Settings, plus a Support section in the README.
+- **Installer** - language selection on start; updating no longer stops when Teams, Zoom or a browser is using the virtual camera (the file is replaced after a restart instead).
+
 ## 2.0.0
 
 ### Computer (Windows)
