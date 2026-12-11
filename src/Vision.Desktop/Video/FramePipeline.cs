@@ -15,7 +15,7 @@ public sealed class FramePipeline : IDisposable
 {
     private readonly Lock _stageLock = new();
     private readonly FrameComposer _composer = new(); 
-    public TeleportEffect Teleport { get; } = new();
+    public TeleportEffect Teleport { get; } = new(TeleportStyleCatalog.CreateAll());
     private BackgroundCompositor? _compositor;
     private readonly byte[] _output = new byte[OutputFormat.BufferSize];
     private int _busy;
@@ -80,5 +80,9 @@ public sealed class FramePipeline : IDisposable
                 Teleport.Reset();
         }
     }
-    public void Dispose() => _composer.Dispose();
+    public void Dispose()
+    {
+        _composer.Dispose();
+        Teleport.Dispose();
+    }
 }
