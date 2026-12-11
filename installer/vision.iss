@@ -39,13 +39,15 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 ; Rejestracja kamery wirtualnej i reguły zapory wymagają uprawnień administratora
 PrivilegesRequired=admin
-; Zamyka uruchomione Vision przed aktualizacją
+; Zamyka uruchomione Vision przed aktualizacją. Tylko pliki .exe: softcam.dll bywa załadowany przez Teams/Zoom/przeglądarkę
+; (to on jest kamerą wirtualną), a takich aplikacji instalator nie potrafi zamknąć.
 CloseApplications=yes
+CloseApplicationsFilter=*.exe
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
-; Język kreatora wybierany automatycznie według języka systemu
-ShowLanguageDialog=auto
+; Wybór języka kreatora na starcie (domyślnie podpowiada język systemu)
+ShowLanguageDialog=yes
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -85,7 +87,9 @@ japanese.ConfigureFirewall=ファイアウォールを構成しています...
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "..\artifacts\pc\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "..\artifacts\pc\*"; DestDir: "{app}"; Excludes: "softcam.dll"; Flags: recursesubdirs createallsubdirs ignoreversion
+; Kamera wirtualna: jeśli plik jest zajęty przez aplikację do rozmów, zostanie podmieniony przy restarcie komputera.
+Source: "..\artifacts\pc\softcam.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace uninsrestartdelete
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\third_party\softcam\LICENSE"; DestDir: "{app}\licenses"; DestName: "softcam-LICENSE.txt"; Flags: ignoreversion
