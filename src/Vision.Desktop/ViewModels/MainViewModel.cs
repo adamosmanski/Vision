@@ -33,6 +33,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly AppSettings _settings = AppSettings.Load();
 
     public BackgroundsViewModel Backgrounds { get; }
+
+    public TeleportStylesViewModel TeleportStyles { get; }
+
     public MainViewModel()
     {
         Preview = _previewBitmap;
@@ -42,6 +45,21 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         Backgrounds = new BackgroundsViewModel(_pipeline, _settings, new FilePickerService());
         Backgrounds.StatusChanged += s => _dispatcher.BeginInvoke(() => Status = s);
+
+        TeleportStyles = new TeleportStylesViewModel(_pipeline.Teleport, _settings);
+        Backgrounds.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(BackgroundsViewModel.IsPanelOpen) && Backgrounds.IsPanelOpen)
+                TeleportStyles.IsPanelOpen = false;
+            if (e.PropertyName == nameof(BackgroundsViewModel.IsActive))
+                TeleportCommand.NotifyCanExecuteChanged();
+        };
+        TeleportStyles.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(TeleportStylesViewModel.IsPanelOpen) && TeleportStyles.IsPanelOpen)
+                Backgrounds.IsPanelOpen = false;
+        };
+
         _pipeline.StageFailed += message => _dispatcher.BeginInvoke(() =>
         {
             Backgrounds.Reset();
@@ -72,6 +90,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _discovery.Start();
         _statsTimer.Start();
         Backgrounds.Load();
+        TeleportStyles.Load();
     }
 
     [RelayCommand]
@@ -97,17 +116,23 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
-    [RelayCommand]
-    private async Task TeleportAsync()
-    {
-        if (!await Backgrounds.EnsureTeleportReadyAsync()) return;
+    [RelayCommand(CanExecute = nameof(CanTeleport))]
+    private void Teleport() => _pipeline.Teleport.Toggle();
 
-        // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
-        // if (Backgrounds.SelectedItem is not { IsNone: false } && !Backgrounds.HasCleanPlate)
-        //     Status = "Wskazówka: najpierw „Zapamiętaj tło” (Z) – wtedy znikniesz bez śladu";
+    private bool CanTeleport() => Backgrounds.IsActive;
 
-        _pipeline.Teleport.Toggle();
-    }
+    // TODO [DO ROZWOJU] Teleportacja bez własnego tła (niewidzialność) – wyłączona; teleport działa tylko z własnym tłem.
+    // [RelayCommand]
+    // private async Task TeleportAsync()
+    // {
+    //     if (!await Backgrounds.EnsureTeleportReadyAsync()) return;
+    //
+    //     // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
+    //     // if (Backgrounds.SelectedItem is not { IsNone: false } && !Backgrounds.HasCleanPlate)
+    //     //     Status = "Wskazówka: najpierw „Zapamiętaj tło” (Z) – wtedy znikniesz bez śladu";
+    //
+    //     _pipeline.Teleport.Toggle();
+    // }
     private void OnFrameReceived(byte[] jpeg, int deviceRotation)
     {
         Interlocked.Increment(ref _frameCount);

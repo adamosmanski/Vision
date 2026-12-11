@@ -60,7 +60,11 @@ public sealed partial class BackgroundsViewModel(
             SelectWithoutApplying(BackgroundItem.None);
     }
 
-    public void Reset() => SelectWithoutApplying(BackgroundItem.None);
+    public void Reset()
+    {
+        SelectWithoutApplying(BackgroundItem.None);
+        OnPropertyChanged(nameof(IsActive));
+    }
 
     [RelayCommand]
     private void TogglePanel() => IsPanelOpen = !IsPanelOpen;
@@ -90,6 +94,9 @@ public sealed partial class BackgroundsViewModel(
         {
             if (item.IsNone)
             {
+                // TODO [DO ROZWOJU] Teleportacja bez własnego tła (niewidzialność) – wyłączona; teleport działa tylko z własnym tłem.
+                // Wcześniej kompozytor zostawał w potoku bez tła, żeby teleport działał jako niewidzialność.
+                pipeline.SetBackgroundCompositor(null);
                 _compositor?.ReplaceBackground(null)?.Dispose();
                 Save(null);
                 StatusChanged?.Invoke("Tło wyłączone");
@@ -170,23 +177,24 @@ public sealed partial class BackgroundsViewModel(
 
     // public bool HasCleanPlate => _cleanPlate?.HasPhoto == true;
 
-    public async Task<bool> EnsureTeleportReadyAsync()
-    {
-        await _applyLock.WaitAsync();
-        try
-        {
-            await EnsureCompositorAsync();
-            pipeline.SetBackgroundCompositor(_compositor);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            StatusChanged?.Invoke("Nie udało się przygotować teleportacji: " + ex.Message);
-            return false;
-        }
-        finally
-        {
-            _applyLock.Release();
-        }
-    }
+    // TODO [DO ROZWOJU] Teleportacja bez własnego tła (niewidzialność) – wyłączona; teleport działa tylko z własnym tłem.
+    // public async Task<bool> EnsureTeleportReadyAsync()
+    // {
+    //     await _applyLock.WaitAsync();
+    //     try
+    //     {
+    //         await EnsureCompositorAsync();
+    //         pipeline.SetBackgroundCompositor(_compositor);
+    //         return true;
+    //     }
+    //     catch (Exception ex)
+    //     {
+    //         StatusChanged?.Invoke("Nie udało się przygotować teleportacji: " + ex.Message);
+    //         return false;
+    //     }
+    //     finally
+    //     {
+    //         _applyLock.Release();
+    //     }
+    // }
 }

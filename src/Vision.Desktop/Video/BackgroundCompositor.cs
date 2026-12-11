@@ -66,6 +66,7 @@ public sealed class BackgroundCompositor(BackgroundMatter matter, IConcealment c
         {
             using var background = Mat.FromPixelData(H, W, MatType.CV_8UC3, backgroundFrame!);
             background.CopyTo(person);
+            teleport.Overlay(person, effect);
             return;
         }
 
@@ -89,6 +90,7 @@ public sealed class BackgroundCompositor(BackgroundMatter matter, IConcealment c
         if (effect.IsHidden)
         {
             scene.CopyTo(person);
+            teleport.Overlay(person, effect);
             return;
         }
 
@@ -98,6 +100,9 @@ public sealed class BackgroundCompositor(BackgroundMatter matter, IConcealment c
         _weights.ConvertTo(_inverse, MatType.CV_32F, -1.0, 1.0);
         Cv2.BlendLinear(person, scene, _weights, _inverse, _blended);
         _blended.CopyTo(person);
+
+        if (effect.IsActive)
+            teleport.Overlay(person, effect);
     }
 
     private void ComputePersonMask(Mat person)
