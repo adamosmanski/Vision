@@ -1,6 +1,7 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 
 using Vision.Desktop.Effects.Teleport.Leaves;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -24,7 +25,7 @@ public sealed class LeafSwirlTeleportStyle : ITeleportStyle
     private PersonBounds _bounds = PersonBounds.Default;
 
     public string Id => "leaves";
-    public string Name => "Liście";
+    public string Name => Loc.T("Style.Leaves");
     public string Glyph => "🍃";
     public double DurationSeconds => Duration;
 

@@ -1,10 +1,11 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using Vision.Desktop.Settings;
 using Vision.Desktop.Sources;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.ViewModels;
 
@@ -23,7 +24,7 @@ public sealed partial class SourcesViewModel(AppSettings settings) : ObservableO
         get => _selected;
         set
         {
-            if (_refreshing || value is null || Equals(value, _selected)) return;
+            if (_refreshing || value is null || ReferenceEquals(value, _selected)) return;
 
             _selected = value;
             OnPropertyChanged();
@@ -49,7 +50,7 @@ public sealed partial class SourcesViewModel(AppSettings settings) : ObservableO
         }
         catch (Exception ex)
         {
-            StatusChanged?.Invoke("Nie udało się wyszukać kamer: " + ex.Message);
+            StatusChanged?.Invoke(Loc.T("Sources.SearchFailed", ex.Message));
             return;
         }
 
@@ -83,9 +84,9 @@ public sealed partial class SourcesViewModel(AppSettings settings) : ObservableO
 
         StatusChanged?.Invoke(cameras.Count switch
         {
-            0 => "Nie znaleziono kamer w komputerze",
-            1 => "Znaleziono 1 kamerę",
-            _ => $"Znaleziono kamery: {cameras.Count}",
+            0 => Loc.T("Sources.None"),
+            1 => Loc.T("Sources.One"),
+            _ => Loc.T("Sources.Many", cameras.Count),
         });
     }
 }

@@ -17,9 +17,9 @@ public sealed class BackgroundMatter : IDisposable
     private readonly DenseTensor<float> _ratio = new(new[] { DownsampleRatio }, new[] { 1 });
     private DenseTensor<float> _r1 = EmptyState(), _r2 = EmptyState(), _r3 = EmptyState(), _r4 = EmptyState();
     public void ResetState() => _r1 = _r2 = _r3 = _r4 = EmptyState();
-    public BackgroundMatter(string modelPath)
+    public BackgroundMatter(string modelPath, bool useGpu = true)
     {
-        (_session, Provider) = CreateSession(modelPath);
+        (_session, Provider) = useGpu ? CreateSession(modelPath) : (new InferenceSession(modelPath), "CPU");
     }
 
     public string Provider { get; }

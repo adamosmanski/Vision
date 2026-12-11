@@ -8,6 +8,7 @@ using Microsoft.ML.OnnxRuntime;
 using OpenCvSharp;
 
 using Vision.Desktop.Effects.Teleport;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Video;
 
@@ -29,6 +30,8 @@ public sealed class FramePipeline : IDisposable
     public event Action<string>? StageFailed;
 
     public void RotateClockwise() => Interlocked.Exchange(ref _userRotation, (_userRotation + 90) % 360);
+
+    public void RotateCounterClockwise() => Interlocked.Exchange(ref _userRotation, (_userRotation + 270) % 360);
 
     public void ToggleMirror() => _mirror = !_mirror;
 
@@ -95,7 +98,7 @@ public sealed class FramePipeline : IDisposable
             catch (Exception ex) when (ex is OnnxRuntimeException or OpenCVException)
             {
                 _compositor = null;
-                StageFailed?.Invoke("Podmiana tła przerwana: " + ex.Message);
+                StageFailed?.Invoke(Loc.T("Pipeline.BackgroundFailed", ex.Message));
             }
         }
     }

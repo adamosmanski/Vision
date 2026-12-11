@@ -2,6 +2,7 @@
 using System.Windows.Media.Imaging;
 
 using OpenCvSharp;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Backgrounds;
 
@@ -12,7 +13,7 @@ public static class BackgroundLibrary
     private const int ThumbnailWidth = 192;
 
     public static string DialogFilter =>
-        "Obrazy i wideo|" + string.Join(";", ImageExtensions.Concat(VideoExtensions).Select(e => "*" + e));
+        Loc.T("Backgrounds.Filter") + "|" + string.Join(";", ImageExtensions.Concat(VideoExtensions).Select(e => "*" + e));
 
     public static List<BackgroundItem> Load()
     {

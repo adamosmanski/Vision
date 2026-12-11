@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System.Diagnostics;
+using System.Reflection;
+using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -6,6 +8,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Vision.Desktop.Localization;
 using Vision.Desktop.Networking;
 using Vision.Desktop.Services;
 using Vision.Desktop.Settings;
@@ -36,6 +39,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private LocalCamera? _camera;
     private volatile VideoSourceItem _source = VideoSourceItem.Phone;
     private string _phoneStatus = string.Empty;
+    private Func<string> _virtualCameraText = () => string.Empty;
 
     public SourcesViewModel Sources { get; }
 
@@ -46,7 +50,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public MainViewModel()
     {
         Preview = _previewBitmap;
-        Status = "Uruchamianie...";
+        Status = Loc.T("App.Starting");
         Stats = string.Empty;
         VirtualCameraStatus = string.Empty;
 
@@ -60,15 +64,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         TeleportStyles = new TeleportStylesViewModel(_pipeline.Teleport, _settings);
         Backgrounds.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(BackgroundsViewModel.IsPanelOpen) && Backgrounds.IsPanelOpen)
-                TeleportStyles.IsPanelOpen = false;
             if (e.PropertyName == nameof(BackgroundsViewModel.IsActive))
+            {
                 TeleportCommand.NotifyCanExecuteChanged();
-        };
-        TeleportStyles.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(TeleportStylesViewModel.IsPanelOpen) && TeleportStyles.IsPanelOpen)
-                Backgrounds.IsPanelOpen = false;
+                OnPropertyChanged(nameof(TeleportHint));
+            }
         };
 
         _pipeline.StageFailed += message => _dispatcher.BeginInvoke(() =>
@@ -85,6 +85,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         });
         _pipeline.FrameReady += OnFrameComposed;
         _statsTimer.Tick += (_, _) => UpdateStats();
+        Loc.LanguageChanged += OnLanguageChanged;
     }
 
     [ObservableProperty]
@@ -99,8 +100,152 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial string VirtualCameraStatus { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsVirtualCameraActive { get; set; }
+
+    public string? ActivePanel
+    {
+        get;
+        set
+        {
+            if (!SetProperty(ref field, value)) return;
+
+            OnPropertyChanged(nameof(IsPanelOpen));
+            OnPropertyChanged(nameof(IsBackgroundsPanel));
+            OnPropertyChanged(nameof(IsTeleportPanel));
+            OnPropertyChanged(nameof(IsHelpPanel));
+            OnPropertyChanged(nameof(IsSettingsPanel));
+        }
+    }
+
+    public bool IsPanelOpen => ActivePanel is not null;
+    public bool IsBackgroundsPanel => ActivePanel == "Backgrounds";
+    public bool IsTeleportPanel => ActivePanel == "Teleport";
+    public bool IsHelpPanel => ActivePanel == "Help";
+    public bool IsSettingsPanel => ActivePanel == "Settings";
+
+    public string TeleportHint => CanTeleport()
+        ? Loc.T("Teleport.HintReady")
+        : Loc.T("Teleport.HintNeedsBackground");
+
+    public bool MirrorCameras
+    {
+        get => _settings.MirrorCameras;
+        set
+        {
+            if (_settings.MirrorCameras == value) return;
+            _settings.MirrorCameras = value;
+            _settings.Save();
+            OnPropertyChanged();
+        }
+    }
+
+    public bool MirrorPhone
+    {
+        get => _settings.MirrorPhone;
+        set
+        {
+            if (_settings.MirrorPhone == value) return;
+            _settings.MirrorPhone = value;
+            _settings.Save();
+            OnPropertyChanged();
+        }
+    }
+
+    public bool StartWithWindows
+    {
+        get => StartupService.IsEnabled;
+        set
+        {
+            try
+            {
+                StartupService.SetEnabled(value);
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or System.IO.IOException)
+            {
+                Status = Loc.T("Startup.Failed", ex.Message);
+            }
+            OnPropertyChanged();
+        }
+    }
+
+    public bool StartMinimized
+    {
+        get => _settings.StartMinimized;
+        set
+        {
+            if (_settings.StartMinimized == value) return;
+            _settings.StartMinimized = value;
+            _settings.Save();
+            OnPropertyChanged();
+        }
+    }
+
+    public bool RememberSession
+    {
+        get => _settings.RememberSession;
+        set
+        {
+            if (_settings.RememberSession == value) return;
+            _settings.RememberSession = value;
+            _settings.Save();
+            OnPropertyChanged();
+        }
+    }
+
+    public IReadOnlyList<LocalizedText> MattingDevices { get; } =
+    [
+        new(() => Loc.T("Matting.Gpu")),
+        new(() => Loc.T("Matting.Cpu")),
+    ];
+
+    private static readonly string?[] LanguageCodes = [null, .. Loc.Languages.Select(l => l.Code)];
+
+    public IReadOnlyList<LocalizedText> Languages { get; } =
+    [
+        new(() => Loc.T("Language.Auto")),
+        .. Loc.Languages.Select(l => new LocalizedText(() => l.NativeName)),
+    ];
+
+    public int LanguageIndex
+    {
+        get => Math.Max(0, Array.IndexOf(LanguageCodes, _settings.Language));
+        set
+        {
+            if (value < 0 || value >= LanguageCodes.Length || LanguageCodes[value] == _settings.Language) return;
+            _settings.Language = LanguageCodes[value];
+            _settings.Save();
+            OnPropertyChanged();
+            Loc.SetLanguage(_settings.Language);
+        }
+    }
+
+    public int MattingDeviceIndex
+    {
+        get => _settings.UseGpu ? 0 : 1;
+        set
+        {
+            if (value < 0) return;
+            bool useGpu = value == 0;
+            if (_settings.UseGpu == useGpu) return;
+            _settings.UseGpu = useGpu;
+            _settings.Save();
+            OnPropertyChanged();
+            _ = Backgrounds.ReloadModelAsync();
+        }
+    }
+
+    public string AppVersion { get; } = "Vision " + (Assembly.GetEntryAssembly()?
+        .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? string.Empty);
+
     public void Start()
     {
+        if (!_settings.RememberSession)
+        {
+            _settings.LastBackground = null;
+            _settings.LastSource = null;
+        }
+
         StartVirtualCamera();
         _receiver.Start();
         _discovery.Start();
@@ -111,26 +256,58 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     }
 
     [RelayCommand]
-    private void Rotate() => _pipeline.RotateClockwise();
+    private void RotateRight() => _pipeline.RotateClockwise();
+
+    [RelayCommand]
+    private void RotateLeft() => _pipeline.RotateCounterClockwise();
 
     [RelayCommand]
     private void Mirror() => _pipeline.ToggleMirror();
+
+    [RelayCommand]
+    private void ResetImage()
+    {
+        _pipeline.ResetRotation();
+        _pipeline.SetMirror(DefaultMirror(_source));
+    }
+
+    [RelayCommand]
+    private void TogglePanel(string panel) => ActivePanel = ActivePanel == panel ? null : panel;
+
+    [RelayCommand]
+    private void OpenRepository() =>
+        Process.Start(new ProcessStartInfo("https://github.com/adamosmanski/Vision") { UseShellExecute = true });
+
+    private bool DefaultMirror(VideoSourceItem source) => source.IsPhone ? _settings.MirrorPhone : _settings.MirrorCameras;
 
     private void StartVirtualCamera()
     {
         try
         {
             _virtualCamera = new SoftcamCamera();
-            VirtualCameraStatus = "Kamera wirtualna: aktywna";
+            _virtualCameraText = () => Loc.T("VirtualCam.Active");
+            IsVirtualCameraActive = true;
         }
         catch (DllNotFoundException)
         {
-            VirtualCameraStatus = "Kamera wirtualna: brak softcam.dll";
+            _virtualCameraText = () => Loc.T("VirtualCam.Missing");
         }
         catch (InvalidOperationException ex)
         {
-            VirtualCameraStatus = "Kamera wirtualna: " + ex.Message;
+            _virtualCameraText = () => Loc.T("VirtualCam.Error", ex.Message);
         }
+        VirtualCameraStatus = _virtualCameraText();
+    }
+
+    private void OnLanguageChanged()
+    {
+        VirtualCameraStatus = _virtualCameraText();
+        OnPropertyChanged(nameof(TeleportHint));
+
+        if (_source.IsPhone)
+            Status = string.IsNullOrEmpty(_phoneStatus) ? Loc.T("Phone.Waiting") : _phoneStatus;
+        else if (_camera is not null)
+            Status = Loc.T("Camera.Active", _source.Name);
     }
 
     [RelayCommand(CanExecute = nameof(CanTeleport))]
@@ -158,30 +335,30 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             _source = item;
             await StopCameraAsync();
             _pipeline.ResetRotation();
-            _pipeline.SetMirror(!item.IsPhone);
+            _pipeline.SetMirror(DefaultMirror(item));
 
             if (item.IsPhone)
             {
-                Status = string.IsNullOrEmpty(_phoneStatus) ? "Czekam na telefon" : _phoneStatus;
+                Status = string.IsNullOrEmpty(_phoneStatus) ? Loc.T("Phone.Waiting") : _phoneStatus;
                 return;
             }
 
-            Status = $"Uruchamiam kamerę: {item.Name}...";
+            Status = Loc.T("Camera.Starting", item.Name);
             var camera = new LocalCamera();
             camera.FrameArrived += OnCameraFrame;
-            camera.Failed += message => _dispatcher.BeginInvoke(() => Status = "Kamera przestała działać: " + message);
+            camera.Failed += message => _dispatcher.BeginInvoke(() => Status = Loc.T("Camera.Stopped", message));
 
             try
             {
                 await camera.StartAsync(item.Id);
                 _camera = camera;
-                Status = $"Kamera: {item.Name}";
+                Status = Loc.T("Camera.Active", item.Name);
             }
             catch (Exception ex)
             {
                 camera.FrameArrived -= OnCameraFrame;
                 await camera.DisposeAsync();
-                Status = "Nie udało się uruchomić kamery: " + ex.Message;
+                Status = Loc.T("Camera.StartFailed", ex.Message);
             }
         }
         finally
@@ -235,12 +412,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var frames = Interlocked.Exchange(ref _frameCount, 0);
         var bytes = Interlocked.Exchange(ref _byteCount, 0); 
         var bandwidth = _source.IsPhone ? $" · {bytes * 8 / 1_000_000.0:F1} Mb/s" : string.Empty;
-        Stats = $"{frames} FPS{bandwidth} · obróbka {_pipeline.ProcessingMs:F0} ms · tło {_pipeline.MattingMs:F0} ms";
+        Stats = Loc.T("Stats.Format", frames, bandwidth, _pipeline.ProcessingMs, _pipeline.MattingMs);
     }
 
     public void Dispose()
     {
         _statsTimer.Stop();
+        Loc.LanguageChanged -= OnLanguageChanged;
         if (_camera is { } camera)
         {
             camera.FrameArrived -= OnCameraFrame;

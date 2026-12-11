@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.VirtualCam;
 
@@ -16,7 +17,7 @@ public sealed class SoftcamCamera : IDisposable
     {
         _handle = SoftcamNative.scCreateCamera(OutputFormat.Width, OutputFormat.Height, OutputFormat.FrameRate);
         if (_handle == 0)
-            throw new InvalidOperationException("Softcam nie utworzył kamery. Czy inna aplikacja już jej używa?");
+            throw new InvalidOperationException(Loc.T("VirtualCam.CreateFailed"));
     }
 
     public void Send(byte[] frame)

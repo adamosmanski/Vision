@@ -1,8 +1,9 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
 using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -56,7 +57,7 @@ public sealed class PortalTeleportStyle : ITeleportStyle
     }
 
     public string Id => "portal";
-    public string Name => "Portal z iskier";
+    public string Name => Loc.T("Style.Portal");
     public string Glyph => "⭕";
     public double DurationSeconds => Duration;
 

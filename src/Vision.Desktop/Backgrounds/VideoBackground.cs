@@ -3,6 +3,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using OpenCvSharp;
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Backgrounds;
 
@@ -19,7 +20,7 @@ public sealed class VideoBackground : IBackgroundSource
         if (!_capture.IsOpened())
         {
             _capture.Dispose();
-            throw new InvalidDataException("Nie można otworzyć wideo: " + Path.GetFileName(path));
+            throw new InvalidDataException(Loc.T("Backgrounds.VideoOpenFailed", Path.GetFileName(path)));
         }
 
         _playback = Task.Run(() => Play(_cts.Token));
