@@ -24,6 +24,16 @@
 
         <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}" Padding="8,8,8,2">
             <WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
+                    <TextBlock Text="Źródło" Foreground="{StaticResource MutedTextBrush}" FontSize="13"
+                               VerticalAlignment="Center" Margin="2,0,8,6" />
+                    <ComboBox Width="230" Style="{StaticResource DarkComboBox}"
+                              ItemsSource="{Binding Sources.Items}"
+                              SelectedItem="{Binding Sources.SelectedItem}"
+                              DisplayMemberPath="Name" />
+                    <Button Content="⟳" ToolTip="Odśwież listę kamer" Style="{StaticResource AccentButton}"
+                            Command="{Binding Sources.RefreshCommand}" />
+                </StackPanel>
                 <Button Content="Obróć o 90°" Style="{StaticResource AccentButton}"
                         Command="{Binding RotateCommand}" />
                 <Button Content="Odbij lustrzanie" Style="{StaticResource AccentButton}"
