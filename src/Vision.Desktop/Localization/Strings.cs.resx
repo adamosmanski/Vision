@@ -84,6 +84,8 @@
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspirováno: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Barva paprsku</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projekt na GitHubu</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Kup mi kávu</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision je zdarma. Pokud vám pomáhá, můžete projekt podpořit.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Virtuální kamera</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>V Teams, Zoomu nebo Discordu zvolte kameru „DirectShow Softcam“.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Nejdříve spusťte Vision, potom aplikaci pro hovory.</value></data>

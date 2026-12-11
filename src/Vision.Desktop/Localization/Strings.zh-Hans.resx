@@ -84,6 +84,8 @@
   <data name="Ui.InspiredBy" xml:space="preserve"><value>灵感来源: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光束颜色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub 项目</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ 请我喝杯咖啡</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision 是免费的。如果它对你有帮助，欢迎支持这个项目。</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>虚拟摄像头</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中选择“DirectShow Softcam”摄像头。</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>请先启动 Vision，再启动通话应用。</value></data>

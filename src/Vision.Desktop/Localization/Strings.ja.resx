@@ -84,6 +84,8 @@
   <data name="Ui.InspiredBy" xml:space="preserve"><value>元ネタ: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光の色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub のプロジェクト</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ コーヒーをおごる</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision は無料です。役に立ったら、プロジェクトを応援してください。</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>仮想カメラ</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams、Zoom、Discord で「DirectShow Softcam」カメラを選択してください。</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>先に Vision を起動し、その後で通話アプリを起動してください。</value></data>
