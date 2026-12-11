@@ -16,12 +16,15 @@ public sealed class FrameComposer : IDisposable
     public bool Compose(byte[] jpeg, int rotation, bool mirror, byte[] output)
     {
         using var decoded = Cv2.ImDecode(jpeg, ImreadModes.Color);
-        if (decoded.Empty()) return false;
+        return !decoded.Empty() && Compose(decoded, rotation, mirror, output);
+    }
 
-        var source = decoded;
+    public bool Compose(Mat image, int rotation, bool mirror, byte[] output)
+    {
+        var source = image;
         if (rotation != 0)
         {
-            Cv2.Rotate(decoded, _rotated, rotation switch
+            Cv2.Rotate(image, _rotated, rotation switch
             {
                 90 => RotateFlags.Rotate90Clockwise,
                 180 => RotateFlags.Rotate180,

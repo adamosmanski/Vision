@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.Input;
 using Vision.Desktop.Networking;
 using Vision.Desktop.Services;
 using Vision.Desktop.Settings;
+using Vision.Desktop.Sources;
 using Vision.Desktop.Video;
 using Vision.Desktop.VirtualCam;
 using Vision.Protocol;
@@ -31,6 +32,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private int _frameCount;
     private long _byteCount;
     private readonly AppSettings _settings = AppSettings.Load();
+    private readonly SemaphoreSlim _switchLock = new(1, 1);
+    private LocalCamera? _camera;
+    private volatile VideoSourceItem _source = VideoSourceItem.Phone;
+    private string _phoneStatus = string.Empty;
+
+    public SourcesViewModel Sources { get; }
 
     public BackgroundsViewModel Backgrounds { get; }
 
@@ -42,6 +49,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Status = "Uruchamianie...";
         Stats = string.Empty;
         VirtualCameraStatus = string.Empty;
+
+        Sources = new SourcesViewModel(_settings);
+        Sources.StatusChanged += s => _dispatcher.BeginInvoke(() => Status = s);
+        Sources.SourceChanged += item => _ = SwitchSourceAsync(item);
 
         Backgrounds = new BackgroundsViewModel(_pipeline, _settings, new FilePickerService());
         Backgrounds.StatusChanged += s => _dispatcher.BeginInvoke(() => Status = s);
@@ -66,7 +77,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             Status = message;
         });
         _receiver.FrameReceived += OnFrameReceived;
-        _receiver.StatusChanged += s => _dispatcher.BeginInvoke(() => Status = s);
+        _receiver.StatusChanged += s => _dispatcher.BeginInvoke(() =>
+        {
+            _phoneStatus = s;
+            if (_source.IsPhone)
+                Status = s;
+        });
         _pipeline.FrameReady += OnFrameComposed;
         _statsTimer.Tick += (_, _) => UpdateStats();
     }
@@ -91,6 +107,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _statsTimer.Start();
         Backgrounds.Load();
         TeleportStyles.Load();
+        _ = Sources.LoadAsync();
     }
 
     [RelayCommand]
@@ -133,8 +150,65 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     //
     //     _pipeline.Teleport.Toggle();
     // }
+    private async Task SwitchSourceAsync(VideoSourceItem item)
+    {
+        await _switchLock.WaitAsync();
+        try
+        {
+            _source = item;
+            await StopCameraAsync();
+            _pipeline.ResetRotation();
+            _pipeline.SetMirror(!item.IsPhone);
+
+            if (item.IsPhone)
+            {
+                Status = string.IsNullOrEmpty(_phoneStatus) ? "Czekam na telefon" : _phoneStatus;
+                return;
+            }
+
+            Status = $"Uruchamiam kamerę: {item.Name}...";
+            var camera = new LocalCamera();
+            camera.FrameArrived += OnCameraFrame;
+            camera.Failed += message => _dispatcher.BeginInvoke(() => Status = "Kamera przestała działać: " + message);
+
+            try
+            {
+                await camera.StartAsync(item.Id);
+                _camera = camera;
+                Status = $"Kamera: {item.Name}";
+            }
+            catch (Exception ex)
+            {
+                camera.FrameArrived -= OnCameraFrame;
+                await camera.DisposeAsync();
+                Status = "Nie udało się uruchomić kamery: " + ex.Message;
+            }
+        }
+        finally
+        {
+            _switchLock.Release();
+        }
+    }
+
+    private async Task StopCameraAsync()
+    {
+        if (_camera is null) return;
+
+        _camera.FrameArrived -= OnCameraFrame;
+        await _camera.DisposeAsync();
+        _camera = null;
+    }
+
+    private void OnCameraFrame(byte[] bgra, int width, int height)
+    {
+        Interlocked.Increment(ref _frameCount);
+        _pipeline.SubmitRaw(bgra, width, height);
+    }
+
     private void OnFrameReceived(byte[] jpeg, int deviceRotation)
     {
+        if (!_source.IsPhone) return;
+
         Interlocked.Increment(ref _frameCount);
         Interlocked.Add(ref _byteCount, jpeg.Length);
         _pipeline.Submit(jpeg, deviceRotation);
@@ -160,12 +234,18 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         var frames = Interlocked.Exchange(ref _frameCount, 0);
         var bytes = Interlocked.Exchange(ref _byteCount, 0); 
-        Stats = $"{frames} FPS · {bytes * 8 / 1_000_000.0:F1} Mb/s · obróbka {_pipeline.ProcessingMs:F0} ms · tło {_pipeline.MattingMs:F0} ms";
+        var bandwidth = _source.IsPhone ? $" · {bytes * 8 / 1_000_000.0:F1} Mb/s" : string.Empty;
+        Stats = $"{frames} FPS{bandwidth} · obróbka {_pipeline.ProcessingMs:F0} ms · tło {_pipeline.MattingMs:F0} ms";
     }
 
     public void Dispose()
     {
         _statsTimer.Stop();
+        if (_camera is { } camera)
+        {
+            camera.FrameArrived -= OnCameraFrame;
+            Task.Run(() => camera.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(2));
+        }
         _receiver.Dispose();
         _discovery.Dispose();
         _virtualCamera?.Dispose();

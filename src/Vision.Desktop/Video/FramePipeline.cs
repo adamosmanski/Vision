@@ -18,6 +18,7 @@ public sealed class FramePipeline : IDisposable
     public TeleportEffect Teleport { get; } = new(TeleportStyleCatalog.CreateAll());
     private BackgroundCompositor? _compositor;
     private readonly byte[] _output = new byte[OutputFormat.BufferSize];
+    private readonly Mat _raw = new();
     private int _busy;
     private int _userRotation;
     private volatile bool _mirror;
@@ -31,10 +32,37 @@ public sealed class FramePipeline : IDisposable
 
     public void ToggleMirror() => _mirror = !_mirror;
 
+    public void SetMirror(bool mirror) => _mirror = mirror;
+
+    public void ResetRotation() => Interlocked.Exchange(ref _userRotation, 0);
+
     public void Submit(byte[] jpeg, int deviceRotation)
     {
         if (Interlocked.Exchange(ref _busy, 1) == 1) return;
 
+        Process(deviceRotation, (rotation, mirror) => _composer.Compose(jpeg, rotation, mirror, _output));
+    }
+
+    public void SubmitRaw(byte[] bgra, int width, int height)
+    {
+        if (Interlocked.Exchange(ref _busy, 1) == 1) return;
+
+        try
+        {
+            using var source = Mat.FromPixelData(height, width, MatType.CV_8UC4, bgra);
+            Cv2.CvtColor(source, _raw, ColorConversionCodes.BGRA2BGR);
+        }
+        catch
+        {
+            Interlocked.Exchange(ref _busy, 0);
+            throw;
+        }
+
+        Process(0, (rotation, mirror) => _composer.Compose(_raw, rotation, mirror, _output));
+    }
+
+    private void Process(int deviceRotation, Func<int, bool, bool> compose)
+    {
         _ = Task.Run(() =>
         {
             try
@@ -42,7 +70,7 @@ public sealed class FramePipeline : IDisposable
                 var started = Stopwatch.GetTimestamp();
                 var rotation = (deviceRotation + Volatile.Read(ref _userRotation)) % 360;
 
-                if (_composer.Compose(jpeg, rotation, _mirror, _output))
+                if (compose(rotation, _mirror))
                 {
                     ApplyBackground();
                     ProcessingMs = ProcessingMs * 0.9 + Stopwatch.GetElapsedTime(started).TotalMilliseconds * 0.1;
@@ -83,6 +111,7 @@ public sealed class FramePipeline : IDisposable
     public void Dispose()
     {
         _composer.Dispose();
+        _raw.Dispose();
         Teleport.Dispose();
     }
 }

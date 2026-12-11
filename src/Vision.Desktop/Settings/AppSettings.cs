@@ -11,6 +11,8 @@ public sealed class AppSettings
 
     public string? TeleportColor { get; set; }
 
+    public string? LastSource { get; set; }
+
     public static AppSettings Load()
     {
         try
