@@ -1,6 +1,7 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -43,7 +44,7 @@ public sealed class SmokeBurstTeleportStyle : ITeleportStyle
     private PersonBounds _bounds = PersonBounds.Default;
 
     public string Id => "bamf";
-    public string Name => "Kłąb dymu";
+    public string Name => Loc.T("Style.SmokeBurst");
     public string Glyph => "🌫";
     public double DurationSeconds => Duration;
 

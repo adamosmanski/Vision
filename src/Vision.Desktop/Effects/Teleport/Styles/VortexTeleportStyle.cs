@@ -1,6 +1,7 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -78,7 +79,7 @@ public sealed class VortexTeleportStyle : ITeleportStyle
     }
 
     public string Id => "vortex";
-    public string Name => "Wir";
+    public string Name => Loc.T("Style.Vortex");
     public string Glyph => "🌀";
     public double DurationSeconds => Duration;
 

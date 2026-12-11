@@ -1,6 +1,7 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -40,7 +41,7 @@ public sealed class FlashTeleportStyle : ITeleportStyle
     private PersonBounds _bounds = PersonBounds.Default;
 
     public string Id => "flash";
-    public string Name => "Żółty błysk";
+    public string Name => Loc.T("Style.Flash");
     public string Glyph => "🔆";
     public double DurationSeconds => Duration;
 

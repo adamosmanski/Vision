@@ -1,7 +1,8 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 
 using Vision.Desktop.Effects.Teleport.Substitution;
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -50,7 +51,7 @@ public sealed class SubstitutionTeleportStyle : ITeleportStyle
     private float _width = W * 0.3f;
 
     public string Id => "substitution";
-    public string Name => "Zamiana";
+    public string Name => Loc.T("Style.Substitution");
     public string Glyph => "💨";
     public double DurationSeconds => Duration;
 

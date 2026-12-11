@@ -1,6 +1,7 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -34,7 +35,7 @@ public sealed class LightningTeleportStyle : ITeleportStyle
     private PersonBounds _bounds = PersonBounds.Default;
 
     public string Id => "lightning";
-    public string Name => "Piorun";
+    public string Name => Loc.T("Style.Lightning");
     public string Glyph => "🌩";
     public double DurationSeconds => Duration;
 

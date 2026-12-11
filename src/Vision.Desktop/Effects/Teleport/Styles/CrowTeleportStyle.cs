@@ -2,6 +2,7 @@
 
 using Vision.Desktop.Effects.Teleport.Crows;
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -39,7 +40,7 @@ public sealed class CrowTeleportStyle(ICrowSprites sprites) : ITeleportStyle
     private volatile bool _needsSpawn = true;
 
     public string Id => "crows";
-    public string Name => "Kruki";
+    public string Name => Loc.T("Style.Crows");
     public string Glyph => "🐦";
     public double DurationSeconds => Duration;
 

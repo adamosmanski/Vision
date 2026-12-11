@@ -1,6 +1,7 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -67,7 +68,7 @@ public sealed class ApparitionTeleportStyle : ITeleportStyle
     }
 
     public string Id => "apparition";
-    public string Name => "Aportacja";
+    public string Name => Loc.T("Style.Apparition");
     public string Glyph => "💥";
     public double DurationSeconds => Duration;
 

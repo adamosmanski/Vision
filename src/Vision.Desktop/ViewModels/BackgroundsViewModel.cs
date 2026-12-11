@@ -10,6 +10,7 @@ using Vision.Desktop.Segmentation;
 using Vision.Desktop.Services;
 using Vision.Desktop.Settings;
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.ViewModels;
 
@@ -38,12 +39,6 @@ public sealed partial class BackgroundsViewModel(
         }
     }
 
-    public bool IsPanelOpen
-    {
-        get;
-        set => SetProperty(ref field, value);
-    }
-
     public bool IsActive => _compositor is not null && SelectedItem is { IsNone: false };
 
     public void Load()
@@ -67,12 +62,9 @@ public sealed partial class BackgroundsViewModel(
     }
 
     [RelayCommand]
-    private void TogglePanel() => IsPanelOpen = !IsPanelOpen;
-
-    [RelayCommand]
     private void Add()
     {
-        var path = filePicker.PickFile("Wybierz tło", BackgroundLibrary.DialogFilter);
+        var path = filePicker.PickFile(Loc.T("Backgrounds.PickTitle"), BackgroundLibrary.DialogFilter);
         if (path is null) return;
 
         try
@@ -83,7 +75,7 @@ public sealed partial class BackgroundsViewModel(
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
         {
-            StatusChanged?.Invoke("Nie udało się dodać tła: " + ex.Message);
+            StatusChanged?.Invoke(Loc.T("Backgrounds.AddFailed", ex.Message));
         }
     }
 
@@ -99,7 +91,7 @@ public sealed partial class BackgroundsViewModel(
                 pipeline.SetBackgroundCompositor(null);
                 _compositor?.ReplaceBackground(null)?.Dispose();
                 Save(null);
-                StatusChanged?.Invoke("Tło wyłączone");
+                StatusChanged?.Invoke(Loc.T("Backgrounds.Off"));
                 return;
             }
 
@@ -113,19 +105,38 @@ public sealed partial class BackgroundsViewModel(
             pipeline.SetBackgroundCompositor(_compositor);
 
             Save(item.FilePath);
-            StatusChanged?.Invoke($"Tło: {item.Name} ({_compositor!.Provider})");
+            StatusChanged?.Invoke(Loc.T("Backgrounds.Active", item.Name, _compositor!.Provider));
         }
         catch (Exception ex)
         {
             pipeline.SetBackgroundCompositor(null);
             SelectWithoutApplying(BackgroundItem.None);
-            StatusChanged?.Invoke("Nie udało się ustawić tła: " + ex.Message);
+            StatusChanged?.Invoke(Loc.T("Backgrounds.SetFailed", ex.Message));
         }
         finally
         {
             OnPropertyChanged(nameof(IsActive));
             _applyLock.Release();
         }
+    }
+
+    public async Task ReloadModelAsync()
+    {
+        await _applyLock.WaitAsync();
+        try
+        {
+            pipeline.SetBackgroundCompositor(null);
+            _compositor?.Dispose();
+            _compositor = null;
+        }
+        finally
+        {
+            _applyLock.Release();
+        }
+
+        OnPropertyChanged(nameof(IsActive));
+        if (SelectedItem is { IsNone: false } item)
+            await ApplyAsync(item);
     }
 
     private void SelectWithoutApplying(BackgroundItem item)
@@ -151,14 +162,14 @@ public sealed partial class BackgroundsViewModel(
     {
         if (_compositor is not null) return;
 
-        StatusChanged?.Invoke("Ładuję model usuwania tła...");
-        var matter = await Task.Run(() => new BackgroundMatter(AppPaths.MattingModel));
+        StatusChanged?.Invoke(Loc.T("Backgrounds.LoadingModel"));
+        var matter = await Task.Run(() => new BackgroundMatter(AppPaths.MattingModel, settings.UseGpu));
         // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
         // _cleanPlate = new CleanPlateConcealment();
         // _cleanPlate.Captured += () => StatusChanged?.Invoke("Tło zapamiętane – wróć do kadru i naciśnij T");
         // _compositor = new BackgroundCompositor(matter, _cleanPlate);
         _compositor = new BackgroundCompositor(matter, new InpaintConcealment());
-        StatusChanged?.Invoke($"Model gotowy ({_compositor.Provider})");
+        StatusChanged?.Invoke(Loc.T("Backgrounds.ModelReady", _compositor.Provider));
     }
     // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
     // [RelayCommand]

@@ -6,6 +6,7 @@ using System.Net.Sockets;
 using System.Text;
 
 using Vision.Protocol.Frames;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Networking;
 
@@ -16,13 +17,15 @@ public sealed class FrameReceiver(int port) : IDisposable
 
     public event Action<byte[], int>? FrameReceived;
     public event Action<string>? StatusChanged;
+    public event Action? Connected;
+    public event Action? Disconnected;
 
     public void Start()
     {
         _listener = new TcpListener(IPAddress.Any, port);
         _listener.Start();
         _ = Task.Run(() => AcceptLoopAsync(_cts.Token));
-        StatusChanged?.Invoke($"Czekam na telefon (port {port})");
+        StatusChanged?.Invoke(Loc.T("Phone.WaitingPort", port));
     }
 
     private async Task AcceptLoopAsync(CancellationToken ct)
@@ -33,10 +36,18 @@ public sealed class FrameReceiver(int port) : IDisposable
             {
                 using var client = await _listener!.AcceptTcpClientAsync(ct);
                 client.NoDelay = true;
-                StatusChanged?.Invoke($"Połączono z {client.Client.RemoteEndPoint}");
+                StatusChanged?.Invoke(Loc.T("Phone.Connected", client.Client.RemoteEndPoint));
+                Connected?.Invoke();
 
-                await ReceiveLoopAsync(client.GetStream(), ct);
-                StatusChanged?.Invoke("Rozłączono, czekam na telefon");
+                try
+                {
+                    await ReceiveLoopAsync(client.GetStream(), ct);
+                    StatusChanged?.Invoke(Loc.T("Phone.Disconnected"));
+                }
+                finally
+                {
+                    Disconnected?.Invoke();
+                }
             }
             catch (OperationCanceledException)
             {
@@ -44,7 +55,7 @@ public sealed class FrameReceiver(int port) : IDisposable
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or SocketException)
             {
-                StatusChanged?.Invoke("Błąd połączenia: " + ex.Message);
+                StatusChanged?.Invoke(Loc.T("Phone.Error", ex.Message));
             }
         }
     }

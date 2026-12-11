@@ -13,6 +13,18 @@ public sealed class AppSettings
 
     public string? LastSource { get; set; }
 
+    public bool MirrorCameras { get; set; } = true;
+
+    public bool MirrorPhone { get; set; }
+
+    public bool StartMinimized { get; set; }
+
+    public bool RememberSession { get; set; } = true;
+
+    public bool UseGpu { get; set; } = true;
+
+    public string? Language { get; set; }
+
     public static AppSettings Load()
     {
         try

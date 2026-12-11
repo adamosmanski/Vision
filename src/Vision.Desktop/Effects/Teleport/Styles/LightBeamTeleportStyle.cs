@@ -1,10 +1,14 @@
 ﻿using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
-public sealed record BeamColor(string Id, string Name, Scalar Bgr);
+public sealed record BeamColor(string Id, string NameKey, Scalar Bgr)
+{
+    public string Name => Loc.T(NameKey);
+}
 
 public sealed class LightBeamTeleportStyle : ITeleportStyle
 {
@@ -28,12 +32,12 @@ public sealed class LightBeamTeleportStyle : ITeleportStyle
 
     public static IReadOnlyList<BeamColor> Colors { get; } =
     [
-        new("red", "Czerwony", new Scalar(40, 40, 235)),
-        new("blue", "Niebieski", new Scalar(235, 120, 30)),
-        new("green", "Zielony", new Scalar(60, 200, 40)),
-        new("yellow", "Żółty", new Scalar(30, 215, 245)),
-        new("pink", "Różowy", new Scalar(200, 110, 255)),
-        new("white", "Biały", new Scalar(255, 245, 235)),
+        new("red", "Color.Red", new Scalar(40, 40, 235)),
+        new("blue", "Color.Blue", new Scalar(235, 120, 30)),
+        new("green", "Color.Green", new Scalar(60, 200, 40)),
+        new("yellow", "Color.Yellow", new Scalar(30, 215, 245)),
+        new("pink", "Color.Pink", new Scalar(200, 110, 255)),
+        new("white", "Color.White", new Scalar(255, 245, 235)),
     ];
 
     private readonly Random _random = new();
@@ -55,7 +59,7 @@ public sealed class LightBeamTeleportStyle : ITeleportStyle
     private float _width = W * 0.3f;
 
     public string Id => "beam";
-    public string Name => "Promień światła";
+    public string Name => Loc.T("Style.Beam");
     public string Glyph => "✨";
     public double DurationSeconds => Duration;
 

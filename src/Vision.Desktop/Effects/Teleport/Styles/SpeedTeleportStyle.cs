@@ -1,6 +1,7 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -36,7 +37,7 @@ public sealed class SpeedTeleportStyle : ITeleportStyle
     private float _direction = 1f;
 
     public string Id => "speed";
-    public string Name => "Prędkość";
+    public string Name => Loc.T("Style.Speed");
     public string Glyph => "🏃";
     public double DurationSeconds => Duration;
 

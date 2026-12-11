@@ -1,10 +1,11 @@
 ﻿using System.Windows.Media.Imaging;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Backgrounds;
 
 public sealed class BackgroundItem
 {
-    public static BackgroundItem None { get; } = new() { Name = "Brak tła" };
+    public static BackgroundItem None { get; } = new() { Name = Loc.T("Backgrounds.None") };
 
     public required string Name { get; init; }
     public string? FilePath { get; init; }

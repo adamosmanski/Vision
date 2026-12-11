@@ -1,6 +1,7 @@
-using OpenCvSharp;
+﻿using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -42,7 +43,7 @@ public sealed class BlinkTeleportStyle : ITeleportStyle
     }
 
     public string Id => "blink";
-    public string Name => "Mrugnięcie";
+    public string Name => Loc.T("Style.Blink");
     public string Glyph => "⚡";
     public double DurationSeconds => Duration;
 

@@ -1,10 +1,11 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.WindowsRuntime;
 
 using Windows.Graphics.Imaging;
 using Windows.Media.Capture;
 using Windows.Media.Capture.Frames;
 using Windows.Media.MediaProperties;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Sources;
 
@@ -37,16 +38,16 @@ public sealed class LocalCamera : IAsyncDisposable
     public async Task StartAsync(string groupId)
     {
         var group = await MediaFrameSourceGroup.FromIdAsync(groupId)
-            ?? throw new InvalidOperationException("kamera jest niedostępna");
+            ?? throw new InvalidOperationException(Loc.T("Camera.Unavailable"));
 
         bool exclusive = await TryInitializeAsync(group, MediaCaptureSharingMode.ExclusiveControl);
         if (!exclusive && !await TryInitializeAsync(group, MediaCaptureSharingMode.SharedReadOnly))
-            throw new InvalidOperationException("nie udało się otworzyć kamery");
+            throw new InvalidOperationException(Loc.T("Camera.OpenFailed"));
 
         var source = _capture!.FrameSources.Values
             .Where(s => s.Info.SourceKind == MediaFrameSourceKind.Color)
             .OrderBy(s => s.Info.MediaStreamType == MediaStreamType.VideoRecord ? 0 : 1)
-            .FirstOrDefault() ?? throw new InvalidOperationException("kamera nie daje obrazu kolorowego");
+            .FirstOrDefault() ?? throw new InvalidOperationException(Loc.T("Camera.NoColor"));
 
         if (exclusive && PickFormat(source.SupportedFormats) is { } format)
             await source.SetFormatAsync(format);
@@ -57,7 +58,7 @@ public sealed class LocalCamera : IAsyncDisposable
 
         var status = await _reader.StartAsync();
         if (status != MediaFrameReaderStartStatus.Success)
-            throw new InvalidOperationException($"nie udało się uruchomić kamery ({status})");
+            throw new InvalidOperationException(Loc.T("Camera.ReaderFailed", status));
     }
 
     private async Task<bool> TryInitializeAsync(MediaFrameSourceGroup group, MediaCaptureSharingMode mode)
@@ -77,7 +78,7 @@ public sealed class LocalCamera : IAsyncDisposable
         {
             capture.Dispose();
             if (ex is UnauthorizedAccessException)
-                throw new InvalidOperationException("brak dostępu do kamery – sprawdź Ustawienia → Prywatność → Aparat");
+                throw new InvalidOperationException(Loc.T("Camera.AccessDenied"));
             return false;
         }
 
@@ -89,8 +90,8 @@ public sealed class LocalCamera : IAsyncDisposable
     private static string Describe(uint code, string message) => code switch
     {
         0xC00D3704 or 0xC00DABE5 =>
-            "kamerę zajmuje inna aplikacja (np. Teams) – wyłącz ją tam, a w tamtej aplikacji wybierz kamerę „DirectShow Softcam”",
-        0xC00DABE4 => "kamera została odłączona",
+            Loc.T("Camera.InUse"),
+        0xC00DABE4 => Loc.T("Camera.Disconnected"),
         _ => message,
     };
 

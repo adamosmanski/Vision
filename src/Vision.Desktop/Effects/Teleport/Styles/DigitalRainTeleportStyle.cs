@@ -1,8 +1,9 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
 using OpenCvSharp;
 
 using Vision.Desktop.Video;
+using Vision.Desktop.Localization;
 
 namespace Vision.Desktop.Effects.Teleport.Styles;
 
@@ -61,7 +62,7 @@ public sealed class DigitalRainTeleportStyle : ITeleportStyle
     }
 
     public string Id => "rain";
-    public string Name => "Cyfrowy deszcz";
+    public string Name => Loc.T("Style.Rain");
     public string Glyph => "🔢";
     public double DurationSeconds => Duration;
 
