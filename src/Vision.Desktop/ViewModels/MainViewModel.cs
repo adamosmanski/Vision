@@ -302,6 +302,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private void OpenRepository() =>
         Process.Start(new ProcessStartInfo("https://github.com/adamosmanski/Vision") { UseShellExecute = true });
 
+    [RelayCommand]
+    private void OpenSupport() =>
+        Process.Start(new ProcessStartInfo("https://buycoffee.to/laos144") { UseShellExecute = true });
+
     private bool DefaultMirror(VideoSourceItem source) => source.IsPhone ? _settings.MirrorPhone : _settings.MirrorCameras;
 
     private void StartVirtualCamera()

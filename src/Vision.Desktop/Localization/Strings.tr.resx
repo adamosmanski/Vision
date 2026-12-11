@@ -84,6 +84,8 @@
   <data name="Ui.InspiredBy" xml:space="preserve"><value>İlham kaynağı: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Huzme rengi</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub'daki proje</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Bana bir kahve ısmarla</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision ücretsizdir. İşinize yarıyorsa projeyi destekleyebilirsiniz.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Sanal kamera</value></data>
   <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom veya Discord'da “DirectShow Softcam” kamerasını seçin.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Önce Vision'ı, ardından görüşme uygulamanızı açın.</value></data>
