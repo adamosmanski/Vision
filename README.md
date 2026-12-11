@@ -6,17 +6,37 @@
 
 **English** | [Polski](README.pl.md)
 
-Turn your Android phone into a webcam for your Windows PC - with custom backgrounds and a teleportation effect.
+Turn your Android phone - or any webcam - into a smarter camera for your Windows PC, with custom backgrounds and 13 teleport effects.
 
 Vision streams video from your phone's camera over Wi-Fi to your computer, where it appears as a regular webcam ("DirectShow Softcam") in Teams, Zoom, Discord, OBS, or any browser.
 
 ## Features
 
-- **Phone as a webcam** - use the front or rear camera, choose the resolution (up to 1080p) and image quality.
-- **Automatic connection** - your phone automatically discovers your computer on the local network without requiring you to enter an IP address.
-- **Virtual camera** - video is available to any application that supports DirectShow cameras.
-- **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML), or on the CPU if no supported GPU is available.
-- **Teleportation** - disappear and reappear in a trail of light (press **T**).
+- **Phone as a webcam** - use the front or rear camera, choose the resolution (480p, 720p, 1080p) and image quality.
+- **Computer cameras too** - built-in laptop cameras and USB webcams work as a video source as well.
+- **Automatic connection** - your phone discovers your computer on the local network, no IP address needed.
+- **Virtual camera** - video is available to any application that supports DirectShow cameras. The app shows whether Teams, Zoom or another app is currently using it.
+- **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML) or on the CPU.
+- **Teleportation** - disappear and reappear with one of 13 effects inspired by anime, comics and films (press **T**).
+- **11 languages** - Polish, English, French, German, Spanish, Portuguese, Italian, Czech, Turkish, Japanese and Simplified Chinese, switchable without restarting.
+
+### Teleport effects
+
+| Effect | Inspired by |
+|---|---|
+| Instant Transmission | Dragon Ball Z |
+| Karasu Bunshin | Naruto |
+| Ranger Teleport (6 beam colors) | Power Rangers |
+| Kawarimi no Jutsu | Naruto |
+| Kamui | Naruto |
+| BAMF! | X-Men |
+| Hiraishin no Jutsu | Naruto |
+| Sling Ring | Doctor Strange |
+| Shunshin no Jutsu | Naruto |
+| Apparition | Harry Potter |
+| Mjölnir | Thor |
+| Speed Force | The Flash |
+| Jack Out | The Matrix |
 
 ## Requirements
 
@@ -42,26 +62,33 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 
 ## Usage
 
-> The application interface is currently in Polish; English names are given in brackets.
-
 1. Launch **Vision** on your computer.
-2. Launch **Vision** on your phone and tap **Połącz z komputerem** (*Connect to computer*). Allow camera access when prompted during the first connection.
-3. In Teams, Zoom, Discord, or another application, select **DirectShow Softcam** as your camera.
+2. Choose the video source in the top bar: **Phone (Wi-Fi)** or one of your computer's cameras.
+3. For the phone: launch **Vision** on the phone and tap **Connect to computer**. Allow camera access when prompted.
+4. In Teams, Zoom, Discord or another application, select **DirectShow Softcam** as your camera.
 
 On the computer:
 
-- **Obróć o 90°** (*Rotate 90°*) and **Odbij lustrzanie** (*Mirror*) modify the video sent to the virtual camera.
-- **Tła** (*Backgrounds*) opens the background selection panel. **Dodaj tło…** (*Add background…*) copies the selected image or video to the library (`%AppData%\Vision\Backgrounds`). The most recently selected background is remembered.
-- **Teleportacja (T)** (*Teleportation*) works when a background is enabled.
+- The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
+- **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds`.
+- **Teleport** lets you pick the effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on.
+- **Settings** - default mirroring per source, start with Windows, start minimized, remember the last background and source, GPU/CPU for background removal, and the language.
+- The dot in the status bar is green while the source is connected; the pill in the top right corner shows whether the virtual camera is ready or in use.
 
-The preview window displays exactly what other people see.
+On the phone, resolution, quality and language are in **Settings** (gear icon). Swipe the panel down to close it.
+
+The preview window displays exactly what other people see. When the source disconnects, the virtual camera shows a black image instead of a frozen frame.
 
 ## Troubleshooting
 
 **Phone cannot find the computer**
 - Both devices must be on the same network. Guest networks on routers often block communication between connected devices.
 - In Windows, the network must be set to **Private** (*Settings → Network & Internet → Network properties*), because the firewall rules apply only to private networks.
-- Make sure Vision is running on your computer — the status bar should display "Czekam na telefon" (*Waiting for phone*).
+- Make sure Vision is running on your computer and **Phone (Wi-Fi)** is selected as the source — the status bar should display "Waiting for phone".
+
+**Computer camera shows "used by another app"**
+- A camera can be used by only one application at a time. Turn it off in Teams/Zoom and choose **DirectShow Softcam** there instead.
+- If there is no image at all, allow desktop apps to use the camera in *Settings → Privacy & security → Camera*.
 
 **Application cannot detect the "DirectShow Softcam" camera**
 - Close the application (for example, also exit Discord from the system tray) and launch it again — the camera list is loaded at startup.
@@ -97,7 +124,7 @@ regsvr32 third_party\softcam\softcam.dll
 ```
 src/
   Vision.Protocol/   shared protocol for phone and computer (frames, discovery, ports)
-  Vision.Desktop/    Windows application (WPF, MVVM): video reception, virtual camera, backgrounds, effects
+  Vision.Desktop/    Windows application (WPF, MVVM): phone and local cameras, virtual camera, backgrounds, effects
   Vision.Mobile/     Android application (.NET MAUI, CameraX): camera capture and video streaming
 tests/               unit tests
 tools/               developer tools (e.g. Vision.TestSender: sends test video without a phone)

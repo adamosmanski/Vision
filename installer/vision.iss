@@ -1,4 +1,4 @@
-; Instalator Vision dla Windows (Inno Setup 6).
+﻿; Instalator Vision dla Windows (Inno Setup 6).
 ;
 ; Budowanie (z katalogu głównego repozytorium):
 ;   dotnet publish src/Vision.Desktop -c Release -r win-x64 --self-contained true -o artifacts/pc
@@ -44,10 +44,42 @@ CloseApplications=yes
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+; Język kreatora wybierany automatycznie według języka systemu
+ShowLanguageDialog=auto
 
 [Languages]
-Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "french"; MessagesFile: "compiler:Languages\French.isl"
+Name: "german"; MessagesFile: "compiler:Languages\German.isl"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
+Name: "czech"; MessagesFile: "compiler:Languages\Czech.isl"
+Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
+Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
+
+[CustomMessages]
+RegisterCamera=Registering the virtual camera...
+ConfigureFirewall=Configuring the firewall...
+polish.RegisterCamera=Rejestruję kamerę wirtualną...
+polish.ConfigureFirewall=Konfiguruję zaporę...
+french.RegisterCamera=Enregistrement de la caméra virtuelle...
+french.ConfigureFirewall=Configuration du pare-feu...
+german.RegisterCamera=Virtuelle Kamera wird registriert...
+german.ConfigureFirewall=Firewall wird konfiguriert...
+spanish.RegisterCamera=Registrando la cámara virtual...
+spanish.ConfigureFirewall=Configurando el firewall...
+brazilianportuguese.RegisterCamera=Registrando a câmera virtual...
+brazilianportuguese.ConfigureFirewall=Configurando o firewall...
+italian.RegisterCamera=Registrazione della fotocamera virtuale...
+italian.ConfigureFirewall=Configurazione del firewall...
+czech.RegisterCamera=Registrace virtuální kamery...
+czech.ConfigureFirewall=Nastavování brány firewall...
+turkish.RegisterCamera=Sanal kamera kaydediliyor...
+turkish.ConfigureFirewall=Güvenlik duvarı yapılandırılıyor...
+japanese.RegisterCamera=仮想カメラを登録しています...
+japanese.ConfigureFirewall=ファイアウォールを構成しています...
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -65,7 +97,7 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopico
 [Run]
 ; Kamera wirtualna „DirectShow Softcam”
 Filename: "{sys}\regsvr32.exe"; Parameters: "/s ""{app}\softcam.dll"""; \
-  StatusMsg: "Rejestruję kamerę wirtualną..."; Flags: runhidden waituntilterminated
+  StatusMsg: "{cm:RegisterCamera}"; Flags: runhidden waituntilterminated
 
 ; Zapora: najpierw usuwamy stare reguły (przy aktualizacji), potem dodajemy nowe.
 ; Tylko sieci prywatne: w publicznych sieciach (kawiarnia, hotel) porty pozostają zamknięte.
@@ -73,7 +105,7 @@ Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (wykrywanie)"""; Flags: runhidden waituntilterminated
 Filename: "{sys}\netsh.exe"; \
   Parameters: "advfirewall firewall add rule name=""Vision (obraz)"" dir=in action=allow protocol=TCP localport={#FramesPort} profile=private program=""{app}\{#AppExe}"""; \
-  StatusMsg: "Konfiguruję zaporę..."; Flags: runhidden waituntilterminated
+  StatusMsg: "{cm:ConfigureFirewall}"; Flags: runhidden waituntilterminated
 Filename: "{sys}\netsh.exe"; \
   Parameters: "advfirewall firewall add rule name=""Vision (wykrywanie)"" dir=in action=allow protocol=UDP localport={#DiscoveryPort} profile=private program=""{app}\{#AppExe}"""; \
   Flags: runhidden waituntilterminated
