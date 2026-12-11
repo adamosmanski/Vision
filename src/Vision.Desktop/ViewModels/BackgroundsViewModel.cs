@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using Vision.Desktop.Backgrounds;
+using Vision.Desktop.Effects.Concealment;
 using Vision.Desktop.Segmentation;
 using Vision.Desktop.Services;
 using Vision.Desktop.Settings;
@@ -15,7 +16,11 @@ namespace Vision.Desktop.ViewModels;
 public sealed partial class BackgroundsViewModel(
     FramePipeline pipeline, AppSettings settings, IFilePickerService filePicker) : ObservableObject, IDisposable
 {
+    // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
+    // private const int CaptureCountdownSeconds = 3;
+
     private readonly SemaphoreSlim _applyLock = new(1, 1);
+    // private CleanPlateConcealment? _cleanPlate;
     private BackgroundCompositor? _compositor;
     private bool _suppressApply;
 
@@ -33,8 +38,11 @@ public sealed partial class BackgroundsViewModel(
         }
     }
 
-    [ObservableProperty]
-    public partial bool IsPanelOpen { get; set; } = false;
+    public bool IsPanelOpen
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
 
     public bool IsActive => _compositor is not null && SelectedItem is { IsNone: false };
 
@@ -82,29 +90,23 @@ public sealed partial class BackgroundsViewModel(
         {
             if (item.IsNone)
             {
-                pipeline.SetBackgroundCompositor(null);
                 _compositor?.ReplaceBackground(null)?.Dispose();
                 Save(null);
                 StatusChanged?.Invoke("Tło wyłączone");
                 return;
             }
 
-            if (_compositor is null)
-            {
-                StatusChanged?.Invoke("Ładuję model usuwania tła...");
-                var matter = await Task.Run(() => new BackgroundMatter(AppPaths.MattingModel));
-                _compositor = new BackgroundCompositor(matter);
-            }
+            await EnsureCompositorAsync();
 
             IBackgroundSource source = await Task.Run<IBackgroundSource>(() => item.IsVideo
                 ? new VideoBackground(item.FilePath!)
                 : new StaticBackground(item.FilePath!));
 
-            _compositor.ReplaceBackground(source)?.Dispose();
+            _compositor!.ReplaceBackground(source)?.Dispose();
             pipeline.SetBackgroundCompositor(_compositor);
 
             Save(item.FilePath);
-            StatusChanged?.Invoke($"Tło: {item.Name} ({_compositor.Provider})");
+            StatusChanged?.Invoke($"Tło: {item.Name} ({_compositor!.Provider})");
         }
         catch (Exception ex)
         {
@@ -137,5 +139,54 @@ public sealed partial class BackgroundsViewModel(
         pipeline.SetBackgroundCompositor(null);
         _compositor?.Dispose();
         _applyLock.Dispose();
+    }
+    private async Task EnsureCompositorAsync()
+    {
+        if (_compositor is not null) return;
+
+        StatusChanged?.Invoke("Ładuję model usuwania tła...");
+        var matter = await Task.Run(() => new BackgroundMatter(AppPaths.MattingModel));
+        // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
+        // _cleanPlate = new CleanPlateConcealment();
+        // _cleanPlate.Captured += () => StatusChanged?.Invoke("Tło zapamiętane – wróć do kadru i naciśnij T");
+        // _compositor = new BackgroundCompositor(matter, _cleanPlate);
+        _compositor = new BackgroundCompositor(matter, new InpaintConcealment());
+        StatusChanged?.Invoke($"Model gotowy ({_compositor.Provider})");
+    }
+    // TODO [DO ROZWOJU] Zapamiętywanie tła (niewidzialność bez własnego tła) – funkcja wyłączona, do dokończenia w przyszłości.
+    // [RelayCommand]
+    // private async Task CaptureBackgroundAsync()
+    // {
+    //     if (!await EnsureTeleportReadyAsync()) return;
+
+    //     for (int i = CaptureCountdownSeconds; i > 0; i--)
+    //     {
+    //         StatusChanged?.Invoke($"Wyjdź z kadru – zapamiętuję tło za {i} s...");
+    //         await Task.Delay(TimeSpan.FromSeconds(1));
+    //     }
+
+    //     _cleanPlate!.RequestCapture();
+    // }
+
+    // public bool HasCleanPlate => _cleanPlate?.HasPhoto == true;
+
+    public async Task<bool> EnsureTeleportReadyAsync()
+    {
+        await _applyLock.WaitAsync();
+        try
+        {
+            await EnsureCompositorAsync();
+            pipeline.SetBackgroundCompositor(_compositor);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            StatusChanged?.Invoke("Nie udało się przygotować teleportacji: " + ex.Message);
+            return false;
+        }
+        finally
+        {
+            _applyLock.Release();
+        }
     }
 }
