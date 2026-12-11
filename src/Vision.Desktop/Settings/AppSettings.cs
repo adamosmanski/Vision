@@ -7,6 +7,24 @@ public sealed class AppSettings
 {
     public string? LastBackground { get; set; }
 
+    public string? TeleportStyle { get; set; }
+
+    public string? TeleportColor { get; set; }
+
+    public string? LastSource { get; set; }
+
+    public bool MirrorCameras { get; set; } = true;
+
+    public bool MirrorPhone { get; set; }
+
+    public bool StartMinimized { get; set; }
+
+    public bool RememberSession { get; set; } = true;
+
+    public bool UseGpu { get; set; } = true;
+
+    public string? Language { get; set; }
+
     public static AppSettings Load()
     {
         try
@@ -30,7 +48,6 @@ public sealed class AppSettings
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            
         }
     }
 }

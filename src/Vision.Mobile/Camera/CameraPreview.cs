@@ -10,6 +10,8 @@ public sealed class CameraPreview : View
 
     internal event Action? RebindRequested;
 
+    public CameraPreview(bool useFrontCamera = false) => UseFrontCamera = useFrontCamera;
+
     public bool UseFrontCamera { get; private set; }
 
     public void SwitchCamera()
