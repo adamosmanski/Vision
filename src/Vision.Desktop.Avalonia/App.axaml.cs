@@ -25,7 +25,7 @@ public partial class App : Application
         Dispatcher.UIThread.UnhandledException += (_, e) => e.Handled = CrashHandler.CanKeepRunning(e.Exception);
 
         var settings = AppSettings.Load();
-        Vision.Desktop.Core.Video.OutputFormat.Configure(settings.OutputHeight);
+        Vision.Desktop.Core.Video.OutputFormat.Configure(settings.OutputHeight, settings.OutputFrameRate);
         Loc.Initialize(settings.Language);
         ThemeSwitcher.Apply((AppTheme)settings.Theme);
 

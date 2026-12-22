@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>Luz</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>Estabilización de imagen</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>Usa la estabilización óptica y electrónica si el teléfono la admite. Desactívala si la imagen se tambalea o parece recortada.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Ajustar al ordenador</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Usa la resolución y los fotogramas configurados en el ordenador. Cambiarlos a mano desactiva esta opción.</value></data>
 </root>

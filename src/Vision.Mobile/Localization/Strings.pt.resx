@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>Luz</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>Estabilização de imagem</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>Usa estabilização óptica e eletrônica quando o celular suporta. Desative se a imagem balançar ou parecer cortada.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Ajustar ao computador</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Usa a resolução e a taxa de quadros definidas no computador. Alterá-las manualmente desativa esta opção.</value></data>
 </root>

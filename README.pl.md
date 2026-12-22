@@ -19,7 +19,9 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Parowanie z komputerem** - telefon parujesz raz, skanując kod QR albo wpisując PIN; potem łączy się z Twoim komputerem sam, nawet gdy w tej samej sieci działają inne komputery z Vision (akademiki, biura). Bez wpisywania adresu IP.
 - **Kabel USB** - zamiast Wi-Fi możesz połączyć telefon kablem; Vision sam ustawia połączenie (raz trzeba włączyć debugowanie USB).
 - **Szyfrowany obraz** - obraz między telefonem a komputerem jest szyfrowany.
-- **H.264 i 1080p** - telefon wysyła obraz H.264 kodowany sprzętowo (kilka razy mniej danych niż JPEG), a kamera wirtualna działa w 720p albo 1080p. Gdy po drugiej stronie jest starsza aplikacja, Vision sam przechodzi na JPEG.
+- **H.264 i 1080p** - telefon wysyła obraz H.264 kodowany sprzętowo (kilka razy mniej danych niż JPEG), a kamera wirtualna działa w 720p albo 1080p oraz 30 albo 60 kl./s. Bitrate sam dopasowuje się do Wi-Fi. Gdy po drugiej stronie jest starsza aplikacja, Vision sam przechodzi na JPEG.
+- **Stream Deck i lokalne API** - teleport, zmiana efektu, tła albo kurtyny prywatności ze Stream Decka lub dowolnego narzędzia na komputerze (zobacz [Stream Deck i lokalne API](#stream-deck-i-lokalne-api)).
+- **Łatwy start i przeprowadzka** - krótki przewodnik przy pierwszym uruchomieniu (język, telefon, test obrazu) i jeden plik do przeniesienia ustawień i teł na inny komputer.
 - **Stan telefonu** - poziom baterii i temperatura telefonu widoczne na komputerze.
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow (Windows) albo `v4l2loopback` (Linux). Na Windows aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa; na Linuksie status pokazuje, czy urządzenie kamery wirtualnej jest gotowe, brakuje go albo wystąpił błąd.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła. Wycinanie osoby działa na karcie graficznej (DirectML na Windows, opcjonalnie CUDA na Linuksie) albo na procesorze.
@@ -160,6 +162,24 @@ Vision zapamiętuje ustawienia, rozmiar i położenie okna oraz ostatnio otwarty
 3. W OBS dodaj źródło **Spout2 Capture** i wybierz nadawcę **Vision**.
 
 Ze Spout2 krawędzie są gładkie (bez kolorowej obwódki we włosach), a efekty teleportacji, np. dym czy błyskawice, pozostają widoczne wokół Ciebie.
+
+## Stream Deck i lokalne API
+
+Vision można sterować ze Stream Decka, Touch Portala, AutoHotkey, skryptów i każdego narzędzia, które wysyła żądania HTTP na tym samym komputerze.
+
+1. W Vision włącz **Ustawienia → Lokalne API (Stream Deck)**. Vision pokaże token i przykładowy adres.
+2. W aplikacji Stream Deck zainstaluj wtyczkę wysyłającą żądania sieciowe, np. **API Ninja** ze sklepu Stream Deck, i dodaj jej akcję do przycisku.
+3. Wklej adres z tabeli poniżej ze swoim tokenem, np. `http://127.0.0.1:5005/api/teleport?token=TWOJ_TOKEN`. Działa GET i POST.
+
+| Adres | Co robi |
+|---|---|
+| `/api/status` | Zwraca stan w JSON: telefon, teleport, efekt, kurtyna, tło oraz listy efektów i teł |
+| `/api/teleport` | Uruchamia teleport (wymaga własnego tła) |
+| `/api/effect?id=blink` | Wybiera efekt teleportu po id z `/api/status`; `id=random` włącza losowe efekty |
+| `/api/background?id=next` | Zmienia tło: `next`, `previous`, `none`, `blur`, `color`, numer z `/api/status` albo nazwa pliku |
+| `/api/privacy?state=toggle` | Kurtyna prywatności: `on`, `off` albo `toggle` |
+
+API nasłuchuje tylko na `127.0.0.1`, więc inne urządzenia w sieci nie mają do niego dostępu, a każde żądanie wymaga tokenu (w adresie jako `token=` albo w nagłówku `Authorization: Bearer`). **Wygeneruj nowy token** w Ustawieniach unieważnia poprzedni.
 
 ## Wersja na Linuksa (eksperymentalna)
 

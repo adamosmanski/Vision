@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>Lumière</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>Stabilisation de l'image</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>Utilise la stabilisation optique et électronique si le téléphone la prend en charge. Désactivez-la si l'image ondule ou semble recadrée.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>S'adapter à l'ordinateur</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Utilise la résolution et la fréquence d'images réglées sur l'ordinateur. Les modifier à la main désactive cette option.</value></data>
 </root>

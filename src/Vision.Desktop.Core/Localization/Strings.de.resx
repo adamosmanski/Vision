@@ -282,5 +282,41 @@ Details stehen im Protokoll: {1}</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Privatsphäre-Vorhang ({0})</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>Ausgabeauflösung</value></data>
   <data name="Output.RestartNeeded" xml:space="preserve"><value>Starte Vision neu, um die neue Auflösung zu verwenden.</value></data>
-  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtuelle Kamera: {0} × {1}, 30 fps</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtuelle Kamera: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Bilder pro Sekunde</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>Lokale API (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Steuerung durch andere Apps auf diesem Computer erlauben</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>Stream Deck und andere Tools auf diesem Computer können einen Teleport starten, Effekt oder Hintergrund wechseln und den Privatsphäre-Vorhang schalten. Nur dieser Computer kann sich verbinden, und jede Anfrage braucht das Token.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Token</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Beispielanfrage (Teleport)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Neues Token erzeugen</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>Die lokale API konnte auf Port {0} nicht starten: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Auf einen anderen Computer übertragen</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Speichert Ihre Einstellungen, eigenen Hintergründe und das Portalbild in einer .vision-Datei. Gekoppelte Telefone und das API-Token sind nicht enthalten, koppeln Sie Ihr Telefon am neuen Computer also erneut.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Exportieren…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>Importieren…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Vision-Einstellungen exportieren</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Vision-Einstellungen importieren</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision-Einstellungen</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>Einstellungen in {0} gespeichert.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Einstellungen importiert ({0} neue Hintergründe). Starten Sie Vision neu, um alles zu übernehmen.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>Starten Sie Vision neu, um die importierten Einstellungen zu übernehmen.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>Die Datei konnte nicht gespeichert werden: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>Diese Datei ist keine gültige Vision-Einstellungsdatei.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Erste Schritte</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Einführung erneut anzeigen</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>Schritt {0} von {1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Sprache wählen</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision verwendet diese Sprache überall. Sie können sie später in den Einstellungen ändern.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Kamera verbinden</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>Um Ihr Telefon zu nutzen, installieren Sie darauf Vision, verbinden Sie es mit demselben WLAN oder per USB-Kabel, klicken Sie dann auf Koppeln und scannen Sie den QR-Code. Lieber eine Webcam? Wählen Sie sie oben im Fenster in der Quellenliste.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Bild prüfen</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>Das Bild kommt an, Vision ist bereit.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>Noch kein Bild. Gehen Sie zurück und verbinden Sie Ihr Telefon oder wählen Sie eine Webcam.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>Weiter</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Zurück</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Überspringen</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Fertig</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Jetzt neu starten</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision konnte sich nicht selbst neu starten. Schließen Sie es und öffnen Sie es erneut.</value></data>
 </root>

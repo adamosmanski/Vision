@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>Lampu</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>Stabilisasi gambar</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>Menggunakan stabilisasi optik dan elektronik jika ponsel mendukung. Matikan jika gambar bergoyang atau tampak terpotong.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Sesuaikan dengan komputer</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Memakai resolusi dan laju bingkai yang diatur di komputer. Mengubahnya secara manual akan mematikan opsi ini.</value></data>
 </root>

@@ -211,6 +211,7 @@
                                 <Picker ItemsSource="{Binding RemoteEffects}"
                                         SelectedItem="{Binding SelectedRemoteEffect, Mode=TwoWay}"
                                         IsEnabled="{Binding CanPickRemoteEffect}"
+                                        SemanticProperties.Description="{loc:T Key=Remote_Effect}"
                                         Title="{loc:T Key=Remote_Effect}" TextColor="White" TitleColor="#B0B0C0"
                                         FontSize="13" HeightRequest="40" Margin="8,0,0,0" VerticalOptions="Center" />
                                 <Button Grid.Column="1" Text="🎲" Command="{Binding ToggleRemoteRandomCommand}"
@@ -290,6 +291,7 @@
                                     <Label Text="{loc:T Key=Label_AutoConnect}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
                                            VerticalOptions="Center" />
                                     <Switch Grid.Column="1" IsToggled="{Binding AutoConnect}"
+                                            SemanticProperties.Description="{loc:T Key=Label_AutoConnect}"
                                             OnColor="{StaticResource Accent}" ThumbColor="White" />
                                 </Grid>
                                 <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
@@ -322,6 +324,19 @@
 
                         <Label Text="{loc:T Key=Section_Picture}" TextColor="{DynamicResource TextPrimary}" FontSize="16"
                                FontAttributes="Bold" Margin="4,6,0,-4" />
+
+                        <Border Style="{StaticResource CardBox}">
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <Label Text="{loc:T Key=Label_MatchComputer}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
+                                           VerticalOptions="Center" />
+                                    <Switch Grid.Column="1" IsToggled="{Binding MatchComputer}"
+                                            SemanticProperties.Description="{loc:T Key=Label_MatchComputer}"
+                                            OnColor="{StaticResource Accent}" ThumbColor="White" />
+                                </Grid>
+                                <Label Text="{loc:T Key=MatchComputer_Hint}" TextColor="{DynamicResource TextMuted}" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Border>
 
                         <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="10">
@@ -383,6 +398,7 @@
                                 </Grid>
                                 <Slider Minimum="30" Maximum="95"
                                         Value="{Binding JpegQuality}"
+                                        SemanticProperties.Description="{loc:T Key=Label_Quality}"
                                         MinimumTrackColor="{StaticResource Accent}"
                                         MaximumTrackColor="{DynamicResource Hairline}"
                                         ThumbColor="{StaticResource AccentLight}" />
@@ -396,6 +412,7 @@
                                     <Label Text="{loc:T Key=Label_Stabilization}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
                                            VerticalOptions="Center" />
                                     <Switch Grid.Column="1" IsToggled="{Binding Stabilization}"
+                                            SemanticProperties.Description="{loc:T Key=Label_Stabilization}"
                                             OnColor="{StaticResource Accent}" ThumbColor="White" />
                                 </Grid>
                                 <Label Text="{loc:T Key=Stabilization_Hint}" TextColor="{DynamicResource TextMuted}" FontSize="12" />
@@ -458,6 +475,7 @@
                                     <Label Text="{loc:T Key=Update_Auto}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
                                            VerticalOptions="Center" />
                                     <Switch Grid.Column="1" IsToggled="{Binding AutoUpdate}"
+                                            SemanticProperties.Description="{loc:T Key=Update_Auto}"
                                             OnColor="{StaticResource Accent}" ThumbColor="White" />
                                 </Grid>
                                 <Button Text="{loc:T Key=Update_CheckNow}" Command="{Binding CheckUpdatesCommand}"

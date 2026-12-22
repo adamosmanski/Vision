@@ -47,6 +47,16 @@ public sealed class AppSettings
 
     public int OutputHeight { get; set; } = 720;
 
+    public int OutputFrameRate { get; set; } = 30;
+
+    public bool ApiEnabled { get; set; }
+
+    public int ApiPort { get; set; } = 5005;
+
+    public string? ApiToken { get; set; }
+
+    public bool SetupDone { get; set; }
+
     public bool RememberSession { get; set; } = true;
 
     public bool UseGpu { get; set; } = true;

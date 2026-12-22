@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>लाइट</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>इमेज स्टेबिलाइज़ेशन</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>फ़ोन सपोर्ट करे तो ऑप्टिकल और इलेक्ट्रॉनिक स्टेबिलाइज़ेशन इस्तेमाल करता है। तस्वीर डगमगाए या कटी दिखे तो इसे बंद करें.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>कंप्यूटर के अनुसार</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>कंप्यूटर पर सेट रिज़ॉल्यूशन और फ़्रेम रेट का उपयोग करता है. हाथ से बदलने पर यह बंद हो जाता है.</value></data>
 </root>

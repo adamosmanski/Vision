@@ -282,5 +282,41 @@
   <data name="Privacy.Tip" xml:space="preserve"><value>प्राइवेसी पर्दा ({0})</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>आउटपुट रेज़ोल्यूशन</value></data>
   <data name="Output.RestartNeeded" xml:space="preserve"><value>नया रेज़ोल्यूशन इस्तेमाल करने के लिए Vision दोबारा शुरू करें.</value></data>
-  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>वर्चुअल कैमरा: {0} × {1}, 30 fps</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>वर्चुअल कैमरा: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>फ़्रेम प्रति सेकंड</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>लोकल API (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>इस कंप्यूटर के दूसरे ऐप्स से नियंत्रण की अनुमति दें</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>इस कंप्यूटर पर Stream Deck और दूसरे टूल टेलीपोर्ट शुरू कर सकते हैं, इफ़ेक्ट या बैकग्राउंड बदल सकते हैं और प्राइवेसी पर्दा चालू-बंद कर सकते हैं. केवल यही कंप्यूटर जुड़ सकता है और हर अनुरोध के लिए टोकन ज़रूरी है.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>टोकन</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>उदाहरण अनुरोध (टेलीपोर्ट)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>नया टोकन बनाएं</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>लोकल API पोर्ट {0} पर शुरू नहीं हो सका: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>दूसरे कंप्यूटर पर ले जाएं</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>आपकी सेटिंग्स, आपके बैकग्राउंड और पोर्टल इमेज को एक .vision फ़ाइल में सहेजता है. पेयर किए गए फ़ोन और API टोकन शामिल नहीं होते, इसलिए नए कंप्यूटर पर फ़ोन फिर से पेयर करें.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>निर्यात करें…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>आयात करें…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Vision सेटिंग्स निर्यात करें</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Vision सेटिंग्स आयात करें</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision सेटिंग्स</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>सेटिंग्स {0} में सहेजी गईं.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>सेटिंग्स आयात हो गईं ({0} नए बैकग्राउंड). सब कुछ लागू करने के लिए Vision फिर से शुरू करें.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>आयात की गई सेटिंग्स लागू करने के लिए Vision फिर से शुरू करें.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>फ़ाइल सहेजी नहीं जा सकी: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>यह फ़ाइल मान्य Vision सेटिंग्स फ़ाइल नहीं है.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>शुरुआत करें</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>शुरुआती गाइड दिखाएं</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>चरण {0} / {1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>अपनी भाषा चुनें</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision हर जगह इसी भाषा का उपयोग करेगा. आप इसे बाद में सेटिंग्स में बदल सकते हैं.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>कैमरा जोड़ें</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>फ़ोन का उपयोग करने के लिए उस पर Vision इंस्टॉल करें, उसे उसी Wi-Fi से या USB केबल से जोड़ें, फिर पेयर दबाएं और QR कोड स्कैन करें. वेबकैम पसंद है? उसे विंडो के ऊपर स्रोत सूची से चुनें.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>तस्वीर जांचें</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>तस्वीर आ रही है, इसलिए Vision तैयार है.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>अभी कोई तस्वीर नहीं है. वापस जाएं और अपना फ़ोन जोड़ें या वेबकैम चुनें.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>आगे</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>पीछे</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>छोड़ें</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>हो गया</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>अभी फिर से शुरू करें</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision खुद फिर से शुरू नहीं हो सका. इसे बंद करके फिर से खोलें.</value></data>
 </root>

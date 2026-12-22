@@ -44,6 +44,7 @@ public partial class MainWindow : Window
         CreateTrayIcon();
         _hotkey.Pressed += action => Dispatcher.UIThread.Post(() => OnHotkey(action));
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        _viewModel.CloseRequested += Close;
         _viewModel.HotkeysChanged += UpdateHotkey;
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
 
@@ -207,6 +208,12 @@ public partial class MainWindow : Window
 
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
+        if (e.Key == Key.Escape)
+        {
+            e.Handled = _viewModel.HandleEscape();
+            return;
+        }
+        if (e.Source is TextBox) return;
         if (e.Key == Key.T && _viewModel.TeleportCommand.CanExecute(null))
         {
             _viewModel.TeleportCommand.Execute(null);

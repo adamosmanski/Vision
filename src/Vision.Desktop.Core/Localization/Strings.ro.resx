@@ -282,5 +282,41 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Cortină de confidențialitate ({0})</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>Rezoluția de ieșire</value></data>
   <data name="Output.RestartNeeded" xml:space="preserve"><value>Reporniți Vision pentru a folosi noua rezoluție.</value></data>
-  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Cameră virtuală: {0} × {1}, 30 fps</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Cameră virtuală: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Cadre pe secundă</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>API local (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Permite controlul din alte aplicații de pe acest computer</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>Stream Deck și alte instrumente de pe acest computer pot porni o teleportare, pot schimba efectul sau fundalul și pot comuta cortina de confidențialitate. Doar acest computer se poate conecta, iar fiecare cerere necesită tokenul.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Token</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Cerere de exemplu (teleportare)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Generează un token nou</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>API-ul local nu a putut porni pe portul {0}: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Mută pe alt computer</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Salvează setările, fundalurile proprii și imaginea portalului într-un singur fișier .vision. Telefoanele asociate și tokenul API nu sunt incluse, așa că asociază din nou telefonul pe noul computer.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Exportă…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>Importă…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Exportă setările Vision</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Importă setările Vision</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Setări Vision</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>Setările au fost salvate în {0}.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Setările au fost importate ({0} fundaluri noi). Repornește Vision pentru a aplica totul.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>Repornește Vision pentru a aplica setările importate.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>Fișierul nu a putut fi salvat: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>Acest fișier nu este un fișier de setări Vision valid.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Primii pași</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Afișează ghidul de început</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>Pasul {0} din {1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Alege limba</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision va folosi această limbă peste tot. O poți schimba mai târziu din Setări.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Conectează o cameră</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>Pentru a folosi telefonul, instalează Vision pe el, conectează-l la aceeași rețea Wi-Fi sau printr-un cablu USB, apoi apasă Asociază și scanează codul QR. Preferi o cameră web? Alege-o din lista de surse din partea de sus a ferestrei.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Verifică imaginea</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>Imaginea sosește, deci Vision este gata.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>Încă nu există imagine. Revino și conectează telefonul sau alege o cameră web.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>Înainte</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Înapoi</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Omite</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Gata</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Repornește acum</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision nu s-a putut reporni singur. Închide-l și deschide-l din nou.</value></data>
 </root>

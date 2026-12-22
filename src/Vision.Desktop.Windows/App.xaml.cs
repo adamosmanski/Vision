@@ -20,6 +20,7 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        AppRestart.WaitForPrevious(e.Args);
         _instance = SingleInstance.TryAcquire();
         if (_instance is null)
         {
@@ -33,8 +34,8 @@ public partial class App : Application
         DispatcherUnhandledException += OnUnexpectedError;
 
         var settings = AppSettings.Load();
-        Core.Video.OutputFormat.Configure(settings.OutputHeight);
-        AppLog.Info($"Output {Core.Video.OutputFormat.Width}x{Core.Video.OutputFormat.Height}");
+        Core.Video.OutputFormat.Configure(settings.OutputHeight, settings.OutputFrameRate);
+        AppLog.Info($"Output {Core.Video.OutputFormat.Width}x{Core.Video.OutputFormat.Height} at {Core.Video.OutputFormat.FrameRate} fps");
         Loc.Initialize(settings.Language);
         ThemeManager.Apply((AppTheme)settings.Theme);
         base.OnStartup(e);

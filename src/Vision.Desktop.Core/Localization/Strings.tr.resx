@@ -282,5 +282,41 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Gizlilik perdesi ({0})</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>Çıkış çözünürlüğü</value></data>
   <data name="Output.RestartNeeded" xml:space="preserve"><value>Yeni çözünürlüğü kullanmak için Vision'ı yeniden başlatın.</value></data>
-  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Sanal kamera: {0} × {1}, 30 fps</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Sanal kamera: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Saniyedeki kare sayısı</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>Yerel API (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Bu bilgisayardaki diğer uygulamaların kontrol etmesine izin ver</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>Bu bilgisayardaki Stream Deck ve diğer araçlar ışınlanma başlatabilir, efekti veya arka planı değiştirebilir ve gizlilik perdesini açıp kapatabilir. Yalnızca bu bilgisayar bağlanabilir ve her istek belirteç gerektirir.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Belirteç</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Örnek istek (ışınlanma)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Yeni belirteç oluştur</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>Yerel API {0} numaralı bağlantı noktasında başlatılamadı: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Başka bir bilgisayara taşı</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Ayarlarınızı, kendi arka planlarınızı ve portal görselini tek bir .vision dosyasına kaydeder. Eşlenmiş telefonlar ve API belirteci dahil edilmez; yeni bilgisayarda telefonunuzu yeniden eşleyin.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Dışa aktar…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>İçe aktar…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Vision ayarlarını dışa aktar</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Vision ayarlarını içe aktar</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision ayarları</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>Ayarlar {0} dosyasına kaydedildi.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Ayarlar içe aktarıldı ({0} yeni arka plan). Tümünü uygulamak için Vision'ı yeniden başlatın.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>İçe aktarılan ayarları uygulamak için Vision'ı yeniden başlatın.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>Dosya kaydedilemedi: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>Bu dosya geçerli bir Vision ayar dosyası değil.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Başlarken</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Başlangıç rehberini göster</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>Adım {0}/{1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Dilinizi seçin</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision bu dili her yerde kullanır. Daha sonra Ayarlar'dan değiştirebilirsiniz.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Bir kamera bağlayın</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>Telefonunuzu kullanmak için Vision'ı telefona kurun, aynı Wi-Fi ağına veya USB kablosuyla bağlayın, ardından Eşle'ye basıp QR kodunu tarayın. Web kamerası mı tercih edersiniz? Pencerenin üstündeki kaynak listesinden seçin.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Görüntüyü kontrol edin</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>Görüntü geliyor, Vision hazır.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>Henüz görüntü yok. Geri dönüp telefonunuzu bağlayın veya bir web kamerası seçin.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>İleri</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Geri</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Atla</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Bitti</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Şimdi yeniden başlat</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision kendini yeniden başlatamadı. Kapatıp yeniden açın.</value></data>
 </root>

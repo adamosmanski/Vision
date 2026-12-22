@@ -282,5 +282,41 @@
   <data name="Privacy.Tip" xml:space="preserve"><value>プライバシーカーテン ({0})</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>出力解像度</value></data>
   <data name="Output.RestartNeeded" xml:space="preserve"><value>新しい解像度を使うには Vision を再起動してください。</value></data>
-  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>仮想カメラ: {0} × {1}、30 fps</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>仮想カメラ: {0} × {1}、{2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>フレームレート</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>ローカル API（Stream Deck）</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>このコンピューターの他のアプリからの操作を許可</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>このコンピューターの Stream Deck などのツールから、テレポートの開始、エフェクトや背景の変更、プライバシーカーテンの切り替えができます。接続できるのはこのコンピューターだけで、すべてのリクエストにトークンが必要です。</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>トークン</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>リクエストの例（テレポート）</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>新しいトークンを生成</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>ポート {0} でローカル API を開始できませんでした: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>別のコンピューターへ移行</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>設定、追加した背景、ポータル画像を 1 つの .vision ファイルに保存します。ペアリング済みの電話と API トークンは含まれないため、新しいコンピューターで電話をもう一度ペアリングしてください。</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>エクスポート…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>インポート…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Vision の設定をエクスポート</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Vision の設定をインポート</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision の設定</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>設定を {0} に保存しました。</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>設定をインポートしました（新しい背景: {0}）。すべてを反映するには Vision を再起動してください。</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>インポートした設定を反映するには Vision を再起動してください。</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>ファイルを保存できませんでした: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>このファイルは有効な Vision の設定ファイルではありません。</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>はじめに</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>はじめにガイドを表示</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>ステップ {0}/{1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>言語を選択</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision はこの言語を全体で使用します。あとで設定から変更できます。</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>カメラを接続</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>電話を使うには、電話に Vision をインストールし、同じ Wi-Fi に接続するか USB ケーブルでつないでから、ペアリングを押して QR コードを読み取ります。Web カメラを使う場合は、ウィンドウ上部のソース一覧から選んでください。</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>映像を確認</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>映像が届いています。Vision の準備ができました。</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>まだ映像がありません。戻って電話を接続するか、Web カメラを選んでください。</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>次へ</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>戻る</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>スキップ</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>完了</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>今すぐ再起動</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision を再起動できませんでした。閉じてからもう一度開いてください。</value></data>
 </root>

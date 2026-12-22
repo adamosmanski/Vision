@@ -19,7 +19,9 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Pairing with your computer** - pair the phone once by scanning a QR code or entering a PIN; after that it connects to your computer automatically, even when other computers with Vision are on the same network (dorms, offices). No IP address needed.
 - **USB cable** - connect the phone with a cable instead of Wi-Fi: Vision sets the connection up by itself (USB debugging has to be turned on once).
 - **Encrypted video** - the picture travels between the phone and the computer encrypted.
-- **H.264 and 1080p** - the phone sends hardware-encoded H.264 video (several times less data than JPEG), and the virtual camera can run at 720p or 1080p. With an older app on the other side Vision uses JPEG by itself.
+- **H.264 and 1080p** - the phone sends hardware-encoded H.264 video (several times less data than JPEG), and the virtual camera can run at 720p or 1080p and 30 or 60 fps. The bitrate follows your Wi-Fi by itself. With an older app on the other side Vision uses JPEG by itself.
+- **Stream Deck and local API** - start a teleport, switch effects, backgrounds or the privacy curtain from Stream Deck or any tool on your computer (see [Stream Deck and the local API](#stream-deck-and-the-local-api)).
+- **Easy start and moving** - a short guide on first launch (language, phone, picture test), and one file to move your settings and backgrounds to another computer.
 - **Phone status** - battery level and temperature of the phone are shown on the computer.
 - **Virtual camera** - video is available to any application that supports DirectShow cameras (Windows) or `v4l2loopback` (Linux). On Windows the app shows whether Teams, Zoom or another app is currently using it; on Linux the status shows whether the virtual camera device is ready, missing or failed.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML on Windows, optional CUDA on Linux) or on the CPU.
@@ -160,6 +162,24 @@ To appear over your game or scene without your room:
 3. In OBS, add a **Spout2 Capture** source and select the sender **Vision**.
 
 With Spout2 the edges are smooth (no colored fringe in the hair) and teleport effects such as smoke or lightning stay visible around you.
+
+## Stream Deck and the local API
+
+Vision can be controlled by Stream Deck, Touch Portal, AutoHotkey, scripts or any tool that sends HTTP requests on the same computer.
+
+1. In Vision, turn on **Settings → Local API (Stream Deck)**. Vision shows a token and an example address.
+2. In the Stream Deck app, install a plugin that sends web requests, for example **API Ninja** from the Stream Deck store, and add its action to a key.
+3. Paste an address from the table below with your token, for example `http://127.0.0.1:5005/api/teleport?token=YOUR_TOKEN`. GET and POST both work.
+
+| Address | What it does |
+|---|---|
+| `/api/status` | Returns the state as JSON: phone, teleport, effect, privacy, background and the lists of effects and backgrounds |
+| `/api/teleport` | Starts a teleport (needs a custom background) |
+| `/api/effect?id=blink` | Chooses a teleport effect by its id from `/api/status`; `id=random` turns on random effects |
+| `/api/background?id=next` | Changes the background: `next`, `previous`, `none`, `blur`, `color`, a number from `/api/status` or the file name |
+| `/api/privacy?state=toggle` | Privacy curtain: `on`, `off` or `toggle` |
+
+The API listens only on `127.0.0.1`, so other devices on the network cannot reach it, and every request needs the token (in the address as `token=` or in the `Authorization: Bearer` header). **Generate a new token** in Settings makes the old one stop working.
 
 ## Linux port (experimental)
 
