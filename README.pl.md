@@ -1,6 +1,7 @@
 # Vision
 [![Downloads](https://img.shields.io/github/downloads/adamosmanski/Vision/total)](https://github.com/adamosmanski/Vision/releases)
-[![Release](https://img.shields.io/github/v/release/adamosmanski/Vision?include_prereleases)](https://github.com/adamosmanski/Vision/releases)
+[![Release](https://img.shields.io/github/v/release/adamosmanski/Vision)](https://github.com/adamosmanski/Vision/releases)
+[![Build](https://github.com/adamosmanski/Vision/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/adamosmanski/Vision/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/adamosmanski/Vision)](LICENSE)
 [![AppImage](https://img.shields.io/badge/AppImage-catalog-1F6FEB?logo=linux&logoColor=white)](https://appimage.github.io/Vision/)
 [![buycoffee.to](https://img.shields.io/badge/buycoffee.to-%E2%98%95-FFDD00)](https://buycoffee.to/laos144)
@@ -425,6 +426,8 @@ sudo firewall-cmd --list-ports
 - Android zatrzymuje aparat, gdy aplikacja przechodzi w tło. Vision nie pozwala ekranowi zgasnąć samoczynnie, ale ręczne zablokowanie telefonu przerwie przesyłanie.
 
 ## Budowanie ze źródeł
+
+Chcesz pomóc? Gałęzie, pull requesty i tłumaczenia opisuje [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Wymagane (Windows): Visual Studio 2026 z obciążeniami **Programowanie aplikacji klasycznych .NET** i **Programowanie aplikacji wieloplatformowych .NET (MAUI)** oraz zestawem Android SDK. Wersja .NET SDK jest określona w `global.json`.
 
