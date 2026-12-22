@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Image for the portal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Random effect each time you vanish</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Images</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Open log folder</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Couldn't open the log folder: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Something went wrong, but Vision is still running.
+
+{0}
+
+Details are in the log: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision ran into repeated errors and has to close.
+
+{0}
+
+Details are in the log: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Privacy curtain</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Press keys…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Restore defaults</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Click a shortcut, then press a key with Ctrl, Alt or Shift. Esc cancels.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} is already used by the other shortcut.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Privacy curtain</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Blur the picture</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Freeze the picture</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Privacy curtain on</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Privacy curtain off</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Privacy curtain on - others see a hidden picture</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Privacy curtain ({0})</value></data>
 </root>

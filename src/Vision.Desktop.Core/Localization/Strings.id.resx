@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Gambar untuk portal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Efek acak setiap kali Anda menghilang</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Gambar</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Buka folder log</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Tidak dapat membuka folder log: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Terjadi kesalahan, tetapi Vision tetap berjalan.
+
+{0}
+
+Detailnya ada di log: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision mengalami kesalahan berulang dan harus ditutup.
+
+{0}
+
+Detailnya ada di log: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Pintasan keyboard</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teleportasi</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Tirai privasi</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Tekan tombol…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Kembalikan bawaan</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Klik pintasan, lalu tekan tombol bersama Ctrl, Alt, atau Shift. Esc membatalkan.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} sudah dipakai oleh pintasan lain.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Tirai privasi</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Buramkan gambar</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Bekukan gambar</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Tirai privasi aktif</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Tirai privasi nonaktif</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Tirai privasi - orang lain melihat gambar tersembunyi</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Tirai privasi ({0})</value></data>
 </root>

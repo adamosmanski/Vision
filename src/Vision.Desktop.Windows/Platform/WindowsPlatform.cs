@@ -33,7 +33,10 @@ public sealed class WindowsPlatform : IDesktopPlatform
 
     public bool IsStartupEnabled => StartupService.IsEnabled;
 
-    public string TeleportHotkeyText => GlobalHotkey.Text;
+    public HotkeyBinding DefaultHotkey(HotkeyAction action) =>
+        new(Control: true, Alt: true, Shift: false, Meta: false, Key: action == HotkeyAction.Teleport ? "T" : "P");
+
+    public bool CanCustomizeHotkeys => true;
 
     public IReadOnlyList<int> FramePorts { get; } = [Ports.Frames];
 

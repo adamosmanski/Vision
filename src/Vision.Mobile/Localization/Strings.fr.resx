@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>Image</value></data>
   <data name="Section_App" xml:space="preserve"><value>Application</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Aide</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Partager le journal</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Journal Vision</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>Le journal est encore vide.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Exposition</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Lumière</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Stabilisation de l'image</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Utilise la stabilisation optique et électronique si le téléphone la prend en charge. Désactivez-la si l'image ondule ou semble recadrée.</value></data>
 </root>

@@ -21,7 +21,10 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
 
     public bool IsStartupEnabled => StartupService.IsEnabled;
 
-    public string TeleportHotkeyText => X11GlobalHotkey.Text;
+    public HotkeyBinding DefaultHotkey(HotkeyAction action) =>
+        new(Control: true, Alt: true, Shift: true, Meta: false, Key: action == HotkeyAction.Teleport ? "T" : "P");
+
+    public bool CanCustomizeHotkeys => true;
 
     public IReadOnlyList<int> FramePorts { get; } = [Ports.Frames];
 

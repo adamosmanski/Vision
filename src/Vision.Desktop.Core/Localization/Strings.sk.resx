@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Obrázok do portálu</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Náhodný efekt pri každom zmiznutí</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Obrázky</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Otvoriť priečinok s protokolmi</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Priečinok s protokolmi sa nepodarilo otvoriť: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Niečo sa pokazilo, ale Vision beží ďalej.
+
+{0}
+
+Podrobnosti sú v protokole: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision narazil na opakované chyby a musí sa zavrieť.
+
+{0}
+
+Podrobnosti sú v protokole: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Klávesové skratky</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Clona súkromia</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Stlačte klávesy…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Obnoviť predvolené</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Kliknite na skratku a stlačte kláves spolu s Ctrl, Alt alebo Shift. Esc zruší.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} už používa druhá skratka.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Clona súkromia</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Rozmazať obraz</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Zmraziť obraz</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Clona súkromia zapnutá</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Clona súkromia vypnutá</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Clona súkromia - ostatní vidia skrytý obraz</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Clona súkromia ({0})</value></data>
 </root>

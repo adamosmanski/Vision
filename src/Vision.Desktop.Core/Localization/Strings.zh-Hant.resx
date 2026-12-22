@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>傳送門圖片</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>每次消失時隨機特效</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>圖片</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>開啟記錄檔資料夾</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>無法開啟記錄檔資料夾：{0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>發生問題，但 Vision 仍在執行。
+
+{0}
+
+詳細資訊請見記錄檔：{1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision 反覆發生錯誤，必須關閉。
+
+{0}
+
+詳細資訊請見記錄檔：{1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>鍵盤快速鍵</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>瞬間移動</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>隱私布幕</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>請按下按鍵…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>還原預設值</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>點選快速鍵，然後同時按下 Ctrl、Alt 或 Shift 與另一個按鍵。Esc 取消。</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} 已被另一個快速鍵使用。</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>隱私布幕</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>模糊畫面</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>凍結畫面</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>隱私布幕已開啟</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>隱私布幕已關閉</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>隱私布幕已開啟 - 他人看到的是被遮住的畫面</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>隱私布幕（{0}）</value></data>
 </root>

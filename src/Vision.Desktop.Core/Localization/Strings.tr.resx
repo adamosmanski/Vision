@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Portal için görsel</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Her kayboluşta rastgele efekt</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Görseller</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Günlük klasörünü aç</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Günlük klasörü açılamadı: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Bir şeyler ters gitti ama Vision çalışmaya devam ediyor.
+
+{0}
+
+Ayrıntılar günlükte: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision tekrarlanan hatalarla karşılaştı ve kapanması gerekiyor.
+
+{0}
+
+Ayrıntılar günlükte: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Klavye kısayolları</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Işınlanma</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Gizlilik perdesi</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Tuşlara basın…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Varsayılanlara dön</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Bir kısayola tıklayın, ardından Ctrl, Alt veya Shift ile bir tuşa basın. Esc iptal eder.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} zaten diğer kısayol tarafından kullanılıyor.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Gizlilik perdesi</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Görüntüyü bulanıklaştır</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Görüntüyü dondur</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Gizlilik perdesi açık</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Gizlilik perdesi kapalı</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Gizlilik perdesi - diğerleri gizlenmiş görüntü görür</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Gizlilik perdesi ({0})</value></data>
 </root>

@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Ảnh cho cổng</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Hiệu ứng ngẫu nhiên mỗi lần biến mất</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Ảnh</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Mở thư mục nhật ký</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Không thể mở thư mục nhật ký: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Đã xảy ra lỗi, nhưng Vision vẫn đang chạy.
+
+{0}
+
+Chi tiết có trong nhật ký: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision gặp lỗi lặp lại và phải đóng.
+
+{0}
+
+Chi tiết có trong nhật ký: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Dịch chuyển</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Màn che riêng tư</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Nhấn phím…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Nhấp vào một phím tắt, rồi nhấn một phím cùng Ctrl, Alt hoặc Shift. Esc để hủy.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} đã được phím tắt khác sử dụng.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Màn che riêng tư</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Làm mờ hình ảnh</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Đóng băng hình ảnh</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Đã bật màn che riêng tư</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Đã tắt màn che riêng tư</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Màn che riêng tư - người khác thấy hình ảnh đã bị che</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Màn che riêng tư ({0})</value></data>
 </root>

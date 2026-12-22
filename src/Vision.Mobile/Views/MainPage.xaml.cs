@@ -38,7 +38,9 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
         _camera.FrameReady += _viewModel.OnFrame;
         _camera.Focused += OnCameraFocused;
         _camera.ZoomChanged += OnCameraZoomChanged;
+        _camera.FeaturesChanged += OnCameraFeatures;
         _camera.SetZoom(_viewModel.Zoom);
+        _camera.SetExposure(_viewModel.Exposure);
         PreviewHost.Children.Clear();
         PreviewHost.Children.Add(_camera);
         return true;
@@ -54,6 +56,7 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
         camera.FrameReady -= _viewModel.OnFrame;
         camera.Focused -= OnCameraFocused;
         camera.ZoomChanged -= OnCameraZoomChanged;
+        camera.FeaturesChanged -= OnCameraFeatures;
         PreviewHost.Children.Remove(camera);
         camera.Handler?.DisconnectHandler();
         DeviceDisplay.Current.KeepScreenOn = false;
@@ -64,6 +67,12 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
     public void ApplyCameraSettings() => _camera?.ApplySettings();
 
     public void SetZoom(double zoom) => _camera?.SetZoom(zoom);
+
+    public void SetTorch(bool on) => _camera?.SetTorch(on);
+
+    public void SetExposure(double exposure) => _camera?.SetExposure(exposure);
+
+    private void OnCameraFeatures(CameraFeatures features) => MainThread.BeginInvokeOnMainThread(() => _viewModel.OnCameraFeatures(features));
 
     private void OnCameraZoomChanged(double zoom) => MainThread.BeginInvokeOnMainThread(() => _viewModel.OnPinchZoom(zoom));
 

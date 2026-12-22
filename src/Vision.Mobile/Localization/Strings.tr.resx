@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>Görüntü</value></data>
   <data name="Section_App" xml:space="preserve"><value>Uygulama</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Yardım</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Günlüğü paylaş</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Vision günlüğü</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>Günlük henüz boş.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Pozlama</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Işık</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Görüntü sabitleme</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Telefon destekliyorsa optik ve elektronik sabitlemeyi kullanır. Görüntü sallanıyor veya kırpılmış görünüyorsa kapatın.</value></data>
 </root>

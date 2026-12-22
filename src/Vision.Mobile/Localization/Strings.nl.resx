@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>Beeld</value></data>
   <data name="Section_App" xml:space="preserve"><value>App</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Logboek delen</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Vision-logboek</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>Het logboek is nog leeg.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Belichting</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Beeldstabilisatie</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Gebruikt optische en elektronische stabilisatie als de telefoon dat ondersteunt. Zet het uit als het beeld wiebelt of bijgesneden lijkt.</value></data>
 </root>

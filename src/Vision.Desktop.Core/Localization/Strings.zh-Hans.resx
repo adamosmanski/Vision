@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>传送门图片</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>每次消失时随机效果</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>图片</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>打开日志文件夹</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>无法打开日志文件夹：{0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>出现了问题，但 Vision 仍在运行。
+
+{0}
+
+详细信息见日志：{1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision 反复出错，需要关闭。
+
+{0}
+
+详细信息见日志：{1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>键盘快捷键</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>传送</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>隐私幕布</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>请按下按键…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>恢复默认</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>点击一个快捷键，然后同时按下 Ctrl、Alt 或 Shift 和另一个键。Esc 取消。</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} 已被另一个快捷键使用。</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>隐私幕布</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>模糊画面</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>冻结画面</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>隐私幕布已开启</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>隐私幕布已关闭</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>隐私幕布已开启 - 他人看到的是被遮挡的画面</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>隐私幕布（{0}）</value></data>
 </root>

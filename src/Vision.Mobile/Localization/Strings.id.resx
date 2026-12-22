@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>Gambar</value></data>
   <data name="Section_App" xml:space="preserve"><value>Aplikasi</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Bantuan</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Bagikan log</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Log Vision</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>Log masih kosong.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Eksposur</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Lampu</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Stabilisasi gambar</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Menggunakan stabilisasi optik dan elektronik jika ponsel mendukung. Matikan jika gambar bergoyang atau tampak terpotong.</value></data>
 </root>

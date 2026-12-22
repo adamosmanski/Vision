@@ -1,5 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 
+using Vision.Desktop.Core.Services;
+
 namespace Vision.Desktop.Avalonia.Services;
 
 public sealed partial class X11GlobalHotkey : IGlobalHotkey
@@ -12,39 +14,45 @@ public sealed partial class X11GlobalHotkey : IGlobalHotkey
     private const uint ControlMask = 1 << 2;
     private const uint Mod1Mask = 1 << 3;
     private const uint Mod2Mask = 1 << 4;
-    private const ulong KeysymT = 0x74;
+    private const uint Mod4Mask = 1 << 6;
+    private const uint RelevantModifiers = ShiftMask | ControlMask | Mod1Mask | Mod4Mask;
+    private const int StateOffset = 80;
+    private const int KeycodeOffset = 84;
 
     private static readonly uint[] IgnoredModifiers = [0, LockMask, Mod2Mask, LockMask | Mod2Mask];
     private static readonly XErrorHandler IgnoreErrors = (_, _) => 0;
 
     private readonly CancellationTokenSource _stop = new();
     private Thread? _thread;
+    private CancellationTokenSource _run = new();
     private volatile bool _failed;
 
-    public static string Text => "Ctrl+Alt+Shift+T";
+    public event Action<HotkeyAction>? Pressed;
 
-    public event Action? Pressed;
-
-    public bool TrySetEnabled(bool enabled)
+    public IReadOnlyList<HotkeyAction> Apply(IReadOnlyDictionary<HotkeyAction, HotkeyBinding> bindings)
     {
-        if (!enabled)
-        {
-            Stop();
-            return true;
-        }
+        Stop();
+        if (bindings.Count == 0) return [];
 
-        if (_thread is not null) return !_failed;
-        if (Environment.GetEnvironmentVariable("DISPLAY") is null) return false;
+        var failed = bindings.Where(b => b.Value.X11Keysym is null).Select(b => b.Key).ToList();
+        var usable = bindings.Where(b => b.Value.X11Keysym is not null).ToList();
+        if (usable.Count == 0) return failed;
+        if (Environment.GetEnvironmentVariable("DISPLAY") is null) return [.. bindings.Keys];
 
         _failed = false;
+        _run = CancellationTokenSource.CreateLinkedTokenSource(_stop.Token);
+        var token = _run.Token;
         var ready = new ManualResetEventSlim();
-        _thread = new Thread(() => Run(ready)) { IsBackground = true, Name = "X11 hotkey" };
+        _thread = new Thread(() => Run(usable, ready, token)) { IsBackground = true, Name = "X11 hotkey" };
         _thread.Start();
         ready.Wait(TimeSpan.FromSeconds(2));
-        return !_failed;
+        return _failed ? [.. bindings.Keys] : failed;
     }
 
-    private void Run(ManualResetEventSlim ready)
+    private static uint Modifiers(HotkeyBinding binding) =>
+        (binding.Control ? ControlMask : 0) | (binding.Alt ? Mod1Mask : 0) | (binding.Shift ? ShiftMask : 0) | (binding.Meta ? Mod4Mask : 0);
+
+    private void Run(List<KeyValuePair<HotkeyAction, HotkeyBinding>> bindings, ManualResetEventSlim ready, CancellationToken token)
     {
         nint display = 0;
         try
@@ -58,15 +66,18 @@ public sealed partial class X11GlobalHotkey : IGlobalHotkey
 
             XSetErrorHandler(IgnoreErrors);
             var root = XDefaultRootWindow(display);
-            int keycode = XKeysymToKeycode(display, KeysymT);
-            uint modifiers = ControlMask | Mod1Mask | ShiftMask;
-            foreach (var extra in IgnoredModifiers)
-                XGrabKey(display, keycode, modifiers | extra, root, 0, GrabModeAsync, GrabModeAsync);
+            var grabs = bindings
+                .Select(b => (Action: b.Key, Keycode: XKeysymToKeycode(display, b.Value.X11Keysym!.Value), Modifiers: Modifiers(b.Value)))
+                .Where(g => g.Keycode != 0)
+                .ToList();
+            foreach (var grab in grabs)
+                foreach (var extra in IgnoredModifiers)
+                    XGrabKey(display, grab.Keycode, grab.Modifiers | extra, root, 0, GrabModeAsync, GrabModeAsync);
             XSync(display, 0);
             ready.Set();
 
             var buffer = new byte[192];
-            while (!_stop.IsCancellationRequested)
+            while (!token.IsCancellationRequested)
             {
                 if (XPending(display) == 0)
                 {
@@ -75,12 +86,18 @@ public sealed partial class X11GlobalHotkey : IGlobalHotkey
                 }
 
                 XNextEvent(display, buffer);
-                if (BitConverter.ToInt32(buffer, 0) == KeyPress)
-                    Pressed?.Invoke();
+                if (BitConverter.ToInt32(buffer, 0) != KeyPress) continue;
+
+                uint state = BitConverter.ToUInt32(buffer, StateOffset) & RelevantModifiers;
+                int keycode = (int)BitConverter.ToUInt32(buffer, KeycodeOffset);
+                foreach (var grab in grabs)
+                    if (grab.Keycode == keycode && grab.Modifiers == state)
+                        Pressed?.Invoke(grab.Action);
             }
 
-            foreach (var extra in IgnoredModifiers)
-                XUngrabKey(display, keycode, modifiers | extra, root);
+            foreach (var grab in grabs)
+                foreach (var extra in IgnoredModifiers)
+                    XUngrabKey(display, grab.Keycode, grab.Modifiers | extra, root);
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
         {
@@ -97,14 +114,16 @@ public sealed partial class X11GlobalHotkey : IGlobalHotkey
     private void Stop()
     {
         if (_thread is null) return;
-        _stop.Cancel();
+        _run.Cancel();
         _thread.Join(TimeSpan.FromSeconds(1));
         _thread = null;
+        _run.Dispose();
     }
 
     public void Dispose()
     {
         Stop();
+        _stop.Cancel();
         _stop.Dispose();
     }
 

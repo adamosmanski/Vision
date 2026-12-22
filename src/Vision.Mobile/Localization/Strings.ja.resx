@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>映像</value></data>
   <data name="Section_App" xml:space="preserve"><value>アプリ</value></data>
   <data name="Section_Help" xml:space="preserve"><value>ヘルプ</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>ログを共有</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Vision ログ</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>ログはまだ空です。</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>露出</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>手ぶれ補正</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>端末が対応していれば光学式と電子式の手ぶれ補正を使います。映像が揺れる、または切り取られて見える場合はオフにしてください。</value></data>
 </root>

@@ -42,8 +42,10 @@ public partial class MainWindow : Window
             WindowState = WindowState.Minimized;
 
         CreateTrayIcon();
-        _hotkey.Pressed += () => Dispatcher.UIThread.Post(Teleport);
+        _hotkey.Pressed += action => Dispatcher.UIThread.Post(() => OnHotkey(action));
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        _viewModel.HotkeysChanged += UpdateHotkey;
+        AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
 
         Loc.LanguageChanged += UpdateMaximizedState;
 
@@ -74,6 +76,7 @@ public partial class MainWindow : Window
             Loc.LanguageChanged -= UpdateMaximizedState;
             Loc.LanguageChanged -= BuildTrayMenu;
             _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+            _viewModel.HotkeysChanged -= UpdateHotkey;
             _hotkey.Dispose();
             if (Application.Current is { } app)
                 TrayIcon.SetIcons(app, new TrayIcons());
@@ -169,14 +172,37 @@ public partial class MainWindow : Window
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(MainViewModel.GlobalTeleportHotkey))
-            UpdateHotkey();
+    }
+
+    private void OnHotkey(HotkeyAction action)
+    {
+        if (action == HotkeyAction.Privacy)
+            _viewModel.TogglePrivacyCommand.Execute(null);
+        else
+            Teleport();
     }
 
     private void UpdateHotkey()
     {
-        if (!_hotkey.TrySetEnabled(_viewModel.GlobalTeleportHotkey))
-            _viewModel.ReportHotkeyFailed();
+        foreach (var failed in _hotkey.Apply(_viewModel.ActiveHotkeys))
+            _viewModel.ReportHotkeyFailed(failed);
+    }
+
+    private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (_viewModel.RecordingHotkey is null) return;
+
+        if (e.Key is Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt or Key.LeftShift or Key.RightShift or Key.LWin or Key.RWin)
+        {
+            e.Handled = true;
+            return;
+        }
+
+        var modifiers = e.KeyModifiers;
+        e.Handled = _viewModel.FinishRecording(
+            modifiers.HasFlag(KeyModifiers.Control), modifiers.HasFlag(KeyModifiers.Alt),
+            modifiers.HasFlag(KeyModifiers.Shift), modifiers.HasFlag(KeyModifiers.Meta),
+            e.Key.ToString(), e.Key == Key.Escape);
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)

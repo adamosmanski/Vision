@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>छवि</value></data>
   <data name="Section_App" xml:space="preserve"><value>ऐप</value></data>
   <data name="Section_Help" xml:space="preserve"><value>सहायता</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>लॉग साझा करें</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Vision लॉग</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>लॉग अभी खाली है।</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>एक्सपोज़र</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>लाइट</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>इमेज स्टेबिलाइज़ेशन</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>फ़ोन सपोर्ट करे तो ऑप्टिकल और इलेक्ट्रॉनिक स्टेबिलाइज़ेशन इस्तेमाल करता है। तस्वीर डगमगाए या कटी दिखे तो इसे बंद करें।</value></data>
 </root>

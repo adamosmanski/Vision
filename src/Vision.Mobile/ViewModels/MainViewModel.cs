@@ -9,6 +9,7 @@ using Vision.Mobile.Localization;
 using Vision.Mobile.Networking;
 using Vision.Mobile.Services;
 using Vision.Protocol;
+using Vision.Protocol.Diagnostics;
 using Vision.Protocol.Session;
 
 namespace Vision.Mobile.ViewModels;
@@ -46,6 +47,8 @@ public sealed partial class MainViewModel : ObservableObject
     private const string QualityKey = "jpeg_quality";
     private const string FrameRateKey = "frame_rate";
     private const string AutoConnectKey = "auto_connect";
+    private const string ExposureKey = "exposure";
+    private const string StabilizationKey = "stabilization";
     private const double HotTemperature = 42.0;
     private const int LowBattery = 15;
 
@@ -93,6 +96,9 @@ public sealed partial class MainViewModel : ObservableObject
         var fps = Preferences.Default.Get(FrameRateKey, 30);
         SelectedFrameRate = FrameRates.FirstOrDefault(f => f.Fps == fps) ?? FrameRates[0];
         AutoConnect = Preferences.Default.Get(AutoConnectKey, true);
+        Stabilization = Preferences.Default.Get(StabilizationKey, true);
+        CameraSettings.Stabilization = Stabilization;
+        Exposure = Preferences.Default.Get(ExposureKey, 0.0);
         SelectedTheme = Themes[Math.Clamp(Preferences.Default.Get(ThemeService.PreferenceKey, 0), 0, Themes.Count - 1)];
 
         var language = Preferences.Default.Get(LanguageKey, string.Empty);
@@ -217,6 +223,77 @@ public sealed partial class MainViewModel : ObservableObject
         HasRemote = false;
         RemoteEffects.Clear();
         SelectedRemoteEffect = null;
+    }
+
+    [ObservableProperty]
+    public partial double Exposure { get; set; }
+
+    partial void OnExposureChanged(double value)
+    {
+        _camera.SetExposure(value);
+        Preferences.Default.Set(ExposureKey, value);
+    }
+
+    [RelayCommand]
+    private void ResetExposure()
+    {
+        Haptics.Play();
+        Exposure = 0;
+    }
+
+    [ObservableProperty]
+    public partial bool Stabilization { get; set; }
+
+    partial void OnStabilizationChanged(bool value)
+    {
+        CameraSettings.Stabilization = value;
+        Preferences.Default.Set(StabilizationKey, value);
+        if (!_ready) return;
+        Haptics.Play();
+        _camera.ApplyCameraSettings();
+    }
+
+    [ObservableProperty]
+    public partial bool CanAdjustExposure { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsScreenLightVisible))]
+    public partial bool IsFrontCamera { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanUseLight { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsScreenLightVisible))]
+    [NotifyPropertyChangedFor(nameof(LightButtonColor))]
+    public partial bool IsLightOn { get; set; }
+
+    public bool IsScreenLightVisible => IsLightOn && IsFrontCamera && !IsBlackScreen;
+
+    public Color LightButtonColor => IsLightOn ? Color.FromArgb("#F5B700") : Color.FromArgb("#B3000000");
+
+    [RelayCommand]
+    private void ToggleLight()
+    {
+        Haptics.Play();
+        IsLightOn = !IsLightOn;
+        ApplyLight();
+    }
+
+    public void OnCameraFeatures(CameraFeatures features)
+    {
+        IsFrontCamera = features.IsFront;
+        CanAdjustExposure = features.HasExposure;
+        CanUseLight = features.HasFlash || features.IsFront;
+        if (!CanUseLight) IsLightOn = false;
+        ApplyLight();
+    }
+
+    private void ApplyLight()
+    {
+        _camera.SetTorch(IsLightOn && !IsFrontCamera);
+        if (IsBlackScreen) return;
+        ScreenDimmer.SetBrightness(IsLightOn && IsFrontCamera ? 1f : null);
     }
 
     [ObservableProperty]
@@ -518,6 +595,12 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     public partial string Status { get; set; }
 
+    partial void OnStatusChanged(string value)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+            AppLog.Info(value);
+    }
+
     [ObservableProperty]
     public partial string Stats { get; set; }
 
@@ -721,7 +804,11 @@ public sealed partial class MainViewModel : ObservableObject
 
         Haptics.Play();
         IsBlackScreen = !IsBlackScreen;
-        ScreenDimmer.Set(IsBlackScreen);
+        OnPropertyChanged(nameof(IsScreenLightVisible));
+        if (IsBlackScreen)
+            ScreenDimmer.Set(true);
+        else
+            ApplyLight();
     }
 
     [RelayCommand]
@@ -749,6 +836,20 @@ public sealed partial class MainViewModel : ObservableObject
 
     [RelayCommand]
     private Task OpenRepositoryAsync() => Launcher.Default.OpenAsync("https://github.com/adamosmanski/Vision");
+
+    [RelayCommand]
+    private async Task ShareLogsAsync()
+    {
+        if (AppLog.CurrentFile is not { } path || !File.Exists(path))
+        {
+            Status = Loc.T("Log_Empty");
+            return;
+        }
+
+        string copy = Path.Combine(FileSystem.CacheDirectory, "vision-log.txt");
+        File.WriteAllText(copy, AppLog.ReadRecent(256 * 1024));
+        await Share.Default.RequestAsync(new ShareFileRequest(Loc.T("Log_ShareTitle"), new ShareFile(copy, "text/plain")));
+    }
 
     partial void OnSelectedResolutionChanged(ResolutionOption value)
     {
@@ -806,6 +907,8 @@ public sealed partial class MainViewModel : ObservableObject
         if (++_frames % 30 == 0)
         {
             var text = Loc.T("Stats_Format", _frames, CameraStats.JpegMs, connection.Dropped, jpeg.Length / 1024);
+            if (connection.RoundTripMs is { } ping)
+                text += $" · ping {ping:F0} ms";
             MainThread.BeginInvokeOnMainThread(() => Stats = text);
         }
     }
@@ -1040,11 +1143,10 @@ public sealed partial class MainViewModel : ObservableObject
         CloseConnection();
         IsConnected = false;
         _camera.StopCamera();
+        IsLightOn = false;
         if (IsBlackScreen)
-        {
             IsBlackScreen = false;
-            ScreenDimmer.Set(false);
-        }
+        ScreenDimmer.Set(false);
         Stats = string.Empty;
         SetStatus(status);
     }

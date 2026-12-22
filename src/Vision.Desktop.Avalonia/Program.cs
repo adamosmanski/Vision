@@ -6,6 +6,7 @@ using Vision.Desktop.Core.Services;
 using Vision.Desktop.Avalonia;
 using Vision.Desktop.Core.Diagnostics;
 using Vision.Desktop.Core.Video;
+using Vision.Protocol.Diagnostics;
 
 if (args.Length > 0 && args[0] is "--headless-verify")
     return await RunHeadlessAsync(args);
@@ -13,6 +14,9 @@ if (args.Length > 0 && args[0] is "--headless-verify")
 using var instance = SingleInstance.TryAcquire();
 if (instance is null)
     return 0;
+
+AppLog.Initialize(AppPaths.Logs, OperatingSystem.IsMacOS() ? "Vision for macOS" : "Vision for Linux", AppPaths.Version);
+CrashHandler.Install();
 
 App.Instance = instance;
 BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);

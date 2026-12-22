@@ -9,6 +9,7 @@ public sealed class PhoneConnection : IDisposable
     private readonly TcpClient _client;
     private readonly ClientSession _session;
     private readonly CancellationTokenSource _cts = new();
+    private readonly LatencyProbe _probe = new();
     private uint _frameNumber;
     private int _busy;
     private int _dropped;
@@ -26,6 +27,7 @@ public sealed class PhoneConnection : IDisposable
     public byte[]? PairingKey => _session.PairingKey;
     public bool IsUsb { get; }
     public int Dropped => _dropped;
+    public double? RoundTripMs => _probe.RoundTripMs;
 
     public event Action<string>? Disconnected;
     public event Action<RemoteState>? RemoteStateReceived;
@@ -42,6 +44,7 @@ public sealed class PhoneConnection : IDisposable
             var session = await Handshake.ConnectAsync(client.GetStream(), credentials, cts.Token);
             var connection = new PhoneConnection(client, session, credentials.Mode == HandshakeMode.Usb);
             connection.Watch();
+            _ = LatencyProbe.RunAsync(session.Channel, connection._probe, connection._cts.Token);
             return connection;
         }
         catch
@@ -106,8 +109,18 @@ public sealed class PhoneConnection : IDisposable
         {
             while (await _session.Channel.ReceiveAsync(_cts.Token) is { } message)
             {
-                if (message.Type == MessageType.RemoteState && Messages.DecodeRemoteState(message.Payload) is { } state)
-                    RemoteStateReceived?.Invoke(state);
+                switch (message.Type)
+                {
+                    case MessageType.RemoteState when Messages.DecodeRemoteState(message.Payload) is { } state:
+                        RemoteStateReceived?.Invoke(state);
+                        break;
+                    case MessageType.Ping when message.Payload.Length == Messages.PingSize:
+                        await SendAsync(MessageType.Pong, message.Payload.ToArray());
+                        break;
+                    case MessageType.Pong:
+                        _probe.OnPong(message.Payload);
+                        break;
+                }
             }
         }
         catch (Exception ex)

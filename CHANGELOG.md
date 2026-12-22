@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.3.0
+
+Works with any 3.1, 3.2 or 3.3 app on the other side. Ping needs 3.3 on both sides; with an older app it simply isn't shown.
+
+### Computer
+
+- **Privacy curtain** - a lock button next to Teleport, and a shortcut (Ctrl+Alt+P on Windows, Ctrl+Alt+Shift+P on Linux), blur or freeze the picture that others see. A badge over the preview shows that it is on. Choose blur or freeze in Settings.
+- **Your own shortcuts** - Settings → Keyboard shortcuts: click a shortcut and press a new key combination with Ctrl, Alt, Shift or Win/Super. Works for teleport and the privacy curtain on Windows and Linux.
+- **Live ping** - the statistics under the preview show the delay to the phone.
+- **Logs** - Vision writes the important events and errors to a log in `%AppData%\Vision\Logs` (Windows) or `~/.config/Vision/Logs` (Linux, macOS). The log rotates at 512 KB and keeps three files, so it never takes more than about 1.5 MB. Repeated messages are written once a minute at most. The button next to the version in Settings opens the folder.
+- **Unexpected errors** - an error no longer just closes the app: Vision shows what happened, writes the details to the log and keeps running. Only after several errors in a row does it close.
+
+### Phone (Android)
+
+- **Exposure** - a ☀ slider under the zoom brightens or darkens the picture in the camera itself. Tap ☀ to reset it.
+- **Light** - 🔦 turns on the flashlight with the rear camera. With the front camera the screen turns into a bright frame that lights up your face.
+- **Image stabilization** - Settings → Picture: optical and electronic stabilization when the phone supports it (on by default).
+- **Live ping** - shown in the statistics on the phone.
+- **Logs** - Settings → Share log sends the phone's log (also limited to about 1.5 MB) by e-mail or any app. The log is not included in phone backups.
+
 ## 3.2.0
 
 Phone and computer are both at 3.2.0 again. The connection did not change, so any 3.1 or 3.2 app works with any 3.1 or 3.2 app on the other side; the phone remote needs 3.2 on both.

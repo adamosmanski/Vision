@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>影像</value></data>
   <data name="Section_App" xml:space="preserve"><value>應用程式</value></data>
   <data name="Section_Help" xml:space="preserve"><value>說明</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>分享記錄檔</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Vision 記錄檔</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>記錄檔仍是空的。</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>曝光</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>補光</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>畫面防手震</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>手機支援時使用光學與電子防手震。如果畫面晃動或看起來被裁切，請關閉。</value></data>
 </root>

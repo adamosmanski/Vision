@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>영상</value></data>
   <data name="Section_App" xml:space="preserve"><value>앱</value></data>
   <data name="Section_Help" xml:space="preserve"><value>도움말</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>로그 공유</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Vision 로그</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>아직 로그가 없습니다.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>노출</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>조명</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>흔들림 보정</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>휴대폰이 지원하면 광학 및 전자식 흔들림 보정을 사용합니다. 화면이 흔들리거나 잘려 보이면 끄세요.</value></data>
 </root>

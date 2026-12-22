@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>पोर्टल के लिए छवि</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>हर बार गायब होने पर रैंडम इफ़ेक्ट</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>चित्र</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>लॉग फ़ोल्डर खोलें</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>लॉग फ़ोल्डर नहीं खुल सका: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>कुछ गड़बड़ हो गई, लेकिन Vision चलता रहेगा।
+
+{0}
+
+विवरण लॉग में है: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision में बार-बार त्रुटियाँ आईं और इसे बंद करना होगा।
+
+{0}
+
+विवरण लॉग में है: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>कीबोर्ड शॉर्टकट</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>टेलीपोर्ट</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>प्राइवेसी पर्दा</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>कुंजियाँ दबाएँ…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>डिफ़ॉल्ट बहाल करें</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>किसी शॉर्टकट पर क्लिक करें, फिर Ctrl, Alt या Shift के साथ कोई कुंजी दबाएँ। Esc रद्द करता है।</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} पहले से दूसरे शॉर्टकट में उपयोग हो रहा है।</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>प्राइवेसी पर्दा</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>तस्वीर धुंधली करें</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>तस्वीर रोकें</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>प्राइवेसी पर्दा चालू</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>प्राइवेसी पर्दा बंद</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>प्राइवेसी पर्दा चालू - दूसरों को छिपी हुई तस्वीर दिखती है</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>प्राइवेसी पर्दा ({0})</value></data>
 </root>

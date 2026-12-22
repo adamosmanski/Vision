@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>画面</value></data>
   <data name="Section_App" xml:space="preserve"><value>应用</value></data>
   <data name="Section_Help" xml:space="preserve"><value>帮助</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>分享日志</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Vision 日志</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>日志仍为空。</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>曝光</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>补光</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>画面防抖</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>手机支持时使用光学和电子防抖。如果画面晃动或看起来被裁切，请关闭。</value></data>
 </root>
