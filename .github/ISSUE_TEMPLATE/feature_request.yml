@@ -1,0 +1,28 @@
+name: Feature request
+description: An idea for Vision.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in English or Polish.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Vision to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      description: What are you trying to do, and how do you do it today?
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      multiple: true
+      options:
+        - Computer (Windows)
+        - Computer (Linux)
+        - Computer (macOS)
+        - Phone (Android)
