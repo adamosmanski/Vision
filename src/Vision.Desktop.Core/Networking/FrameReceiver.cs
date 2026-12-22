@@ -18,6 +18,7 @@ public sealed class FrameReceiver : IDisposable
     private TcpListener? _listener;
     private CancellationTokenSource? _session;
     private SecureChannel? _channel;
+    private LatencyProbe? _probe;
 
     public FrameReceiver(IReadOnlyList<int> ports, ServerIdentity identity, IServerAuthenticator authenticator)
     {
@@ -38,6 +39,8 @@ public sealed class FrameReceiver : IDisposable
     public event Action? Disconnected;
 
     public int Port { get; private set; }
+
+    public double? RoundTripMs => Volatile.Read(ref _probe)?.RoundTripMs;
 
     public void DisconnectPhone()
     {
@@ -146,24 +149,30 @@ public sealed class FrameReceiver : IDisposable
                 Paired?.Invoke(session.Hello, key);
 
             Volatile.Write(ref _channel, session.Channel);
+            var probe = new LatencyProbe();
+            Volatile.Write(ref _probe, probe);
             Connected?.Invoke(session.Hello);
+            var pings = LatencyProbe.RunAsync(session.Channel, probe, sessionCts.Token);
             try
             {
-                await ReceiveLoopAsync(session.Channel, sessionCts.Token);
+                await ReceiveLoopAsync(session.Channel, probe, sessionCts.Token);
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
             }
             finally
             {
+                sessionCts.Cancel();
+                await pings;
                 Volatile.Write(ref _channel, null);
+                Volatile.Write(ref _probe, null);
                 Volatile.Write(ref _session, null);
                 Disconnected?.Invoke();
             }
         }
     }
 
-    private async Task ReceiveLoopAsync(SecureChannel channel, CancellationToken ct)
+    private async Task ReceiveLoopAsync(SecureChannel channel, LatencyProbe probe, CancellationToken ct)
     {
         while (true)
         {
@@ -184,6 +193,14 @@ public sealed class FrameReceiver : IDisposable
 
                 case MessageType.RemoteCommand when Messages.DecodeRemoteCommand(message.Payload) is { } command:
                     RemoteCommandReceived?.Invoke(command);
+                    break;
+
+                case MessageType.Ping when message.Payload.Length == Messages.PingSize:
+                    await channel.SendAsync(MessageType.Pong, message.Payload, ct);
+                    break;
+
+                case MessageType.Pong:
+                    probe.OnPong(message.Payload);
                     break;
             }
         }

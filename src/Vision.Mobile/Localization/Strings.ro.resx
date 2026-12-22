@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>Imagine</value></data>
   <data name="Section_App" xml:space="preserve"><value>Aplicație</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Ajutor</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Partajează jurnalul</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Jurnal Vision</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>Jurnalul este încă gol.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Expunere</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Lumină</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Stabilizarea imaginii</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Folosește stabilizarea optică și electronică dacă telefonul o acceptă. Dezactivați-o dacă imaginea se clatină sau pare decupată.</value></data>
 </root>

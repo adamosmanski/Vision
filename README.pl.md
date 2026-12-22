@@ -27,6 +27,10 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Pilot w telefonie** - gdy obie strony mają Vision 3.2, a na komputerze jest włączone własne tło, telefon pokazuje wąski pilot: wybierzesz efekt teleportacji, włączysz losowy efekt i znikniesz albo pojawisz się prosto z telefonu.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu. Aplikacja na telefon też sama sprawdza nowe wersje i pobiera je do instalatora Androida.
+- **Kurtyna prywatności** - jednym kliknięciem albo skrótem rozmyjesz lub zamrozisz obraz, który widzą inni, np. gdy ktoś wejdzie do pokoju.
+- **Własne skróty** - wybierasz globalne skróty do teleportacji i kurtyny prywatności (Windows i Linux).
+- **Sterowanie aparatem telefonu** - suwak ekspozycji, stabilizacja obrazu, latarka przy tylnym aparacie i podświetlenie ekranem, które oświetla twarz przy przednim aparacie.
+- **Ping na żywo i logi** - opóźnienie połączenia telefon–komputer widać na bieżąco, a obie aplikacje zapisują mały log (najwyżej ok. 1,5 MB), który otworzysz albo udostępnisz, gdy coś pójdzie nie tak.
 - **Motyw jasny i ciemny** - na komputerze i telefonie, zgodnie z systemem albo do wyboru.
 - **20 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski (brazylijski), włoski, czeski, słowacki, węgierski, rumuński, niderlandzki, turecki, japoński, koreański, chiński uproszczony i tradycyjny, indonezyjski, wietnamski i hindi; zmiana bez restartu.
 
@@ -130,7 +134,7 @@ Po stronie komputera:
 - **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds` na Windows, `~/.config/Vision/Backgrounds` na Linuksie albo `~/Library/Application Support/Vision/Backgrounds` na macOS. **Kolor jednolity** zastępuje tło zielonym, niebieskim lub purpurowym dla OBS, **Wygładzanie krawędzi** zmiękcza krawędzie sylwetki, a **Wypełnienie sylwetki** sprawia, że ciemne ubranie nie robi się półprzezroczyste.
 - Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport kolor dymu dla BAMF! albo miejsce widoczne w portalu Sling Ring). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest albo **Losowy efekt przy każdym zniknięciu** (pojawiasz się tym samym efektem). Każdy kafelek pokazuje krótki animowany podgląd swojego efektu.
 - **Telefon** - parowanie (kod QR i PIN), sparowane telefony, połączenie USB oraz bateria i temperatura telefonu.
-- **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z systemem, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje (Windows).
+- **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z systemem, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, skróty klawiszowe i tryb kurtyny prywatności, karta graficzna/procesor do usuwania tła, język oraz aktualizacje (Windows). Przycisk logów obok numeru wersji otwiera folder z logami.
 - Przycisk **słońce / księżyc** na lewym pasku przełącza motyw jasny i ciemny. Dopóki go nie użyjesz, Vision korzysta z motywu systemu.
 - Kropka na pasku stanu jest zielona, gdy źródło jest połączone; pigułka w prawym górnym rogu pokazuje, czy kamera wirtualna jest gotowa, czy jej brakuje, czy wystąpił błąd (na Windows także, czy jest w użyciu).
 

@@ -164,6 +164,16 @@
             <Grid Grid.Column="1" Background="Black">
                 <Image Source="{Binding Preview}" Stretch="Uniform" />
 
+                <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,16,0,0" Padding="12,6"
+                        Background="#CC1E1E28" CornerRadius="12" IsHitTestVisible="False"
+                        Visibility="{Binding IsPrivacyOn, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="White"
+                                   VerticalAlignment="Center" Margin="0,0,7,0" />
+                        <TextBlock Text="{loc:T Privacy.Badge}" Foreground="White" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
                 <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,16"
                         Background="{DynamicResource OverlayBrush}" BorderBrush="{DynamicResource OverlayBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="6">
                     <StackPanel Orientation="Horizontal">
@@ -179,6 +189,8 @@
                                 ToolTip="{loc:T Ui.Mirror}" Command="{Binding MirrorCommand}" />
                         <Button Content="&#xE777;" Style="{StaticResource IconButton}" Margin="2,0,0,0"
                                 ToolTip="{loc:T Ui.ResetImage}" Command="{Binding ResetImageCommand}" />
+                        <Button Content="&#xE72E;" Style="{StaticResource IconButton}" Margin="2,0,0,0"
+                                ToolTip="{Binding PrivacyToolTip}" Command="{Binding TogglePrivacyCommand}" />
                         <Border Width="1" Background="{DynamicResource ControlBorderBrush}" Margin="8,6" />
                         <Button Style="{StaticResource AccentButton}" Margin="0"
                                 Command="{Binding TeleportCommand}"
@@ -593,6 +605,8 @@
                                 <DockPanel>
                                     <Button DockPanel.Dock="Right" Content="&#xE8A7;" Style="{StaticResource IconButton}"
                                             ToolTip="{loc:T Ui.GitHub}" Command="{Binding OpenRepositoryCommand}" />
+                                    <Button DockPanel.Dock="Right" Content="&#xE8A5;" Style="{StaticResource IconButton}"
+                                            ToolTip="{loc:T Ui.OpenLogs}" Command="{Binding OpenLogFolderCommand}" />
                                     <TextBlock Text="{Binding AppVersion}" Foreground="{DynamicResource MutedTextBrush}"
                                                FontSize="12" VerticalAlignment="Center" Margin="4,0,0,0" />
                                 </DockPanel>
@@ -620,6 +634,28 @@
                                           IsChecked="{Binding MinimizeToTray}" />
                                 <CheckBox Content="{Binding GlobalTeleportHotkeyLabel}" Style="{StaticResource PanelCheckBox}"
                                           IsChecked="{Binding GlobalTeleportHotkey}" />
+
+                                <TextBlock Text="{loc:T Settings.Hotkeys}" Style="{StaticResource SectionTitle}" />
+                                <DockPanel Margin="4,2,4,4">
+                                    <Button DockPanel.Dock="Right" MinWidth="120" Style="{StaticResource SecondaryButton}"
+                                            Content="{Binding TeleportHotkeyButtonText}"
+                                            Command="{Binding RecordHotkeyCommand}" CommandParameter="Teleport" />
+                                    <TextBlock Text="{loc:T Hotkey.Teleport}" Style="{StaticResource PanelText}" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <DockPanel Margin="4,2,4,4">
+                                    <Button DockPanel.Dock="Right" MinWidth="120" Style="{StaticResource SecondaryButton}"
+                                            Content="{Binding PrivacyHotkeyButtonText}"
+                                            Command="{Binding RecordHotkeyCommand}" CommandParameter="Privacy" />
+                                    <TextBlock Text="{loc:T Hotkey.Privacy}" Style="{StaticResource PanelText}" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <Button Content="{loc:T Hotkey.Reset}" Style="{StaticResource SecondaryButton}" Margin="4,2,4,4"
+                                        HorizontalAlignment="Left" Command="{Binding ResetHotkeysCommand}" />
+                                <TextBlock Text="{loc:T Hotkey.Hint}" Style="{StaticResource PanelText}"
+                                           Foreground="{DynamicResource MutedTextBrush}" />
+
+                                <TextBlock Text="{loc:T Settings.Privacy}" Style="{StaticResource SectionTitle}" />
+                                <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"
+                                          ItemsSource="{Binding PrivacyModes}" SelectedIndex="{Binding PrivacyModeIndex}" />
 
                                 <TextBlock Text="{loc:T Settings.Output}" Style="{StaticResource SectionTitle}" />
                                 <TextBlock Text="{loc:T Settings.Matting}" Style="{StaticResource PanelText}" />

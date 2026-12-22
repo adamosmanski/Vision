@@ -23,7 +23,10 @@ public sealed class MacPlatform(IFilePickerService filePicker, Action previewUpd
 
     public bool IsStartupEnabled => MacLoginItem.IsEnabled;
 
-    public string TeleportHotkeyText => "Ctrl+Option+Shift+T";
+    public HotkeyBinding DefaultHotkey(HotkeyAction action) =>
+        new(Control: true, Alt: true, Shift: true, Meta: false, Key: action == HotkeyAction.Teleport ? "T" : "P");
+
+    public bool CanCustomizeHotkeys => false;
 
     public void Post(Action action) => Dispatcher.UIThread.Post(action);
 

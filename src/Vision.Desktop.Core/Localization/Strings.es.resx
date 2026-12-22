@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Imagen para el portal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Efecto aleatorio cada vez que desapareces</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Imágenes</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Abrir la carpeta de registros</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>No se pudo abrir la carpeta de registros: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Algo salió mal, pero Vision sigue funcionando.
+
+{0}
+
+Los detalles están en el registro: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision encontró errores repetidos y tiene que cerrarse.
+
+{0}
+
+Los detalles están en el registro: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Atajos de teclado</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teletransporte</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Cortina de privacidad</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Pulsa las teclas…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Restaurar valores predeterminados</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Haz clic en un atajo y pulsa una tecla junto con Ctrl, Alt o Mayús. Esc cancela.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} ya lo usa el otro atajo.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Cortina de privacidad</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Desenfocar la imagen</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Congelar la imagen</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Cortina de privacidad activada</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Cortina de privacidad desactivada</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Cortina de privacidad: los demás ven una imagen oculta</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Cortina de privacidad ({0})</value></data>
 </root>

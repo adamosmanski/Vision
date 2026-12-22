@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>ポータルの画像</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>消えるたびにランダムなエフェクト</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>画像</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>ログフォルダーを開く</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>ログフォルダーを開けませんでした: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>問題が発生しましたが、Vision は動作を続けています。
+
+{0}
+
+詳細はログにあります: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision でエラーが繰り返し発生したため、終了します。
+
+{0}
+
+詳細はログにあります: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>キーボードショートカット</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>テレポート</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>プライバシーカーテン</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>キーを押してください…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>既定に戻す</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>ショートカットをクリックし、Ctrl、Alt、Shift と一緒にキーを押してください。Esc でキャンセル。</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} は別のショートカットで使用されています。</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>プライバシーカーテン</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>映像をぼかす</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>映像を静止する</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>プライバシーカーテン オン</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>プライバシーカーテン オフ</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>プライバシーカーテン中 - 相手には隠された映像が表示されます</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>プライバシーカーテン ({0})</value></data>
 </root>

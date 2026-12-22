@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Imagine pentru portal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Efect aleatoriu la fiecare dispariție</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Imagini</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Deschide folderul cu jurnale</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Folderul cu jurnale nu a putut fi deschis: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Ceva nu a mers bine, dar Vision funcționează în continuare.
+
+{0}
+
+Detaliile sunt în jurnal: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision a întâmpinat erori repetate și trebuie să se închidă.
+
+{0}
+
+Detaliile sunt în jurnal: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Comenzi rapide de la tastatură</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teleportare</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Cortină de confidențialitate</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Apăsați tastele…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Restabilește valorile implicite</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Faceți clic pe o comandă rapidă, apoi apăsați o tastă împreună cu Ctrl, Alt sau Shift. Esc anulează.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} este deja folosită de cealaltă comandă rapidă.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Cortină de confidențialitate</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Estompează imaginea</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Îngheață imaginea</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Cortina de confidențialitate activată</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Cortina de confidențialitate dezactivată</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Cortină de confidențialitate - ceilalți văd o imagine ascunsă</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Cortină de confidențialitate ({0})</value></data>
 </root>

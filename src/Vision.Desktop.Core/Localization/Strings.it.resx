@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Immagine per il portale</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Effetto casuale a ogni sparizione</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Immagini</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Apri la cartella dei log</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Impossibile aprire la cartella dei log: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Qualcosa è andato storto, ma Vision continua a funzionare.
+
+{0}
+
+I dettagli sono nel log: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision ha riscontrato errori ripetuti e deve chiudersi.
+
+{0}
+
+I dettagli sono nel log: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Scorciatoie da tastiera</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teletrasporto</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Tenda privacy</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Premi i tasti…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Ripristina predefiniti</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Fai clic su una scorciatoia, poi premi un tasto insieme a Ctrl, Alt o Maiusc. Esc annulla.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} è già usato dall'altra scorciatoia.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Tenda privacy</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Sfoca l'immagine</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Blocca l'immagine</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Tenda privacy attiva</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Tenda privacy disattivata</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Tenda privacy: gli altri vedono un’immagine nascosta</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Tenda privacy ({0})</value></data>
 </root>

@@ -15,7 +15,9 @@ public interface IDesktopPlatform
 
     bool IsStartupEnabled { get; }
 
-    string TeleportHotkeyText { get; }
+    HotkeyBinding DefaultHotkey(HotkeyAction action);
+
+    bool CanCustomizeHotkeys { get; }
 
     IReadOnlyList<int> FramePorts { get; }
 

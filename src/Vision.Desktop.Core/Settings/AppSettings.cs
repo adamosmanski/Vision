@@ -39,6 +39,12 @@ public sealed class AppSettings
 
     public bool GlobalTeleportHotkey { get; set; } = true;
 
+    public string? TeleportHotkey { get; set; }
+
+    public string? PrivacyHotkey { get; set; }
+
+    public int PrivacyMode { get; set; }
+
     public bool RememberSession { get; set; } = true;
 
     public bool UseGpu { get; set; } = true;

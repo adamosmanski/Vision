@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Image pour le portail</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Effet aléatoire à chaque disparition</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Images</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Ouvrir le dossier des journaux</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Impossible d'ouvrir le dossier des journaux : {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Un problème est survenu, mais Vision continue de fonctionner.
+
+{0}
+
+Les détails sont dans le journal : {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision a rencontré des erreurs répétées et doit se fermer.
+
+{0}
+
+Les détails sont dans le journal : {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Raccourcis clavier</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Téléportation</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Rideau de confidentialité</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Appuyez sur les touches…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Cliquez sur un raccourci, puis appuyez sur une touche avec Ctrl, Alt ou Maj. Échap annule.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} est déjà utilisé par l'autre raccourci.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Rideau de confidentialité</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Flouter l'image</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Figer l'image</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Rideau de confidentialité activé</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Rideau de confidentialité désactivé</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Rideau de confidentialité - les autres voient une image masquée</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Rideau de confidentialité ({0})</value></data>
 </root>

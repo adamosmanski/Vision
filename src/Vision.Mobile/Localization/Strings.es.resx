@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>Imagen</value></data>
   <data name="Section_App" xml:space="preserve"><value>Aplicación</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Ayuda</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Compartir registro</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Registro de Vision</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>El registro todavía está vacío.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Exposición</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Luz</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Estabilización de imagen</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Usa la estabilización óptica y electrónica si el teléfono la admite. Desactívala si la imagen se tambalea o parece recortada.</value></data>
 </root>

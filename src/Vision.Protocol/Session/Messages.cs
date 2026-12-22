@@ -32,6 +32,23 @@ public static class Messages
         return true;
     }
 
+    public const int PingSize = 8;
+
+    public static byte[] EncodePing(long timestamp)
+    {
+        var payload = new byte[PingSize];
+        BinaryPrimitives.WriteInt64LittleEndian(payload, timestamp);
+        return payload;
+    }
+
+    public static bool TryDecodePing(ReadOnlyMemory<byte> payload, out long timestamp)
+    {
+        timestamp = 0;
+        if (payload.Length != PingSize) return false;
+        timestamp = BinaryPrimitives.ReadInt64LittleEndian(payload.Span);
+        return true;
+    }
+
     public static byte[] EncodeStatus(PhoneStatus status) =>
         JsonSerializer.SerializeToUtf8Bytes(status, ProtocolJson.Default.PhoneStatus);
 

@@ -10,7 +10,13 @@ public sealed class CameraPreview : View
 
     public event Action<double>? ZoomChanged;
 
+    public event Action<CameraFeatures>? FeaturesChanged;
+
     internal event Action? ZoomRequested;
+
+    internal event Action? TorchRequested;
+
+    internal event Action? ExposureRequested;
 
     internal event Action? RotationRequested;
 
@@ -27,6 +33,30 @@ public sealed class CameraPreview : View
     public bool ScanMode { get; }
 
     public double Zoom { get; private set; }
+
+    public bool Torch { get; private set; }
+
+    public double Exposure { get; private set; }
+
+    public CameraFeatures Features { get; private set; }
+
+    public void SetTorch(bool on)
+    {
+        Torch = on;
+        TorchRequested?.Invoke();
+    }
+
+    public void SetExposure(double exposure)
+    {
+        Exposure = Math.Clamp(exposure, -1, 1);
+        ExposureRequested?.Invoke();
+    }
+
+    internal void RaiseFeaturesChanged(CameraFeatures features)
+    {
+        Features = features;
+        FeaturesChanged?.Invoke(features);
+    }
 
     public void SetZoom(double zoom)
     {

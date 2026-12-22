@@ -1,8 +1,10 @@
 ﻿using System.ComponentModel;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Markup;
 
 using Vision.Desktop.Core.Localization;
+using Vision.Desktop.Core.Services;
 using Vision.Desktop.Windows.Localization;
 using Vision.Desktop.Core.ViewModels;
 using Vision.Desktop.Windows.Services;
@@ -31,6 +33,8 @@ public partial class MainWindow : Window
         _tray.ExitRequested += Close;
         _viewModel.Updates.NotificationRequested += _tray.ShowNotification;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        _viewModel.HotkeysChanged += UpdateHotkey;
+        PreviewKeyDown += OnPreviewKeyDown;
 
         if (_viewModel.StartMinimized)
             WindowState = WindowState.Minimized;
@@ -42,7 +46,7 @@ public partial class MainWindow : Window
         Loaded += (_, _) =>
         {
             _hotkey = new GlobalHotkey(this);
-            _hotkey.Pressed += Teleport;
+            _hotkey.Pressed += OnHotkey;
             UpdateHotkey();
             _viewModel.Start();
             if (WindowState == WindowState.Minimized && _viewModel.MinimizeToTray)
@@ -57,6 +61,7 @@ public partial class MainWindow : Window
         {
             Loc.LanguageChanged -= ApplyLanguage;
             _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+            _viewModel.HotkeysChanged -= UpdateHotkey;
             _hotkey?.Dispose();
             _tray.Dispose();
             _viewModel.Dispose();
@@ -112,15 +117,39 @@ public partial class MainWindow : Window
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(MainViewModel.GlobalTeleportHotkey))
-            UpdateHotkey();
+    }
+
+    private void OnHotkey(HotkeyAction action)
+    {
+        if (action == HotkeyAction.Privacy)
+            _viewModel.TogglePrivacyCommand.Execute(null);
+        else
+            Teleport();
     }
 
     private void UpdateHotkey()
     {
         if (_hotkey is null) return;
-        if (!_hotkey.TrySetEnabled(_viewModel.GlobalTeleportHotkey))
-            _viewModel.ReportHotkeyFailed();
+        foreach (var failed in _hotkey.Apply(_viewModel.ActiveHotkeys))
+            _viewModel.ReportHotkeyFailed(failed);
+    }
+
+    private void OnPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (_viewModel.RecordingHotkey is null) return;
+
+        var key = e.Key == Key.System ? e.SystemKey : e.Key;
+        if (key is Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt or Key.LeftShift or Key.RightShift or Key.LWin or Key.RWin)
+        {
+            e.Handled = true;
+            return;
+        }
+
+        var modifiers = Keyboard.Modifiers;
+        e.Handled = _viewModel.FinishRecording(
+            modifiers.HasFlag(ModifierKeys.Control), modifiers.HasFlag(ModifierKeys.Alt),
+            modifiers.HasFlag(ModifierKeys.Shift), modifiers.HasFlag(ModifierKeys.Windows),
+            key.ToString(), key == Key.Escape);
     }
 
     private void ApplyLanguage()

@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Obraz do portalu</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Losowy efekt przy każdym zniknięciu</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Obrazy</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Otwórz folder z logami</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Nie udało się otworzyć folderu z logami: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Coś poszło nie tak, ale Vision działa dalej.
+
+{0}
+
+Szczegóły są w logu: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision napotkał powtarzające się błędy i musi się zamknąć.
+
+{0}
+
+Szczegóły są w logu: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Skróty klawiszowe</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teleportacja</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Kurtyna prywatności</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Naciśnij klawisze…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Przywróć domyślne</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Kliknij skrót, a potem naciśnij klawisz razem z Ctrl, Alt lub Shift. Esc anuluje.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} jest już używany przez drugi skrót.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Kurtyna prywatności</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Rozmyj obraz</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Zamroź obraz</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Kurtyna prywatności włączona</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Kurtyna prywatności wyłączona</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Kurtyna prywatności - inni widzą ukryty obraz</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Kurtyna prywatności ({0})</value></data>
 </root>

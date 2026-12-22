@@ -104,4 +104,11 @@
   <data name="Section_Picture" xml:space="preserve"><value>Hình ảnh</value></data>
   <data name="Section_App" xml:space="preserve"><value>Ứng dụng</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Trợ giúp</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Chia sẻ nhật ký</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Nhật ký Vision</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>Nhật ký vẫn còn trống.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Phơi sáng</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Đèn</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Chống rung</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Dùng chống rung quang học và điện tử nếu điện thoại hỗ trợ. Tắt nếu hình ảnh bị chao hoặc trông bị cắt.</value></data>
 </root>

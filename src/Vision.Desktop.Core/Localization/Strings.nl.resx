@@ -254,4 +254,30 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Afbeelding voor het portaal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Willekeurig effect bij elke verdwijning</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Afbeeldingen</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Logmap openen</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Kan de logmap niet openen: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Er ging iets mis, maar Vision blijft draaien.
+
+{0}
+
+Details staan in het logboek: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision kreeg herhaaldelijk fouten en moet sluiten.
+
+{0}
+
+Details staan in het logboek: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Sneltoetsen</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Privacygordijn</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Druk op toetsen…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Standaard herstellen</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Klik op een sneltoets en druk dan op een toets samen met Ctrl, Alt of Shift. Esc annuleert.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} wordt al door de andere sneltoets gebruikt.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Privacygordijn</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Beeld vervagen</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Beeld bevriezen</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Privacygordijn aan</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Privacygordijn uit</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Privacygordijn - anderen zien een verborgen beeld</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Privacygordijn ({0})</value></data>
 </root>

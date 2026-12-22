@@ -144,6 +144,10 @@
 
                     <Grid x:Name="PreviewHost" />
 
+                    <Border IsVisible="{Binding IsScreenLightVisible}" InputTransparent="True"
+                            BackgroundColor="Transparent" Stroke="#FFF7EC" StrokeThickness="120"
+                            StrokeShape="Rectangle" />
+
                     <Border x:Name="FocusRing" WidthRequest="72" HeightRequest="72" StrokeThickness="2" Stroke="White"
                             StrokeShape="Ellipse" BackgroundColor="Transparent" InputTransparent="True"
                             HorizontalOptions="Start" VerticalOptions="Start" Opacity="0" />
@@ -181,6 +185,24 @@
                             <Slider Grid.Column="1" Minimum="0" Maximum="1" Value="{Binding Zoom}"
                                     MinimumTrackColor="{StaticResource AccentLight}" MaximumTrackColor="#66FFFFFF"
                                     ThumbColor="White" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6" HeightRequest="36" Margin="6,0" IsVisible="{Binding IsConnected}">
+                            <Label Text="☀" FontSize="14" TextColor="White" VerticalOptions="Center"
+                                   SemanticProperties.Description="{loc:T Key=Label_Exposure}">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ResetExposureCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Slider Grid.Column="1" Minimum="-1" Maximum="1" Value="{Binding Exposure}"
+                                    IsEnabled="{Binding CanAdjustExposure}"
+                                    MinimumTrackColor="{StaticResource AccentLight}" MaximumTrackColor="#66FFFFFF"
+                                    ThumbColor="White" />
+                            <Button Grid.Column="2" Text="🔦" Command="{Binding ToggleLightCommand}"
+                                    IsVisible="{Binding CanUseLight}" BackgroundColor="{Binding LightButtonColor}"
+                                    TextColor="White" WidthRequest="36" HeightRequest="36" CornerRadius="18"
+                                    Padding="0" FontSize="15"
+                                    SemanticProperties.Description="{loc:T Key=Button_Light}" />
                         </Grid>
 
                         <Border Padding="6" StrokeThickness="0" BackgroundColor="#B3000000"
@@ -368,6 +390,19 @@
                         </Border>
 
 
+                        <Border Style="{StaticResource CardBox}">
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <Label Text="{loc:T Key=Label_Stabilization}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
+                                           VerticalOptions="Center" />
+                                    <Switch Grid.Column="1" IsToggled="{Binding Stabilization}"
+                                            OnColor="{StaticResource Accent}" ThumbColor="White" />
+                                </Grid>
+                                <Label Text="{loc:T Key=Stabilization_Hint}" TextColor="{DynamicResource TextMuted}" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Border>
+
+
                         <Label Text="{loc:T Key=Section_App}" TextColor="{DynamicResource TextPrimary}" FontSize="16"
                                FontAttributes="Bold" Margin="4,6,0,-4" />
 
@@ -491,10 +526,14 @@
                         </Border>
 
 
-                        <Grid ColumnDefinitions="*,Auto">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
                             <Label Text="{Binding AppVersion}" TextColor="{DynamicResource TextMuted}" FontSize="12"
                                    VerticalOptions="Center" />
-                            <Button Grid.Column="1" Text="{loc:T Key=Button_GitHub}"
+                            <Button Grid.Column="1" Text="{loc:T Key=Button_ShareLogs}"
+                                    Command="{Binding ShareLogsCommand}"
+                                    BackgroundColor="Transparent" TextColor="{DynamicResource AccentText}"
+                                    FontSize="13" Padding="8,0" HeightRequest="36" />
+                            <Button Grid.Column="2" Text="{loc:T Key=Button_GitHub}"
                                     Command="{Binding OpenRepositoryCommand}"
                                     BackgroundColor="Transparent" TextColor="{DynamicResource AccentText}"
                                     FontSize="13" Padding="8,0" HeightRequest="36" />

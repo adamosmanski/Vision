@@ -2,7 +2,9 @@
 
 public static class ScreenDimmer
 {
-    public static void Set(bool dim)
+    public static void Set(bool dim) => SetBrightness(dim ? 0.01f : null);
+
+    public static void SetBrightness(float? brightness)
     {
 #if ANDROID
         try
@@ -11,7 +13,7 @@ public static class ScreenDimmer
             var attributes = window?.Attributes;
             if (window is null || attributes is null) return;
 
-            attributes.ScreenBrightness = dim ? 0.01f : -1f;
+            attributes.ScreenBrightness = brightness ?? -1f;
             window.Attributes = attributes;
         }
         catch (Exception)
