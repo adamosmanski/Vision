@@ -80,7 +80,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>映像をリセット</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>テレポート (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>背景を追加...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>カスタム背景で動作します。ショートカット: T</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>カスタム背景で動作します。ショートカット: T。</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>元ネタ: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光の色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub のプロジェクト</value></data>
@@ -113,7 +113,7 @@
   <data name="Window.Maximize" xml:space="preserve"><value>最大化</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>元に戻す</value></data>
   <data name="Window.Close" xml:space="preserve"><value>閉じる</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>Vision の新しいバージョンがあります: {0}</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Vision の新しいバージョンがあります: {0}。</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>バージョン {0} をダウンロードしています… {1}%</value></data>
   <data name="Update.ReadyOnExit" xml:space="preserve"><value>バージョン {0} の準備ができました。Vision を閉じるとインストールされます。</value></data>
   <data name="Update.Install" xml:space="preserve"><value>更新</value></data>

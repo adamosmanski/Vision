@@ -62,7 +62,7 @@ public static class ThemeService
             var window = Platform.CurrentActivity?.Window;
             if (window?.DecorView is not { } decor) return;
 
-            var controller = WindowCompat.GetInsetsController(window, decor);
+            if (WindowCompat.GetInsetsController(window, decor) is not { } controller) return;
             controller.AppearanceLightStatusBars = !dark;
             controller.AppearanceLightNavigationBars = !dark;
         }

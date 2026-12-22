@@ -114,7 +114,7 @@
   <data name="Window.Restore" xml:space="preserve"><value>Önceki boyut</value></data>
   <data name="Window.Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="Update.Available" xml:space="preserve"><value>Vision'ın yeni bir sürümü mevcut: {0}.</value></data>
-  <data name="Update.Downloading" xml:space="preserve"><value>{0} sürümü indiriliyor… %{1}</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>{0} sürümü indiriliyor… {1}%</value></data>
   <data name="Update.ReadyOnExit" xml:space="preserve"><value>{0} sürümü hazır. Vision kapatıldığında yüklenecek.</value></data>
   <data name="Update.Install" xml:space="preserve"><value>Güncelle</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>Şimdi yükle</value></data>
@@ -188,7 +188,7 @@
   <data name="Reject.Other" xml:space="preserve"><value>geçersiz bağlantı verisi</value></data>
   <data name="Phone.PairedAt" xml:space="preserve"><value>{0} tarihinde eşlendi</value></data>
   <data name="Phone.PairingExpires" xml:space="preserve"><value>Kodun süresi {0} içinde doluyor</value></data>
-  <data name="Phone.Battery" xml:space="preserve"><value>Pil %{0}</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>Pil {0}%</value></data>
   <data name="Phone.BatteryCharging" xml:space="preserve"><value>Pil %{0} (şarj oluyor)</value></data>
   <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
   <data name="Phone.Hot" xml:space="preserve"><value>telefon ısınıyor</value></data>

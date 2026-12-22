@@ -89,7 +89,7 @@ public sealed unsafe class H264Encoder : IDisposable
         format.SetInteger(MediaFormat.KeyFrameRate, Math.Max(15, CameraSettings.FrameRate));
         format.SetInteger(MediaFormat.KeyIFrameInterval, KeyframeSeconds);
         format.SetInteger(MediaFormat.KeyPriority, 0);
-        if (Build.VERSION.SdkInt >= BuildVersionCodes.Q)
+        if (OperatingSystem.IsAndroidVersionAtLeast(29))
             format.SetInteger(MediaFormat.KeyMaxBFrames, 0);
 
         var codec = MediaCodec.CreateEncoderByType(Mime)!;

@@ -85,16 +85,16 @@
   <data name="Ui.BeamColor" xml:space="preserve"><value>किरण का रंग</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub पर प्रोजेक्ट</value></data>
   <data name="Ui.Support" xml:space="preserve"><value>☕ मुझे एक कॉफ़ी पिलाएँ</value></data>
-  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision मुफ़्त है। अगर यह उपयोगी लगे, तो आप प्रोजेक्ट का समर्थन कर सकते हैं।</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision मुफ़्त है। अगर यह उपयोगी लगे, तो आप प्रोजेक्ट का समर्थन कर सकते हैं.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>वर्चुअल कैमरा</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom या Discord में “DirectShow Softcam” कैमरा चुनें।</value></data>
-  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>पहले Vision शुरू करें, फिर कॉलिंग ऐप।</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom या Discord में “DirectShow Softcam” कैमरा चुनें.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>पहले Vision शुरू करें, फिर कॉलिंग ऐप.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>कंप्यूटर कैमरा</value></data>
-  <data name="Help.LocalCameraOne" xml:space="preserve"><value>एक समय में केवल एक ऐप कैमरा उपयोग कर सकता है – इसे Teams में भी न चुनें।</value></data>
-  <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>तस्वीर नहीं दिख रही? Windows गोपनीयता सेटिंग्स में डेस्कटॉप ऐप्स को कैमरा एक्सेस की अनुमति दें।</value></data>
+  <data name="Help.LocalCameraOne" xml:space="preserve"><value>एक समय में केवल एक ऐप कैमरा उपयोग कर सकता है – इसे Teams में भी न चुनें.</value></data>
+  <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>तस्वीर नहीं दिख रही? Windows गोपनीयता सेटिंग्स में डेस्कटॉप ऐप्स को कैमरा एक्सेस की अनुमति दें.</value></data>
   <data name="Help.Phone" xml:space="preserve"><value>फ़ोन</value></data>
-  <data name="Help.PhoneWifi" xml:space="preserve"><value>कंप्यूटर और फ़ोन एक ही Wi-Fi नेटवर्क पर होने चाहिए।</value></data>
-  <data name="Help.PhonePorts" xml:space="preserve"><value>पोर्ट: 5000 (TCP, वीडियो), 5001 (UDP, खोज)।</value></data>
+  <data name="Help.PhoneWifi" xml:space="preserve"><value>कंप्यूटर और फ़ोन एक ही Wi-Fi नेटवर्क पर होने चाहिए.</value></data>
+  <data name="Help.PhonePorts" xml:space="preserve"><value>पोर्ट: 5000 (TCP, वीडियो), 5001 (UDP, खोज).</value></data>
   <data name="Help.Shortcuts" xml:space="preserve"><value>कीबोर्ड शॉर्टकट</value></data>
   <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T – टेलीपोर्ट</value></data>
   <data name="Settings.MirrorTitle" xml:space="preserve"><value>स्रोत चुनने पर मिरर करें</value></data>
@@ -113,9 +113,9 @@
   <data name="Window.Maximize" xml:space="preserve"><value>बड़ा करें</value></data>
   <data name="Window.Restore" xml:space="preserve"><value>पहले आकार में लाएँ</value></data>
   <data name="Window.Close" xml:space="preserve"><value>बंद करें</value></data>
-  <data name="Update.Available" xml:space="preserve"><value>Vision का नया संस्करण उपलब्ध है: {0}।</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Vision का नया संस्करण उपलब्ध है: {0}.</value></data>
   <data name="Update.Downloading" xml:space="preserve"><value>संस्करण {0} डाउनलोड हो रहा है… {1}%</value></data>
-  <data name="Update.ReadyOnExit" xml:space="preserve"><value>संस्करण {0} तैयार है। Vision बंद करने पर यह इंस्टॉल होगा।</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>संस्करण {0} तैयार है। Vision बंद करने पर यह इंस्टॉल होगा.</value></data>
   <data name="Update.Install" xml:space="preserve"><value>अपडेट करें</value></data>
   <data name="Update.InstallNow" xml:space="preserve"><value>अभी इंस्टॉल करें</value></data>
   <data name="Update.Download" xml:space="preserve"><value>डाउनलोड करें</value></data>
@@ -123,11 +123,11 @@
   <data name="Update.Skip" xml:space="preserve"><value>यह संस्करण छोड़ें</value></data>
   <data name="Update.Dismiss" xml:space="preserve"><value>छिपाएँ</value></data>
   <data name="Update.Checking" xml:space="preserve"><value>अपडेट जाँचे जा रहे हैं…</value></data>
-  <data name="Update.UpToDate" xml:space="preserve"><value>आपके पास नवीनतम संस्करण है ({0})।</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>आपके पास नवीनतम संस्करण है ({0}).</value></data>
   <data name="Update.Failed" xml:space="preserve"><value>अपडेट जाँचे नहीं जा सके: {0}</value></data>
   <data name="Update.DownloadFailed" xml:space="preserve"><value>अपडेट डाउनलोड नहीं हो सका: {0}</value></data>
-  <data name="Update.InvalidFile" xml:space="preserve"><value>डाउनलोड की गई फ़ाइल खराब है या मेल नहीं खाती – अपडेट रोक दिया गया।</value></data>
-  <data name="Update.Cancelled" xml:space="preserve"><value>अपडेट रद्द कर दिया गया।</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>डाउनलोड की गई फ़ाइल खराब है या मेल नहीं खाती – अपडेट रोक दिया गया.</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>अपडेट रद्द कर दिया गया.</value></data>
   <data name="Update.ModeAutomatic" xml:space="preserve"><value>अपने आप डाउनलोड और इंस्टॉल करें</value></data>
   <data name="Update.ModeNotify" xml:space="preserve"><value>सिर्फ़ सूचित करें</value></data>
   <data name="Update.ModeOff" xml:space="preserve"><value>अपडेट न जाँचें</value></data>
@@ -135,8 +135,8 @@
   <data name="Settings.CheckNow" xml:space="preserve"><value>अभी जाँचें</value></data>
   <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>वर्चुअल कैमरा नहीं मिला — card_label="Vision" के साथ v4l2loopback लोड करें (README देखें)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>सिस्टम के साथ शुरू करें</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord या OBS में “Vision” वर्चुअल कैमरा (v4l2loopback) चुनें।</value></data>
-  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>तस्वीर नहीं दिख रही? जाँचें कि आपका उपयोगकर्ता video समूह में है और कोई दूसरा ऐप कैमरा उपयोग नहीं कर रहा।</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord या OBS में “Vision” वर्चुअल कैमरा (v4l2loopback) चुनें.</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>तस्वीर नहीं दिख रही? जाँचें कि आपका उपयोगकर्ता video समूह में है और कोई दूसरा ऐप कैमरा उपयोग नहीं कर रहा.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>हाथ के इशारे से चालू करें (~0.5 सेकंड रोकें)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>शांति का निशान (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>खुली हथेली (🖐️)</value></data>
@@ -151,7 +151,7 @@
   <data name="Image.WhiteBalance" xml:space="preserve"><value>व्हाइट बैलेंस (ठंडा – गर्म)</value></data>
   <data name="Image.Framing" xml:space="preserve"><value>फ़्रेमिंग</value></data>
   <data name="Image.AutoFrame" xml:space="preserve"><value>स्वचालित फ़्रेमिंग</value></data>
-  <data name="Image.AutoFrameHint" xml:space="preserve"><value>फ़्रेम आपके साथ चलता है। पहली बार मॉडल लोड होता है (कुछ सेकंड)।</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>फ़्रेम आपके साथ चलता है। पहली बार मॉडल लोड होता है (कुछ सेकंड).</value></data>
   <data name="Image.Zoom" xml:space="preserve"><value>ज़ूम</value></data>
   <data name="Image.PanX" xml:space="preserve"><value>क्षैतिज स्थिति</value></data>
   <data name="Image.PanY" xml:space="preserve"><value>ऊर्ध्वाधर स्थिति</value></data>
@@ -166,17 +166,17 @@
   <data name="Settings.Tray" xml:space="preserve"><value>ट्रे और शॉर्टकट</value></data>
   <data name="Settings.MinimizeToTray" xml:space="preserve"><value>सिस्टम ट्रे में छोटा करें</value></data>
   <data name="Settings.GlobalTeleport" xml:space="preserve"><value>ग्लोबल टेलीपोर्ट शॉर्टकट ({0})</value></data>
-  <data name="Hotkey.Failed" xml:space="preserve"><value>{0} शॉर्टकट सेट नहीं हो सका – कोई दूसरा ऐप इसका उपयोग कर रहा है।</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>{0} शॉर्टकट सेट नहीं हो सका – कोई दूसरा ऐप इसका उपयोग कर रहा है.</value></data>
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision का नया संस्करण</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – किसी भी ऐप से टेलीपोर्ट करें</value></data>
-  <data name="Update.Updated" xml:space="preserve"><value>Vision संस्करण {0} पर अपडेट हो गया है।</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision संस्करण {0} पर अपडेट हो गया है.</value></data>
   <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>वर्चुअल कैमरा सेट नहीं है (OBS)</value></data>
   <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>OBS वर्चुअल कैमरा शुरू नहीं हो सका। क्या OBS इसका उपयोग कर रहा है?</value></data>
   <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>कैमरे की अनुमति नहीं है – सिस्टम सेटिंग्स → गोपनीयता और सुरक्षा → कैमरा देखें</value></data>
-  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>एक बार की सेटअप: OBS Studio इंस्टॉल करें, उसे खोलें, “Start Virtual Camera” पर क्लिक करें, सिस्टम सेटिंग्स में एक्सटेंशन की अनुमति दें, फिर OBS बंद करें। इसके बाद Vision फिर से खोलें।</value></data>
-  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>Teams, Zoom या Discord में “OBS Virtual Camera” कैमरा चुनें।</value></data>
-  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>तस्वीर नहीं दिख रही? सिस्टम सेटिंग्स → गोपनीयता और सुरक्षा → कैमरा में Vision को अनुमति दें।</value></data>
-  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>पोर्ट: 5002 (TCP, वीडियो), 5001 (UDP, खोज)।</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>एक बार की सेटअप: OBS Studio इंस्टॉल करें, उसे खोलें, “Start Virtual Camera” पर क्लिक करें, सिस्टम सेटिंग्स में एक्सटेंशन की अनुमति दें, फिर OBS बंद करें। इसके बाद Vision फिर से खोलें.</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>Teams, Zoom या Discord में “OBS Virtual Camera” कैमरा चुनें.</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>तस्वीर नहीं दिख रही? सिस्टम सेटिंग्स → गोपनीयता और सुरक्षा → कैमरा में Vision को अनुमति दें.</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>पोर्ट: 5002 (TCP, वीडियो), 5001 (UDP, खोज).</value></data>
   <data name="Ui.Phone" xml:space="preserve"><value>फ़ोन</value></data>
   <data name="Phone.ConnectedUsb" xml:space="preserve"><value>USB से {0} से कनेक्ट है</value></data>
   <data name="Phone.Rejected" xml:space="preserve"><value>फ़ोन कनेक्शन अस्वीकार किया गया: {0}</value></data>
@@ -195,12 +195,12 @@
   <data name="Phone.LowBattery" xml:space="preserve"><value>बैटरी कम है</value></data>
   <data name="Phone.StatusTitle" xml:space="preserve"><value>फ़ोन की स्थिति</value></data>
   <data name="Phone.PairingTitle" xml:space="preserve"><value>पेयरिंग</value></data>
-  <data name="Phone.PairingHint" xml:space="preserve"><value>अपना फ़ोन पेयर करें ताकि केवल वही इस कंप्यूटर से कनेक्ट हो सके। इसके बाद पेयर किया गया फ़ोन अपने आप कनेक्ट होगा।</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>अपना फ़ोन पेयर करें ताकि केवल वही इस कंप्यूटर से कनेक्ट हो सके। इसके बाद पेयर किया गया फ़ोन अपने आप कनेक्ट होगा.</value></data>
   <data name="Phone.Pair" xml:space="preserve"><value>नया फ़ोन पेयर करें</value></data>
-  <data name="Phone.PairingSteps" xml:space="preserve"><value>फ़ोन पर Vision ऐप में QR कोड स्कैन करें, या यह कंप्यूटर चुनें और PIN डालें।</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>फ़ोन पर Vision ऐप में QR कोड स्कैन करें, या यह कंप्यूटर चुनें और PIN डालें.</value></data>
   <data name="Phone.Cancel" xml:space="preserve"><value>रद्द करें</value></data>
   <data name="Phone.PairedTitle" xml:space="preserve"><value>पेयर किए गए फ़ोन</value></data>
-  <data name="Phone.NoPaired" xml:space="preserve"><value>कोई पेयर किया गया फ़ोन नहीं।</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>कोई पेयर किया गया फ़ोन नहीं.</value></data>
   <data name="Phone.Forget" xml:space="preserve"><value>पेयरिंग हटाएँ</value></data>
   <data name="Phone.UsbTitle" xml:space="preserve"><value>USB केबल</value></data>
   <data name="Usb.Enable" xml:space="preserve"><value>फ़ोन को USB केबल से कनेक्ट करें</value></data>
@@ -209,24 +209,24 @@
   <data name="Usb.Unauthorized" xml:space="preserve"><value>फ़ोन की स्क्रीन पर USB डीबगिंग की अनुमति दें</value></data>
   <data name="Usb.Ready" xml:space="preserve"><value>{0} USB से कनेक्ट है – Vision ऐप में कनेक्ट पर टैप करें</value></data>
   <data name="Usb.Off" xml:space="preserve"><value>USB कनेक्शन बंद है</value></data>
-  <data name="Usb.Hint" xml:space="preserve"><value>फ़ोन पर डेवलपर विकल्पों में एक बार USB डीबगिंग चालू करें – Vision ऐप अपनी सेटिंग्स में तरीका बताता है। अगर कंप्यूटर फ़ोन को नहीं पहचानता, तो फ़ोन निर्माता का USB ड्राइवर इंस्टॉल करें।</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>फ़ोन पर डेवलपर विकल्पों में एक बार USB डीबगिंग चालू करें – Vision ऐप अपनी सेटिंग्स में तरीका बताता है। अगर कंप्यूटर फ़ोन को नहीं पहचानता, तो फ़ोन निर्माता का USB ड्राइवर इंस्टॉल करें.</value></data>
   <data name="Reject.UsbDisabled" xml:space="preserve"><value>फ़ोन पैनल में USB कनेक्शन बंद है</value></data>
   <data name="Ui.ToggleTheme" xml:space="preserve"><value>लाइट/डार्क थीम बदलें</value></data>
   <data name="Backgrounds.Color" xml:space="preserve"><value>एक रंग</value></data>
   <data name="Backgrounds.ColorActive" xml:space="preserve"><value>बैकग्राउंड: एक रंग – {0} ({1})</value></data>
   <data name="Backgrounds.KeyColor" xml:space="preserve"><value>बैकग्राउंड का रंग</value></data>
-  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>तस्वीर में केवल आप रहते हैं। OBS में कैमरे पर इस रंग के साथ Chroma Key फ़िल्टर जोड़ें। पूरी तरह पारदर्शी बैकग्राउंड के लिए सेटिंग्स में Spout2 चालू करें।</value></data>
-  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>तस्वीर में केवल आप रहते हैं। OBS में कैमरे पर इस रंग के साथ Chroma Key फ़िल्टर जोड़ें।</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>तस्वीर में केवल आप रहते हैं। OBS में कैमरे पर इस रंग के साथ Chroma Key फ़िल्टर जोड़ें। पूरी तरह पारदर्शी बैकग्राउंड के लिए सेटिंग्स में Spout2 चालू करें.</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>तस्वीर में केवल आप रहते हैं। OBS में कैमरे पर इस रंग के साथ Chroma Key फ़िल्टर जोड़ें.</value></data>
   <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>किनारे मुलायम करना</value></data>
   <data name="KeyColor.Green" xml:space="preserve"><value>हरा</value></data>
   <data name="KeyColor.Blue" xml:space="preserve"><value>नीला</value></data>
   <data name="KeyColor.Magenta" xml:space="preserve"><value>मैजेंटा</value></data>
   <data name="Settings.Streaming" xml:space="preserve"><value>स्ट्रीमिंग (OBS)</value></data>
   <data name="Settings.Spout" xml:space="preserve"><value>Spout2 से वीडियो भेजें</value></data>
-  <data name="Settings.SpoutInfo" xml:space="preserve"><value>OBS में Spout2 प्लगइन इंस्टॉल करें और Vision भेजने वाले के साथ Spout2 Capture स्रोत जोड़ें। एक रंग वाले बैकग्राउंड में केवल आप दिखते हैं – बाकी पारदर्शी है।</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>OBS में Spout2 प्लगइन इंस्टॉल करें और Vision भेजने वाले के साथ Spout2 Capture स्रोत जोड़ें। एक रंग वाले बैकग्राउंड में केवल आप दिखते हैं – बाकी पारदर्शी है.</value></data>
   <data name="Spout.Active" xml:space="preserve"><value>Spout2: "Vision" भेजने वाला चालू है</value></data>
   <data name="Spout.Failed" xml:space="preserve"><value>Spout2 काम नहीं कर रहा: {0}</value></data>
-  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>तस्वीर में केवल आप रहते हैं। OBS में कैमरे पर इस रंग के साथ Chroma Key फ़िल्टर जोड़ें।</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>तस्वीर में केवल आप रहते हैं। OBS में कैमरे पर इस रंग के साथ Chroma Key फ़िल्टर जोड़ें.</value></data>
   <data name="Backgrounds.MaskFill" xml:space="preserve"><value>आकृति भरें</value></data>
   <data name="Color.Gold" xml:space="preserve"><value>सुनहरा</value></data>
   <data name="Color.Silver" xml:space="preserve"><value>चाँदी जैसा</value></data>
@@ -271,8 +271,8 @@
   <data name="Hotkey.Privacy" xml:space="preserve"><value>प्राइवेसी पर्दा</value></data>
   <data name="Hotkey.Press" xml:space="preserve"><value>कुंजियाँ दबाएँ…</value></data>
   <data name="Hotkey.Reset" xml:space="preserve"><value>डिफ़ॉल्ट बहाल करें</value></data>
-  <data name="Hotkey.Hint" xml:space="preserve"><value>किसी शॉर्टकट पर क्लिक करें, फिर Ctrl, Alt या Shift के साथ कोई कुंजी दबाएँ। Esc रद्द करता है।</value></data>
-  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} पहले से दूसरे शॉर्टकट में उपयोग हो रहा है।</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>किसी शॉर्टकट पर क्लिक करें, फिर Ctrl, Alt या Shift के साथ कोई कुंजी दबाएँ। Esc रद्द करता है.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} पहले से दूसरे शॉर्टकट में उपयोग हो रहा है.</value></data>
   <data name="Settings.Privacy" xml:space="preserve"><value>प्राइवेसी पर्दा</value></data>
   <data name="Privacy.Blur" xml:space="preserve"><value>तस्वीर धुंधली करें</value></data>
   <data name="Privacy.Freeze" xml:space="preserve"><value>तस्वीर रोकें</value></data>
@@ -281,6 +281,6 @@
   <data name="Privacy.Badge" xml:space="preserve"><value>प्राइवेसी पर्दा चालू - दूसरों को छिपी हुई तस्वीर दिखती है</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>प्राइवेसी पर्दा ({0})</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>आउटपुट रेज़ोल्यूशन</value></data>
-  <data name="Output.RestartNeeded" xml:space="preserve"><value>नया रेज़ोल्यूशन इस्तेमाल करने के लिए Vision दोबारा शुरू करें।</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>नया रेज़ोल्यूशन इस्तेमाल करने के लिए Vision दोबारा शुरू करें.</value></data>
   <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>वर्चुअल कैमरा: {0} × {1}, 30 fps</value></data>
 </root>

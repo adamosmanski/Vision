@@ -59,8 +59,10 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
     public int TargetCoordinateSystem => ImageAnalysis.CoordinateSystemOriginal;
     public void UpdateTransform(Android.Graphics.Matrix? matrix) { }
 
-    public void Analyze(IImageProxy image)
+    public void Analyze(IImageProxy? image)
     {
+        if (image is null) return;
+
         if (_onCode is not null)
         {
             Scan(image);
@@ -93,7 +95,7 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
         {
             width = image.Width;
             height = image.Height;
-            rotation = image.ImageInfo.RotationDegrees;
+            rotation = image.ImageInfo?.RotationDegrees ?? 0;
             FillNv21(image, slot, width, height);
         }
         catch
@@ -146,7 +148,7 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
         {
             var sw = Stopwatch.StartNew();
             _encoder ??= new H264Encoder(_onVideo!);
-            _encoder.Encode(image, image.ImageInfo.RotationDegrees, VideoEncoding.TakeKeyframeRequest());
+            _encoder.Encode(image, image.ImageInfo?.RotationDegrees ?? 0, VideoEncoding.TakeKeyframeRequest());
             CameraStats.JpegMs = CameraStats.JpegMs * 0.9 + sw.Elapsed.TotalMilliseconds * 0.1;
         }
         catch (Exception ex) when (ex is Java.Lang.Exception or InvalidOperationException)

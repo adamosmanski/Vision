@@ -95,7 +95,7 @@
   <data name="Update_Failed" xml:space="preserve"><value>Güncellemeler denetlenemedi. İnternet bağlantını kontrol et.</value></data>
   <data name="Update_Available" xml:space="preserve"><value>Vision {0} kullanılabilir</value></data>
   <data name="Update_Download" xml:space="preserve"><value>İndir</value></data>
-  <data name="Update_Downloading" xml:space="preserve"><value>İndiriliyor… %{0}</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>İndiriliyor… {0}%</value></data>
   <data name="Update_Ready" xml:space="preserve"><value>Vision {0} indirildi</value></data>
   <data name="Update_Install" xml:space="preserve"><value>Yükle</value></data>
   <data name="Update_AllowInstall" xml:space="preserve"><value>Vision’ın uygulama yüklemesine izin ver, sonra tekrar Yükle’ye dokun.</value></data>

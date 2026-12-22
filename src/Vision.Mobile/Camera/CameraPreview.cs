@@ -8,7 +8,7 @@ public sealed class CameraPreview : View
 
     public event Action<string>? CodeDetected;
 
-    public event Action<double, double>? Focused;
+    public event Action<double, double>? FocusTapped;
 
     public event Action<double>? ZoomChanged;
 
@@ -88,5 +88,5 @@ public sealed class CameraPreview : View
 
     internal void RaiseCodeDetected(string text) => CodeDetected?.Invoke(text);
 
-    internal void RaiseFocused(double x, double y) => Focused?.Invoke(x, y);
+    internal void RaiseFocusTapped(double x, double y) => FocusTapped?.Invoke(x, y);
 }
