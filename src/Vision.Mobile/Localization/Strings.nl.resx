@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>Licht</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>Beeldstabilisatie</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>Gebruikt optische en elektronische stabilisatie als de telefoon dat ondersteunt. Zet het uit als het beeld wiebelt of bijgesneden lijkt.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Afstemmen op de computer</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Gebruikt de resolutie en beeldsnelheid die op de computer zijn ingesteld. Handmatig wijzigen schakelt dit uit.</value></data>
 </root>

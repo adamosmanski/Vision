@@ -53,7 +53,7 @@ public sealed class FrameReceiver : IDisposable
     public void SwitchToJpeg()
     {
         CodecSelected?.Invoke(VideoCodecs.Jpeg);
-        SendControl(MessageType.Capabilities, Messages.EncodeCapabilities(new Capabilities([VideoCodecs.Jpeg], VideoCodecs.Jpeg, Vision.Desktop.Core.Video.OutputFormat.Height)));
+        SendControl(MessageType.Capabilities, Messages.EncodeCapabilities(new Capabilities([VideoCodecs.Jpeg], VideoCodecs.Jpeg, Vision.Desktop.Core.Video.OutputFormat.Height, (int)Vision.Desktop.Core.Video.OutputFormat.FrameRate)));
     }
 
     private void SendControl(MessageType type, byte[] payload)
@@ -234,7 +234,7 @@ public sealed class FrameReceiver : IDisposable
                     string codec = h264 ? VideoCodecs.H264 : VideoCodecs.Jpeg;
                     string[] supported = CanDecodeH264() ? [VideoCodecs.Jpeg, VideoCodecs.H264] : [VideoCodecs.Jpeg];
                     CodecSelected?.Invoke(codec);
-                    await channel.SendAsync(MessageType.Capabilities, Messages.EncodeCapabilities(new Capabilities(supported, codec, Vision.Desktop.Core.Video.OutputFormat.Height)), ct);
+                    await channel.SendAsync(MessageType.Capabilities, Messages.EncodeCapabilities(new Capabilities(supported, codec, Vision.Desktop.Core.Video.OutputFormat.Height, (int)Vision.Desktop.Core.Video.OutputFormat.FrameRate)), ct);
                     break;
 
                 case MessageType.Ping when message.Payload.Length == Messages.PingSize:

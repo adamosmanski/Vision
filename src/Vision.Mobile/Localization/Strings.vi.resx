@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>Đèn</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>Chống rung</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>Dùng chống rung quang học và điện tử nếu điện thoại hỗ trợ. Tắt nếu hình ảnh bị chao hoặc trông bị cắt.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Khớp với máy tính</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Dùng độ phân giải và tốc độ khung hình đặt trên máy tính. Thay đổi thủ công sẽ tắt tùy chọn này.</value></data>
 </root>

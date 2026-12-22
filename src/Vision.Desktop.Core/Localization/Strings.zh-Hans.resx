@@ -282,5 +282,41 @@
   <data name="Privacy.Tip" xml:space="preserve"><value>隐私幕布（{0}）</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>输出分辨率</value></data>
   <data name="Output.RestartNeeded" xml:space="preserve"><value>重新启动 Vision 以使用新的分辨率。</value></data>
-  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>虚拟摄像头：{0} × {1}，30 fps</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>虚拟摄像头：{0} × {1}，{2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>帧率</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>本地 API（Stream Deck）</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>允许本机上的其他应用进行控制</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>本机上的 Stream Deck 和其他工具可以启动传送、更换效果或背景，以及切换隐私帘。只有本机可以连接，每个请求都需要令牌。</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>令牌</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>请求示例（传送）</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>生成新令牌</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>无法在端口 {0} 上启动本地 API：{1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>迁移到另一台电脑</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>将设置、自定义背景和传送门图片保存到一个 .vision 文件中。已配对的手机和 API 令牌不会包含在内，因此请在新电脑上重新配对手机。</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>导出…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>导入…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>导出 Vision 设置</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>导入 Vision 设置</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision 设置</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>设置已保存到 {0}。</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>已导入设置（新背景：{0}）。重启 Vision 以应用全部更改。</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>重启 Vision 以应用导入的设置。</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>无法保存文件：{0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>此文件不是有效的 Vision 设置文件。</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>入门</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>显示入门向导</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>第 {0} 步，共 {1} 步</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>选择语言</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision 将在所有地方使用此语言。你可以稍后在设置中更改。</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>连接摄像头</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>要使用手机，请在手机上安装 Vision，连接到同一 Wi-Fi 或插上 USB 数据线，然后点击配对并扫描二维码。想用网络摄像头？请在窗口顶部的来源列表中选择它。</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>检查画面</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>画面已传入，Vision 已就绪。</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>还没有画面。请返回连接手机或选择网络摄像头。</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>下一步</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>上一步</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>跳过</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>完成</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>立即重启</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision 无法自行重启。请关闭后重新打开。</value></data>
 </root>

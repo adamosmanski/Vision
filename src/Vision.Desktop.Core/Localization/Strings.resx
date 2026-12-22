@@ -282,5 +282,41 @@ Details are in the log: {1}</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Privacy curtain ({0})</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>Output resolution</value></data>
   <data name="Output.RestartNeeded" xml:space="preserve"><value>Restart Vision to use the new resolution.</value></data>
-  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtual camera: {0} × {1}, 30 fps</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtual camera: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Frames per second</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>Local API (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Allow control from other apps on this computer</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>Stream Deck and other tools on this computer can start a teleport, change the effect or background and switch the privacy curtain. Only this computer can connect, and every request needs the token.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Token</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Example request (teleport)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Generate a new token</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>The local API could not start on port {0}: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Move to another computer</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Saves your settings, your own backgrounds and the portal image to one .vision file. Paired phones and the API token are not included, so pair your phone again on the new computer.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Export…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>Import…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Export Vision settings</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Import Vision settings</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision settings</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>Settings saved to {0}.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Settings imported ({0} new backgrounds). Restart Vision to apply everything.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>Restart Vision to apply the imported settings.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>Could not save the file: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>This file is not a valid Vision settings file.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Getting started</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Show the getting started guide</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Choose your language</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision will use this language everywhere. You can change it later in Settings.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Connect a camera</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>To use your phone, install Vision on it, connect it to the same Wi-Fi or plug in a USB cable, then press Pair and scan the QR code. Prefer a webcam? Pick it from the source list at the top of the window.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Check the picture</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>The picture is coming in, so Vision is ready.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>No picture yet. Go back and connect your phone or pick a webcam.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Done</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Restart now</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision could not restart itself. Close it and open it again.</value></data>
 </root>

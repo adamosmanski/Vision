@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Input;
 using System.Windows.Markup;
 
@@ -31,10 +32,12 @@ public partial class MainWindow : Window
         _tray.NotificationClicked += ShowFromTray;
         _tray.TeleportRequested += Teleport;
         _tray.ExitRequested += Close;
+        _viewModel.CloseRequested += Close;
         _viewModel.Updates.NotificationRequested += _tray.ShowNotification;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         _viewModel.HotkeysChanged += UpdateHotkey;
         PreviewKeyDown += OnPreviewKeyDown;
+        KeyDown += OnKeyDown;
 
         if (_viewModel.StartMinimized)
             WindowState = WindowState.Minimized;
@@ -117,7 +120,23 @@ public partial class MainWindow : Window
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        switch (e.PropertyName)
+        {
+            case nameof(MainViewModel.Status):
+                Announce(StatusText);
+                break;
+            case nameof(MainViewModel.SetupText) when _viewModel.IsSetupVisible:
+                Announce(SetupTextBlock);
+                break;
+        }
     }
+
+    private static void Announce(FrameworkElement element) =>
+        element.Dispatcher.BeginInvoke(() =>
+        {
+            var peer = UIElementAutomationPeer.FromElement(element) ?? UIElementAutomationPeer.CreatePeerForElement(element);
+            peer?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        }, System.Windows.Threading.DispatcherPriority.Background);
 
     private void OnHotkey(HotkeyAction action)
     {
@@ -134,9 +153,20 @@ public partial class MainWindow : Window
             _viewModel.ReportHotkeyFailed(failed);
     }
 
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape && _viewModel.RecordingHotkey is null)
+            e.Handled = _viewModel.HandleEscape();
+    }
+
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (_viewModel.RecordingHotkey is null) return;
+        if (_viewModel.RecordingHotkey is null)
+        {
+            if (e.Key == Key.T && Keyboard.FocusedElement is System.Windows.Controls.TextBox)
+                e.Handled = true;
+            return;
+        }
 
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
         if (key is Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt or Key.LeftShift or Key.RightShift or Key.LWin or Key.RWin)

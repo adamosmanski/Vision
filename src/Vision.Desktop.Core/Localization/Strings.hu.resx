@@ -282,5 +282,41 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Adatvédelmi függöny ({0})</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>Kimeneti felbontás</value></data>
   <data name="Output.RestartNeeded" xml:space="preserve"><value>Indítsa újra a Visiont az új felbontás használatához.</value></data>
-  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtuális kamera: {0} × {1}, 30 fps</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtuális kamera: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Képkocka másodpercenként</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>Helyi API (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Vezérlés engedélyezése a számítógép más alkalmazásaiból</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>A Stream Deck és a számítógép más eszközei teleportálást indíthatnak, effektust vagy hátteret válthatnak, és kapcsolhatják az adatvédelmi függönyt. Csak ez a számítógép csatlakozhat, és minden kéréshez kell a token.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Token</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Példakérés (teleportálás)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Új token létrehozása</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>A helyi API nem indult el a(z) {0} porton: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Áthelyezés másik számítógépre</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Egyetlen .vision fájlba menti a beállításokat, a saját háttereket és a portálképet. A párosított telefonok és az API-token nem kerülnek bele, ezért az új számítógépen párosítsa újra a telefont.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Exportálás…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>Importálás…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Vision-beállítások exportálása</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Vision-beállítások importálása</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision-beállítások</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>A beállítások mentve: {0}.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Beállítások importálva ({0} új háttér). Indítsa újra a Visiont, hogy minden érvénybe lépjen.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>Indítsa újra a Visiont az importált beállítások alkalmazásához.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>A fájlt nem sikerült menteni: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>Ez a fájl nem érvényes Vision-beállításfájl.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Első lépések</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Első lépések útmutató megjelenítése</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>{0}/{1}. lépés</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Válasszon nyelvet</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>A Vision mindenhol ezt a nyelvet használja. Később a Beállításokban módosíthatja.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Csatlakoztasson kamerát</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>A telefon használatához telepítse rá a Visiont, csatlakoztassa ugyanarra a Wi-Fi-hálózatra vagy USB-kábellel, majd kattintson a Párosítás gombra, és olvassa be a QR-kódot. Inkább webkamerát használna? Válassza ki az ablak tetején lévő forráslistából.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Ellenőrizze a képet</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>Megérkezik a kép, a Vision használatra kész.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>Még nincs kép. Lépjen vissza, és csatlakoztassa a telefont, vagy válasszon webkamerát.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>Tovább</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Vissza</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Kihagyás</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Kész</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Újraindítás most</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>A Vision nem tudta újraindítani magát. Zárja be, majd nyissa meg újra.</value></data>
 </root>

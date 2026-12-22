@@ -611,9 +611,27 @@ public partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
-    public bool IsRestartNeeded => _settings.OutputHeight != OutputFormat.Height;
+    public IReadOnlyList<string> OutputFrameRates { get; } = ["30 fps", "60 fps"];
 
-    public string OutputInfo => Loc.T("Settings.OutputInfoFormat", OutputFormat.Width, OutputFormat.Height);
+    public int OutputFrameRateIndex
+    {
+        get => _settings.OutputFrameRate == 60 ? 1 : 0;
+        set
+        {
+            int fps = value == 1 ? 60 : 30;
+            if (value < 0 || _settings.OutputFrameRate == fps) return;
+            _settings.OutputFrameRate = fps;
+            _settings.Save();
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsRestartNeeded));
+            if (IsRestartNeeded)
+                Status = Loc.T("Output.RestartNeeded");
+        }
+    }
+
+    public bool IsRestartNeeded => _settings.OutputHeight != OutputFormat.Height || _settings.OutputFrameRate != (int)OutputFormat.FrameRate;
+
+    public string OutputInfo => Loc.T("Settings.OutputInfoFormat", OutputFormat.Width, OutputFormat.Height, (int)OutputFormat.FrameRate);
 
     public int MattingDeviceIndex
     {
@@ -680,11 +698,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
             _settings.LastSource = null;
         }
 
+        ShowSetupOnFirstRun();
         CheckUpdated();
         StartVirtualCamera();
         if (SpoutEnabled)
             StartSpout();
         StartPhoneServer();
+        StartApi();
         _statsTimer.Change(StatsInterval, StatsInterval);
         Backgrounds.Load();
         TeleportStyles.Load();
@@ -924,6 +944,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(PrivacyModeIndex));
         OnPropertyChanged(nameof(TeleportHotkeyButtonText));
         OnPropertyChanged(nameof(PrivacyHotkeyButtonText));
+        OnSetupTextChanged();
 
         Phone.OnLanguageChanged();
         SendRemoteState();
@@ -1229,6 +1250,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private void NotifySourceState() => _platform.Post(() =>
     {
         OnPropertyChanged(nameof(IsSourceConnected));
+        if (IsSetupVisible) OnSetupTextChanged();
         OnPropertyChanged(nameof(IsPhoneInfoVisible));
     });
 
@@ -1278,6 +1300,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             camera.FrameArrived -= OnCameraFrame;
             Task.Run(() => camera.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(2));
         }
+        StopApi();
         _receiver.Dispose();
         _usb.Dispose();
         _discovery?.Dispose();

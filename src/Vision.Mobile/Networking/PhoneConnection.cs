@@ -44,17 +44,21 @@ public sealed class PhoneConnection : IDisposable
             cts.CancelAfter(timeout);
             await client.ConnectAsync(host, port, cts.Token);
             var session = await Handshake.ConnectAsync(client.GetStream(), credentials, cts.Token);
-            var connection = new PhoneConnection(client, session, credentials.Mode == HandshakeMode.Usb);
-            connection.Watch();
-            connection.SendCapabilities();
-            _ = LatencyProbe.RunAsync(session.Channel, connection._probe, connection._cts.Token);
-            return connection;
+            return new PhoneConnection(client, session, credentials.Mode == HandshakeMode.Usb);
         }
         catch
         {
             client.Dispose();
             throw;
         }
+    }
+
+    public void Start()
+    {
+        if (Volatile.Read(ref _closed) == 1) return;
+        Watch();
+        SendCapabilities();
+        _ = LatencyProbe.RunAsync(_session.Channel, _probe, _cts.Token);
     }
 
     public void Send(byte[] jpeg, int rotation)

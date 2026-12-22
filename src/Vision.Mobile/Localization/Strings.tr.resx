@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>Işık</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>Görüntü sabitleme</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>Telefon destekliyorsa optik ve elektronik sabitlemeyi kullanır. Görüntü sallanıyor veya kırpılmış görünüyorsa kapatın.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Bilgisayara uyarla</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Bilgisayarda ayarlanan çözünürlüğü ve kare hızını kullanır. Bunları elle değiştirmek bu seçeneği kapatır.</value></data>
 </root>

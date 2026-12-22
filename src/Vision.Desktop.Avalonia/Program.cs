@@ -11,6 +11,7 @@ using Vision.Protocol.Diagnostics;
 if (args.Length > 0 && args[0] is "--headless-verify")
     return await RunHeadlessAsync(args);
 
+AppRestart.WaitForPrevious(args);
 using var instance = SingleInstance.TryAcquire();
 if (instance is null)
     return 0;

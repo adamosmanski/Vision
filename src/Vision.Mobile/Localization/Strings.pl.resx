@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>Światło</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>Stabilizacja obrazu</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>Używa stabilizacji optycznej i elektronicznej, jeśli telefon ją ma. Wyłącz, jeśli obraz pływa albo wygląda na przycięty.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Dopasuj do komputera</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Używa rozdzielczości i liczby klatek ustawionych na komputerze. Ręczna zmiana wyłącza tę opcję.</value></data>
 </root>

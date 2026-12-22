@@ -1,5 +1,22 @@
 # Changelog
 
+## 4.1.0
+
+Works with any 3.1 to 4.1 app on the other side. 60 fps and matching the computer need 4.1 on both sides.
+
+### Smoother picture
+
+- **60 fps** - Settings → Frames per second: 30 or 60. After changing it (or the resolution), **Restart now** restarts Vision in one click. The phone sends 60 fps with H.264; with JPEG it stays at 30.
+- **Adaptive bitrate** - when Wi-Fi gets slower, the phone lowers the H.264 bitrate and raises it again when the connection recovers, instead of dropping frames. The quality slider is the upper limit, and the statistics on the phone show the current level.
+- **Match the computer** - the phone picks the resolution and frame rate set on the computer by itself (on by default). Choosing them by hand on the phone turns this off.
+
+### Computer
+
+- **Stream Deck and local API** - Settings → Local API: Stream Deck (for example with the API Ninja plugin), Touch Portal or scripts can start a teleport, choose an effect or background and switch the privacy curtain. Only this computer can connect, and every request needs a token. See the README for the addresses.
+- **Move to another computer** - Settings → Export saves your settings, your own backgrounds and the portal image to one `.vision` file; Import on the other computer brings them back. Paired phones and the API token are never exported.
+- **Getting started** - on first launch a short guide sets the language, connects a phone or webcam and checks the picture. Skip it at any time or open it again from Settings.
+- **Accessibility** - icon buttons, backgrounds and effects have names for screen readers, panel titles are headings, status messages are announced, and Esc closes the open panel or the guide. On the phone, switches and sliders are named too.
+
 ## 4.0.0
 
 Works with any 3.1, 3.2, 3.3 or 4.0 app on the other side. H.264 needs 4.0 on both sides; otherwise the phone sends JPEG as before, with nothing to set.

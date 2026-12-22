@@ -174,6 +174,32 @@
                     </StackPanel>
                 </Border>
 
+                <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="16,16,16,0" Padding="18,14" MaxWidth="480"
+                        Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" CornerRadius="12"
+                        Visibility="{Binding IsSetupVisible, Converter={StaticResource BoolToVisibility}}"
+                        AutomationProperties.Name="{loc:T Setup.Title}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding SetupProgress}" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" />
+                        <TextBlock Text="{Binding SetupTitle}" Foreground="{DynamicResource TextBrush}" FontSize="16" FontWeight="SemiBold"
+                                   Margin="0,2,0,6" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
+                        <TextBlock x:Name="SetupTextBlock" Text="{Binding SetupText}" Foreground="{DynamicResource BodyTextBrush}" FontSize="12"
+                                   TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                        <ComboBox Style="{StaticResource DarkComboBox}" Margin="0,10,0,0"
+                                  ItemsSource="{Binding Languages}" DisplayMemberPath="Name" SelectedIndex="{Binding LanguageIndex}"
+                                  AutomationProperties.Name="{loc:T Settings.Language}"
+                                  Visibility="{Binding IsSetupLanguageStep, Converter={StaticResource BoolToVisibility}}" />
+                        <DockPanel Margin="0,14,0,0" LastChildFill="False">
+                            <Button DockPanel.Dock="Left" Content="{loc:T Setup.Skip}" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding FinishSetupCommand}" />
+                            <Button DockPanel.Dock="Right" Content="{Binding SetupNextText}" Style="{StaticResource AccentButton}" Margin="8,0,0,0"
+                                    Command="{Binding NextSetupStepCommand}" IsDefault="{Binding IsSetupVisible}" />
+                            <Button DockPanel.Dock="Right" Content="{loc:T Setup.Back}" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding PreviousSetupStepCommand}"
+                                    Visibility="{Binding IsSetupBackVisible, Converter={StaticResource BoolToVisibility}}" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
                 <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,16"
                         Background="{DynamicResource OverlayBrush}" BorderBrush="{DynamicResource OverlayBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="6">
                     <StackPanel Orientation="Horizontal">
@@ -665,9 +691,15 @@
                                 <TextBlock Text="{loc:T Settings.Resolution}" Style="{StaticResource PanelText}" />
                                 <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"
                                           ItemsSource="{Binding OutputResolutions}" SelectedIndex="{Binding OutputResolutionIndex}" />
-                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource AccentBrush}"
+                                <TextBlock Text="{loc:T Settings.FrameRate}" Style="{StaticResource PanelText}" />
+                                <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"
+                                          ItemsSource="{Binding OutputFrameRates}" SelectedIndex="{Binding OutputFrameRateIndex}" />
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource TextBrush}"
                                            Text="{loc:T Output.RestartNeeded}"
                                            Visibility="{Binding IsRestartNeeded, Converter={StaticResource BoolToVisibility}}" />
+                                <Button Content="{loc:T Restart.Now}" Style="{StaticResource SecondaryButton}"
+                                        Margin="4,2,4,8" HorizontalAlignment="Left" Command="{Binding RestartAppCommand}"
+                                        Visibility="{Binding IsRestartNeeded, Converter={StaticResource BoolToVisibility}}" />
                                 <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                            Text="{Binding OutputInfo}" />
 
@@ -676,6 +708,27 @@
                                           IsChecked="{Binding SpoutEnabled}" />
                                 <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                            Text="{loc:T Settings.SpoutInfo}" />
+
+                                <TextBlock Text="{loc:T Api.Title}" Style="{StaticResource SectionTitle}" />
+                                <CheckBox Content="{loc:T Api.Enable}" Style="{StaticResource PanelCheckBox}"
+                                          IsChecked="{Binding ApiEnabled}" />
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
+                                           Text="{loc:T Api.Info}" />
+                                <StackPanel Visibility="{Binding ApiEnabled, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Style="{StaticResource PanelText}" Text="{loc:T Api.Token}" />
+                                    <TextBox Margin="4,2,4,6" IsReadOnly="True" Text="{Binding ApiToken, Mode=OneWay}"
+                                             Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource TextBrush}"
+                                             BorderBrush="{DynamicResource HairlineBrush}" Padding="4,3" FontFamily="Consolas"
+                                             AutomationProperties.Name="{loc:T Api.Token}" />
+                                    <TextBlock Style="{StaticResource PanelText}" Text="{loc:T Api.Example}" />
+                                    <TextBox Margin="4,2,4,6" IsReadOnly="True" Text="{Binding ApiExample, Mode=OneWay}" TextWrapping="Wrap"
+                                             Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource TextBrush}"
+                                             BorderBrush="{DynamicResource HairlineBrush}" Padding="4,3" FontFamily="Consolas"
+                                             AutomationProperties.Name="{loc:T Api.Example}" />
+                                    <Button Content="{loc:T Api.NewToken}" Style="{StaticResource SecondaryButton}"
+                                            Margin="4,0,4,6" HorizontalAlignment="Left"
+                                            Command="{Binding NewApiTokenCommand}" />
+                                </StackPanel>
 
                                 <TextBlock Text="{loc:T Settings.Language}" Style="{StaticResource SectionTitle}" />
                                 <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"
@@ -691,6 +744,26 @@
                                         Command="{Binding Updates.CheckNowCommand}" />
                                 <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                            Text="{Binding Updates.StatusText}" />
+
+                                <TextBlock Text="{loc:T Transfer.Title}" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
+                                           Text="{loc:T Transfer.Info}" />
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                    <Button Content="{loc:T Transfer.Export}" Style="{StaticResource SecondaryButton}"
+                                            Margin="4,0,4,0" Command="{Binding ExportSettingsCommand}" />
+                                    <Button Content="{loc:T Transfer.Import}" Style="{StaticResource SecondaryButton}"
+                                            Margin="4,0,4,0" Command="{Binding ImportSettingsCommand}" />
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource TextBrush}"
+                                           Text="{loc:T Transfer.RestartNeeded}"
+                                           Visibility="{Binding IsImportRestartNeeded, Converter={StaticResource BoolToVisibility}}" />
+                                <Button Content="{loc:T Restart.Now}" Style="{StaticResource SecondaryButton}"
+                                        Margin="4,2,4,8" HorizontalAlignment="Left" Command="{Binding RestartAppCommand}"
+                                        Visibility="{Binding IsImportRestartNeeded, Converter={StaticResource BoolToVisibility}}" />
+
+                                <Button Content="{loc:T Setup.Open}" Style="{StaticResource SecondaryButton}"
+                                        Margin="4,6,4,6" HorizontalAlignment="Left"
+                                        Command="{Binding OpenSetupCommand}" />
                             </StackPanel>
                         </ScrollViewer>
                     </DockPanel>
@@ -759,8 +832,9 @@
                         </Style>
                     </Ellipse.Style>
                 </Ellipse>
-                <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{DynamicResource BodyTextBrush}" FontSize="12"
-                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                <TextBlock x:Name="StatusText" Grid.Column="1" Text="{Binding Status}" Foreground="{DynamicResource BodyTextBrush}" FontSize="12"
+                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip="{Binding Status}"
+                           AutomationProperties.LiveSetting="Polite" />
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="{Binding Phone.Info}" FontSize="11" Margin="12,0,0,0" VerticalAlignment="Center"
                                Visibility="{Binding IsPhoneInfoVisible, Converter={StaticResource BoolToVisibility}}">

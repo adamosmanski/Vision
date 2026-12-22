@@ -14,7 +14,7 @@ public sealed record RemoteState(RemoteEffect[] Effects, string? Selected, bool 
 
 public sealed record RemoteCommand(string Action, string? Effect);
 
-public sealed record Capabilities(string[] Codecs, string? Codec, int? PreferredHeight);
+public sealed record Capabilities(string[] Codecs, string? Codec, int? PreferredHeight, int? PreferredFrameRate = null);
 
 public static class VideoCodecs
 {

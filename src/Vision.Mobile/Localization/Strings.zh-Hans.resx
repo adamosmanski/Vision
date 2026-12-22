@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>补光</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>画面防抖</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>手机支持时使用光学和电子防抖。如果画面晃动或看起来被裁切，请关闭。</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>与电脑保持一致</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>使用电脑上设置的分辨率和帧率。手动更改会关闭此选项。</value></data>
 </root>

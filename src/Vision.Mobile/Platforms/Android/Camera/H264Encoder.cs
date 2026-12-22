@@ -23,7 +23,7 @@ public sealed unsafe class H264Encoder : IDisposable
     private MediaCodec? _codec;
     private int _width;
     private int _height;
-    private int _quality;
+    private int _bitrate;
     private byte[]? _config;
     private long _started;
 
@@ -51,11 +51,12 @@ public sealed unsafe class H264Encoder : IDisposable
             Configure(width, height);
         var codec = _codec!;
 
-        if (CameraSettings.JpegQuality != _quality)
+        int target = Bitrate(width, height);
+        if (Math.Abs(target - _bitrate) > _bitrate / 20)
         {
-            _quality = CameraSettings.JpegQuality;
+            _bitrate = target;
             using var bitrate = new Bundle();
-            bitrate.PutInt(MediaCodec.ParameterKeyVideoBitrate, Bitrate(width, height));
+            bitrate.PutInt(MediaCodec.ParameterKeyVideoBitrate, target);
             codec.SetParameters(bitrate);
         }
 
@@ -81,11 +82,11 @@ public sealed unsafe class H264Encoder : IDisposable
     private void Configure(int width, int height)
     {
         Release();
-        _quality = CameraSettings.JpegQuality;
+        _bitrate = Bitrate(width, height);
 
         using var format = MediaFormat.CreateVideoFormat(Mime, width, height)!;
         format.SetInteger(MediaFormat.KeyColorFormat, (int)MediaCodecCapabilities.Formatyuv420flexible);
-        format.SetInteger(MediaFormat.KeyBitRate, Bitrate(width, height));
+        format.SetInteger(MediaFormat.KeyBitRate, _bitrate);
         format.SetInteger(MediaFormat.KeyFrameRate, Math.Max(15, CameraSettings.FrameRate));
         format.SetInteger(MediaFormat.KeyIFrameInterval, KeyframeSeconds);
         format.SetInteger(MediaFormat.KeyPriority, 0);
@@ -105,7 +106,7 @@ public sealed unsafe class H264Encoder : IDisposable
 
     private static int Bitrate(int width, int height)
     {
-        double bits = width * (double)height * Math.Max(15, CameraSettings.FrameRate) * BitsPerPixel * CameraSettings.JpegQuality / 70.0;
+        double bits = width * (double)height * Math.Max(15, CameraSettings.FrameRate) * BitsPerPixel * CameraSettings.JpegQuality / 70.0 * BitrateControl.Factor;
         return (int)Math.Clamp(bits, MinBitrate, MaxBitrate);
     }
 

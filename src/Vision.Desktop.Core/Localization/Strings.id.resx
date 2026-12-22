@@ -282,5 +282,41 @@ Detailnya ada di log: {1}</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Tirai privasi ({0})</value></data>
   <data name="Settings.Resolution" xml:space="preserve"><value>Resolusi keluaran</value></data>
   <data name="Output.RestartNeeded" xml:space="preserve"><value>Mulai ulang Vision untuk memakai resolusi baru.</value></data>
-  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Kamera virtual: {0} × {1}, 30 fps</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Kamera virtual: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Bingkai per detik</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>API lokal (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Izinkan kontrol dari aplikasi lain di komputer ini</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>Stream Deck dan alat lain di komputer ini dapat memulai teleport, mengganti efek atau latar, dan mengalihkan tirai privasi. Hanya komputer ini yang dapat terhubung, dan setiap permintaan memerlukan token.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Token</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Contoh permintaan (teleport)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Buat token baru</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>API lokal tidak dapat dimulai di port {0}: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Pindahkan ke komputer lain</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Menyimpan pengaturan, latar milik Anda, dan gambar portal ke satu file .vision. Ponsel yang dipasangkan dan token API tidak disertakan, jadi pasangkan ulang ponsel di komputer baru.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Ekspor…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>Impor…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Ekspor pengaturan Vision</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Impor pengaturan Vision</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Pengaturan Vision</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>Pengaturan disimpan ke {0}.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Pengaturan diimpor ({0} latar baru). Mulai ulang Vision untuk menerapkan semuanya.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>Mulai ulang Vision untuk menerapkan pengaturan yang diimpor.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>File tidak dapat disimpan: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>File ini bukan file pengaturan Vision yang valid.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Memulai</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Tampilkan panduan memulai</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>Langkah {0} dari {1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Pilih bahasa</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision akan memakai bahasa ini di semua tempat. Anda dapat mengubahnya nanti di Pengaturan.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Hubungkan kamera</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>Untuk memakai ponsel, instal Vision di ponsel, sambungkan ke Wi-Fi yang sama atau colokkan kabel USB, lalu tekan Pasangkan dan pindai kode QR. Lebih suka webcam? Pilih dari daftar sumber di bagian atas jendela.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Periksa gambar</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>Gambar sudah masuk, jadi Vision siap.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>Belum ada gambar. Kembali lalu hubungkan ponsel atau pilih webcam.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>Berikutnya</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Kembali</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Lewati</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Selesai</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Mulai ulang sekarang</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision tidak dapat memulai ulang sendiri. Tutup lalu buka kembali.</value></data>
 </root>

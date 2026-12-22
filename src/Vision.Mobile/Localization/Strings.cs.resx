@@ -111,4 +111,6 @@
   <data name="Button_Light" xml:space="preserve"><value>Světlo</value></data>
   <data name="Label_Stabilization" xml:space="preserve"><value>Stabilizace obrazu</value></data>
   <data name="Stabilization_Hint" xml:space="preserve"><value>Použije optickou a elektronickou stabilizaci, pokud ji telefon podporuje. Vypněte ji, pokud se obraz vlní nebo vypadá oříznutý.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Přizpůsobit počítači</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Použije rozlišení a snímkovou frekvenci nastavenou v počítači. Ruční změna tuto volbu vypne.</value></data>
 </root>

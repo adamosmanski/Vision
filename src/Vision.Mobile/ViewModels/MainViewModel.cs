@@ -49,6 +49,7 @@ public sealed partial class MainViewModel : ObservableObject
     private const string AutoConnectKey = "auto_connect";
     private const string ExposureKey = "exposure";
     private const string StabilizationKey = "stabilization";
+    private const string MatchComputerKey = "match_computer";
     private const double HotTemperature = 42.0;
     private const int LowBattery = 15;
 
@@ -77,6 +78,10 @@ public sealed partial class MainViewModel : ObservableObject
     private int _frames;
     private readonly bool _ready;
     private bool _applyingRemote;
+    private bool _applyingMatch;
+    private Capabilities? _computerCapabilities;
+    private const int JpegMaxHeight = 720;
+    private long _lastBitrateUpdate;
     private bool _warningDismissed;
     private bool _pinching;
     private UpdateInfo? _update;
@@ -97,6 +102,12 @@ public sealed partial class MainViewModel : ObservableObject
         SelectedFrameRate = FrameRates.FirstOrDefault(f => f.Fps == fps) ?? FrameRates[0];
         AutoConnect = Preferences.Default.Get(AutoConnectKey, true);
         Stabilization = Preferences.Default.Get(StabilizationKey, true);
+        MatchComputer = Preferences.Default.Get(MatchComputerKey, true);
+        VideoEncoding.EncoderFailed += () =>
+        {
+            if (_computerCapabilities is { } capabilities)
+                MainThread.BeginInvokeOnMainThread(() => MatchToComputer(capabilities, false));
+        };
         CameraSettings.Stabilization = Stabilization;
         Exposure = Preferences.Default.Get(ExposureKey, 0.0);
         SelectedTheme = Themes[Math.Clamp(Preferences.Default.Get(ThemeService.PreferenceKey, 0), 0, Themes.Count - 1)];
@@ -851,9 +862,19 @@ public sealed partial class MainViewModel : ObservableObject
         await Share.Default.RequestAsync(new ShareFileRequest(Loc.T("Log_ShareTitle"), new ShareFile(copy, "text/plain")));
     }
 
+    [ObservableProperty]
+    public partial bool MatchComputer { get; set; }
+
+    partial void OnMatchComputerChanged(bool value)
+    {
+        Preferences.Default.Set(MatchComputerKey, value);
+        if (_ready && !_applyingMatch) Haptics.Play();
+    }
+
     partial void OnSelectedResolutionChanged(ResolutionOption value)
     {
         if (value is null) return;
+        if (_ready && !_applyingMatch) MatchComputer = false;
 
         if (_ready) Haptics.Play();
         CameraSettings.Resolution = value;
@@ -865,6 +886,7 @@ public sealed partial class MainViewModel : ObservableObject
     partial void OnSelectedFrameRateChanged(FrameRateOption value)
     {
         if (value is null) return;
+        if (_ready && !_applyingMatch) MatchComputer = false;
 
         if (_ready) Haptics.Play();
         CameraSettings.FrameRate = value.Fps;
@@ -905,9 +927,17 @@ public sealed partial class MainViewModel : ObservableObject
         if (!connection.SendVideo(data, rotation, keyframe))
             VideoEncoding.RequestKeyframe();
 
+        long now = Environment.TickCount64;
+        if (now - _lastBitrateUpdate >= 1000)
+        {
+            _lastBitrateUpdate = now;
+            BitrateControl.Update(connection.Dropped, connection.RoundTripMs);
+        }
+
         if (++_frames % 30 == 0)
         {
-            var text = Loc.T("Stats_Format", _frames, CameraStats.JpegMs, connection.Dropped, data.Length / 1024).Replace("JPEG", "H.264");
+            var text = Loc.T("Stats_Format", _frames, CameraStats.JpegMs, connection.Dropped, data.Length / 1024).Replace("JPEG", "H.264")
+                + $" · {BitrateControl.Factor * 100:F0}%";
             if (connection.RoundTripMs is { } ping)
                 text += $" · ping {ping:F0} ms";
             MainThread.BeginInvokeOnMainThread(() => Stats = text);
@@ -916,8 +946,34 @@ public sealed partial class MainViewModel : ObservableObject
 
     private void OnCapabilities(Capabilities capabilities)
     {
+        _computerCapabilities = capabilities;
         VideoEncoding.UseH264 = capabilities.Codec == VideoCodecs.H264;
-        AppLog.Info($"Video codec: {(VideoEncoding.UseH264 ? "H.264" : "JPEG")}, computer output {capabilities.PreferredHeight}p");
+        AppLog.Info($"Video codec: {(VideoEncoding.UseH264 ? "H.264" : "JPEG")}, computer output {capabilities.PreferredHeight}p {capabilities.PreferredFrameRate} fps");
+        MainThread.BeginInvokeOnMainThread(() => MatchToComputer(capabilities, VideoEncoding.UseH264));
+    }
+
+    private void MatchToComputer(Capabilities capabilities, bool h264)
+    {
+        if (!MatchComputer) return;
+
+        int height = h264 ? capabilities.PreferredHeight ?? JpegMaxHeight : Math.Min(capabilities.PreferredHeight ?? JpegMaxHeight, JpegMaxHeight);
+        var resolution = Resolutions.FirstOrDefault(r => r.Height == height);
+        int fps = h264 && capabilities.PreferredFrameRate == 60 ? 60 : 30;
+        AppLog.Info($"Matching the computer: {height}p {fps} fps ({(h264 ? "H.264" : "JPEG")})");
+        var frameRate = FrameRates.FirstOrDefault(f => f.Fps == fps);
+
+        _applyingMatch = true;
+        try
+        {
+            if (resolution is not null && resolution != SelectedResolution)
+                SelectedResolution = resolution;
+            if (frameRate is not null && frameRate != SelectedFrameRate)
+                SelectedFrameRate = frameRate;
+        }
+        finally
+        {
+            _applyingMatch = false;
+        }
     }
 
     public void OnFrame(byte[] jpeg, int rotation)
@@ -1080,6 +1136,7 @@ public sealed partial class MainViewModel : ObservableObject
         connection.RemoteStateReceived += OnRemoteState;
         connection.CapabilitiesReceived += OnCapabilities;
         connection.KeyframeRequested += VideoEncoding.RequestKeyframe;
+        BitrateControl.Reset();
 
         _frames = 0;
         IsPickerOpen = false;
@@ -1093,6 +1150,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         _statusTimer?.Dispose();
         _statusTimer = new Timer(_ => OnDeviceStatus(DeviceStatus.Read()), null, TimeSpan.Zero, StatusInterval);
+        connection.Start();
 
         if (!await _camera.StartCameraAsync())
             SetStatus(() => Loc.T("Status_NoCamera"));
@@ -1187,6 +1245,7 @@ public sealed partial class MainViewModel : ObservableObject
         connection.Disconnected -= OnConnectionLost;
         connection.RemoteStateReceived -= OnRemoteState;
         connection.CapabilitiesReceived -= OnCapabilities;
+        _computerCapabilities = null;
         connection.KeyframeRequested -= VideoEncoding.RequestKeyframe;
         connection.Dispose();
         ResetRemote();
