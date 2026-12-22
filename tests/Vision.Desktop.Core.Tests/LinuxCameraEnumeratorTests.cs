@@ -38,6 +38,7 @@ public class LinuxCameraEnumeratorTests : IDisposable
     }
 
     [LinuxFact]
+    [System.Runtime.Versioning.SupportedOSPlatform("linux")]
     public void FindAll_SkipsNode_WhenIndexUnreadable()
     {
         AddNode("video0", "USB Camera", "0");

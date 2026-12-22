@@ -168,7 +168,8 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         try
         {
-            var info = Camera2CameraInfo.From(camera.CameraInfo);
+            if (camera.CameraInfo is not { } cameraInfo) return default;
+            var info = Camera2CameraInfo.From(cameraInfo);
             bool optical = Contains(info.GetCameraCharacteristic(CameraCharacteristics.LensInfoAvailableOpticalStabilization!), (int)LensOpticalStabilizationMode.On);
             bool video = Contains(info.GetCameraCharacteristic(CameraCharacteristics.ControlAvailableVideoStabilizationModes!), (int)ControlVideoStabilizationMode.On);
             return new Stabilization(optical, video);
@@ -192,8 +193,8 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         try
         {
-            if (_camera.CameraInfo.HasFlashUnit)
-                _camera.CameraControl.EnableTorch(VirtualView.Torch && !VirtualView.UseFrontCamera);
+            if (_camera.CameraInfo is { HasFlashUnit: true } && _camera.CameraControl is { } control)
+                control.EnableTorch(VirtualView.Torch && !VirtualView.UseFrontCamera);
         }
         catch (Java.Lang.Exception)
         {
@@ -206,12 +207,13 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         try
         {
-            var state = _camera.CameraInfo.ExposureState;
+            var state = _camera.CameraInfo?.ExposureState;
             if (state is null || !state.IsExposureCompensationSupported || state.ExposureCompensationRange is not { } range) return;
+            if (_camera.CameraControl is not { } control) return;
 
             double exposure = VirtualView.Exposure;
             int index = (int)Math.Round(exposure >= 0 ? exposure * Upper(range) : -exposure * Lower(range));
-            _camera.CameraControl.SetExposureCompensationIndex(index);
+            control.SetExposureCompensationIndex(index);
         }
         catch (Java.Lang.Exception)
         {
@@ -225,8 +227,8 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
         bool flash = false, exposure = false;
         try
         {
-            flash = _camera.CameraInfo.HasFlashUnit;
-            exposure = _camera.CameraInfo.ExposureState?.IsExposureCompensationSupported == true;
+            flash = _camera.CameraInfo?.HasFlashUnit == true;
+            exposure = _camera.CameraInfo?.ExposureState?.IsExposureCompensationSupported == true;
         }
         catch (Java.Lang.Exception)
         {
@@ -240,7 +242,7 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         try
         {
-            if (camera.CameraInfo.SupportedFrameRateRanges is not System.Collections.IEnumerable supported) return null;
+            if (camera.CameraInfo?.SupportedFrameRateRanges is not System.Collections.IEnumerable supported) return null;
 
             var ranges = new List<Range>();
             foreach (var item in supported)
@@ -283,7 +285,7 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         try
         {
-            _camera.CameraControl.SetLinearZoom((float)VirtualView.Zoom);
+            _camera.CameraControl?.SetLinearZoom((float)VirtualView.Zoom);
         }
         catch (Java.Lang.Exception)
         {
@@ -304,12 +306,12 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         try
         {
-            var point = view.MeteringPointFactory.CreatePoint(x, y);
+            if (view.MeteringPointFactory?.CreatePoint(x, y) is not { } point || _camera.CameraControl is not { } control) return;
             var action = new FocusMeteringAction.Builder(point)
                 .SetAutoCancelDuration(3, TimeUnit.Seconds!)!
                 .Build()!;
-            _camera.CameraControl.StartFocusAndMetering(action);
-            VirtualView.RaiseFocused(x / Math.Max(1, view.Width), y / Math.Max(1, view.Height));
+            control.StartFocusAndMetering(action);
+            VirtualView.RaiseFocusTapped(x / Math.Max(1, view.Width), y / Math.Max(1, view.Height));
         }
         catch (Java.Lang.Exception)
         {

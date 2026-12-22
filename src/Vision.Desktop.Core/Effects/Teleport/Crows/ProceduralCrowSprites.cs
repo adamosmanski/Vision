@@ -52,8 +52,7 @@ public sealed class ProceduralCrowSprites : ICrowSprites
         for (int y = 0; y < Height; y++)
         {
             double t = Math.Clamp((y - 40 - Dy) / 70.0, 0, 1);
-            using var line = color.Row(y);
-            line.SetTo(new Scalar(
+            Cv2.Line(color, new Point(0, y), new Point(Width - 1, y), new Scalar(
                 Gloss.Val0 + (Shadow.Val0 - Gloss.Val0) * t,
                 Gloss.Val1 + (Shadow.Val1 - Gloss.Val1) * t,
                 Gloss.Val2 + (Shadow.Val2 - Gloss.Val2) * t));

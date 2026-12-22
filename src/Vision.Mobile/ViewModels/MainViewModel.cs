@@ -75,7 +75,7 @@ public sealed partial class MainViewModel : ObservableObject
     private bool _usbProbePaused;
     private Target? _target;
     private int _frames;
-    private bool _ready;
+    private readonly bool _ready;
     private bool _applyingRemote;
     private bool _warningDismissed;
     private bool _pinching;
