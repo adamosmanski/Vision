@@ -54,7 +54,7 @@ jobs:
         with:
           ref: ${{ needs.version.outputs.tag }}
       - id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: third_party/ffmpeg
           key: ffmpeg-${{ env.FFMPEG_VERSION }}-${{ hashFiles('scripts/linux/build-ffmpeg.sh') }}
