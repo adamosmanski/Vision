@@ -64,7 +64,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential nasm pkg-config curl xz-utils mingw-w64
           bash scripts/linux/build-ffmpeg.sh all
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ffmpeg
           path: third_party/ffmpeg
@@ -103,7 +103,7 @@ jobs:
           }
           & $iscc /DAppVersion=${{ needs.version.outputs.version }} installer\vision.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows
           path: artifacts/Vision-Setup-${{ needs.version.outputs.version }}.exe
@@ -130,7 +130,7 @@ jobs:
           sudo apt-get install -y curl file libatomic1 python3
       - name: Build the AppImage
         run: bash scripts/linux/build-appimage.sh ${{ needs.version.outputs.version }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux
           path: |
@@ -175,7 +175,7 @@ jobs:
       - name: Remove the keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/vision.keystore"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android
           path: artifacts/Vision-${{ needs.version.outputs.version }}.apk
