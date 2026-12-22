@@ -1,0 +1,59 @@
+name: Bug report
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! You can write in English or Polish.
+        Please do not paste pairing codes, PINs or anything private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: desktop
+    attributes:
+      label: Vision version on the computer
+      placeholder: e.g. 4.1.0 (Settings, next to the log button)
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Computer system
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - macOS
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Vision version on the phone
+      placeholder: e.g. Pixel 8, Android 16, Vision 4.1.0 (leave empty if you use a webcam)
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - Wi-Fi
+        - USB cable
+        - Webcam on the computer
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Computer: Settings → the log button next to the version (%AppData%\Vision\Logs on Windows, ~/.config/Vision/Logs on Linux).
+        Phone: Settings → Share log. Drag the files here.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Screenshots, the app you use the camera in (Teams, Zoom, OBS…), steps to reproduce.
