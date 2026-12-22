@@ -104,4 +104,13 @@
   <data name="Section_Picture" xml:space="preserve"><value>Immagine</value></data>
   <data name="Section_App" xml:space="preserve"><value>App</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Aiuto</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Condividi log</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Log di Vision</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>Il log è ancora vuoto.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Esposizione</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Luce</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Stabilizzazione dell'immagine</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Usa la stabilizzazione ottica ed elettronica se il telefono la supporta. Disattivala se l'immagine ondeggia o sembra ritagliata.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Adatta al computer</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Usa la risoluzione e la frequenza dei fotogrammi impostate sul computer. Modificarle a mano disattiva questa opzione.</value></data>
 </root>

@@ -11,4 +11,6 @@ public interface ICameraHost
     void SwitchCamera();
     void ApplyCameraSettings();
     void SetZoom(double zoom);
+    void SetTorch(bool on);
+    void SetExposure(double exposure);
 }

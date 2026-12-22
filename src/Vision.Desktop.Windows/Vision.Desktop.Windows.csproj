@@ -24,7 +24,6 @@
     <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.24.4" />
     <PackageReference Include="OpenCvSharp4" Version="4.14.0.20261127" />
     <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.14.0.20261127" />
-    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
     <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
   </ItemGroup>
 
@@ -39,6 +38,13 @@
     </Resource>
   </ItemGroup>
   
+<ItemGroup Condition="Exists('..\..\third_party\ffmpeg\win-x64\README-FFmpeg.txt')">
+  <None Include="..\..\third_party\ffmpeg\win-x64\*" Link="ffmpeg\%(Filename)%(Extension)">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+  </None>
+</ItemGroup>
+
 <ItemGroup Condition="Exists('..\..\third_party\adb\windows\adb.exe')">
   <None Include="..\..\third_party\adb\windows\*" Link="adb\%(Filename)%(Extension)">
     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

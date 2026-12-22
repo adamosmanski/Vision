@@ -48,8 +48,8 @@ public sealed class LightBeamTeleportStyle : IColoredTeleportStyle
     private const double GlowSigma = 6;
     private const int SparkleCount = 45;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int GlowScale = 4;
 
     public static IReadOnlyList<BeamColor> Palette { get; } =

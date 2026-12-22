@@ -14,6 +14,7 @@ using ZXing;
 using ZXing.Common;
 
 using Vision.Mobile.Camera;
+using Vision.Protocol.Diagnostics;
 
 namespace Vision.Mobile.Platforms.Camera;
 
@@ -28,6 +29,8 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
     }
 
     private readonly Action<byte[], int> _onFrame;
+    private readonly Action<byte[], int, bool>? _onVideo;
+    private H264Encoder? _encoder;
     private readonly Action<string>? _onCode;
     private readonly BarcodeReaderGeneric? _reader;
     private byte[] _luminance = Array.Empty<byte>();
@@ -37,10 +40,11 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
     private long _seq;
     private long _lastDelivered;
 
-    public FrameAnalyzer(Action<byte[], int> onFrame, Action<string>? onCode = null)
+    public FrameAnalyzer(Action<byte[], int> onFrame, Action<string>? onCode = null, Action<byte[], int, bool>? onVideo = null)
     {
         _onFrame = onFrame;
         _onCode = onCode;
+        _onVideo = onVideo;
         if (onCode is not null)
             _reader = new BarcodeReaderGeneric
             {
@@ -55,12 +59,26 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
     public int TargetCoordinateSystem => ImageAnalysis.CoordinateSystemOriginal;
     public void UpdateTransform(Android.Graphics.Matrix? matrix) { }
 
-    public void Analyze(IImageProxy image)
+    public void Analyze(IImageProxy? image)
     {
+        if (image is null) return;
+
         if (_onCode is not null)
         {
             Scan(image);
             return;
+        }
+
+        if (_onVideo is not null && VideoEncoding.UseH264)
+        {
+            EncodeVideo(image);
+            return;
+        }
+
+        if (_encoder is not null)
+        {
+            _encoder.Dispose();
+            _encoder = null;
         }
 
         if (!_freeSlots.TryDequeue(out var slot))
@@ -77,7 +95,7 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
         {
             width = image.Width;
             height = image.Height;
-            rotation = image.ImageInfo.RotationDegrees;
+            rotation = image.ImageInfo?.RotationDegrees ?? 0;
             FillNv21(image, slot, width, height);
         }
         catch
@@ -122,6 +140,38 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
         {
             _freeSlots.Enqueue(slot);
         }
+    }
+
+    private void EncodeVideo(IImageProxy image)
+    {
+        try
+        {
+            var sw = Stopwatch.StartNew();
+            _encoder ??= new H264Encoder(_onVideo!);
+            _encoder.Encode(image, image.ImageInfo?.RotationDegrees ?? 0, VideoEncoding.TakeKeyframeRequest());
+            CameraStats.JpegMs = CameraStats.JpegMs * 0.9 + sw.Elapsed.TotalMilliseconds * 0.1;
+        }
+        catch (Exception ex) when (ex is Java.Lang.Exception or InvalidOperationException)
+        {
+            AppLog.Warn("H.264 encoder failed, switching to JPEG", ex);
+            _encoder?.Dispose();
+            _encoder = null;
+            VideoEncoding.ReportFailure();
+        }
+        finally
+        {
+            image.Close();
+        }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _encoder?.Dispose();
+            _encoder = null;
+        }
+        base.Dispose(disposing);
     }
 
     private void Scan(IImageProxy image)

@@ -187,6 +187,7 @@
 
     <Style x:Key="BackgroundTile" TargetType="ListBoxItem">
         <Setter Property="Margin" Value="4" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
@@ -312,6 +313,7 @@
     </Style>
 
     <Style x:Key="RailButton" TargetType="Button">
+        <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="40" />
         <Setter Property="Margin" Value="0,0,0,6" />
@@ -341,6 +343,7 @@
     </Style>
 
     <Style x:Key="IconButton" TargetType="Button">
+        <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
         <Setter Property="Width" Value="34" />
         <Setter Property="Height" Value="34" />
         <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
@@ -401,6 +404,7 @@
         <Setter Property="FontSize" Value="15" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Margin" Value="4,0,0,10" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
     </Style>
 
     <Style x:Key="SectionTitle" TargetType="TextBlock">
@@ -408,6 +412,7 @@
         <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="Margin" Value="4,14,0,6" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
     </Style>
 
     <Style x:Key="PanelText" TargetType="TextBlock">
@@ -418,6 +423,7 @@
     </Style>
 
     <Style x:Key="CaptionButton" TargetType="Button">
+        <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
         <Setter Property="Width" Value="46" />
         <Setter Property="Height" Value="46" />
         <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />

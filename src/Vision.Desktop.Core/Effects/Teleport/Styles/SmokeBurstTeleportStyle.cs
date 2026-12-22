@@ -16,12 +16,12 @@ public sealed class SmokeBurstTeleportStyle : IColoredTeleportStyle
     private const int PuffCount = 28;
     private const int SplashCount = 12;
     private const float Drag = 5f;
-    private const float Buoyancy = 120f;
+    private static readonly float Buoyancy = 120f * OutputFormat.Scale;
     private const float Swell = 1.3f;
-    private const float HeightScale = 40f;
+    private static readonly float HeightScale = 40f * OutputFormat.Scale;
     private const float Thickness = 2.2f;
-    private const float Curl = 8f;
-    private const float CurlGrowth = 50f;
+    private static readonly float Curl = 8f * OutputFormat.Scale;
+    private static readonly float CurlGrowth = 50f * OutputFormat.Scale;
     private const float Relief = 6f;
     private const float DissolveFrom = 0.25f;
     private const float Softness = 0.45f;
@@ -31,11 +31,11 @@ public sealed class SmokeBurstTeleportStyle : IColoredTeleportStyle
     private const float FlashLength = 0.05f;
     private const float FlashStrength = 0.6f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int SmokeScale = 2;
-    private const int SmallW = W / SmokeScale;
-    private const int SmallH = H / SmokeScale;
+    private static readonly int SmallW = W / SmokeScale;
+    private static readonly int SmallH = H / SmokeScale;
     private const int Margin = 200;
     private const int SphereSize = 64;
 

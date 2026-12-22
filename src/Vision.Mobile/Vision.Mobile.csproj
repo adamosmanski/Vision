@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFrameworks>net10.0-android</TargetFrameworks>
     <SupportedOSPlatformVersion>23.0</SupportedOSPlatformVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);NU1608</NoWarn>
     <OutputType>Exe</OutputType>
     <RootNamespace>Vision.Mobile</RootNamespace>
     <UseMaui>true</UseMaui>
@@ -12,8 +14,8 @@
 
     <ApplicationTitle>Vision</ApplicationTitle>
     <ApplicationId>com.adamosmanski.vision</ApplicationId>
-    <ApplicationDisplayVersion>3.2.0</ApplicationDisplayVersion>
-    <ApplicationVersion>4</ApplicationVersion>
+    <ApplicationDisplayVersion>4.1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>7</ApplicationVersion>
   </PropertyGroup>
 
   <ItemGroup>

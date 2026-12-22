@@ -254,4 +254,69 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>포털에 넣을 이미지</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>사라질 때마다 무작위 효과</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>이미지</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>로그 폴더 열기</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>로그 폴더를 열 수 없습니다: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>문제가 발생했지만 Vision은 계속 실행 중입니다.
+
+{0}
+
+자세한 내용은 로그에 있습니다: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision에서 오류가 반복되어 종료해야 합니다.
+
+{0}
+
+자세한 내용은 로그에 있습니다: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>키보드 단축키</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>순간이동</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>개인정보 커튼</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>키를 누르세요…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>기본값 복원</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>단축키를 클릭한 다음 Ctrl, Alt 또는 Shift와 함께 키를 누르세요. Esc를 누르면 취소됩니다.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0}은(는) 이미 다른 단축키에서 사용 중입니다.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>개인정보 커튼</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>화면 흐리게</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>화면 정지</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>개인정보 커튼 켜짐</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>개인정보 커튼 꺼짐</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>개인정보 커튼 - 상대방에게는 가려진 화면이 보입니다</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>개인정보 커튼 ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>출력 해상도</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>새 해상도를 사용하려면 Vision을 다시 시작하세요.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>가상 카메라: {0} × {1}, {2}fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>초당 프레임</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>로컬 API(Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>이 컴퓨터의 다른 앱에서 제어 허용</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>이 컴퓨터의 Stream Deck 및 다른 도구에서 순간이동을 시작하고, 효과나 배경을 바꾸고, 개인정보 커튼을 전환할 수 있습니다. 이 컴퓨터만 연결할 수 있으며 모든 요청에 토큰이 필요합니다.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>토큰</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>요청 예시(순간이동)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>새 토큰 생성</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>포트 {0}에서 로컬 API를 시작할 수 없습니다: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>다른 컴퓨터로 옮기기</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>설정, 직접 추가한 배경, 포털 이미지를 하나의 .vision 파일로 저장합니다. 페어링된 휴대폰과 API 토큰은 포함되지 않으므로 새 컴퓨터에서 휴대폰을 다시 페어링하세요.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>내보내기…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>가져오기…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Vision 설정 내보내기</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Vision 설정 가져오기</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision 설정</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>설정을 {0}에 저장했습니다.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>설정을 가져왔습니다(새 배경 {0}개). 모두 적용하려면 Vision을 다시 시작하세요.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>가져온 설정을 적용하려면 Vision을 다시 시작하세요.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>파일을 저장할 수 없습니다: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>이 파일은 올바른 Vision 설정 파일이 아닙니다.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>시작하기</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>시작 가이드 보기</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>{1}단계 중 {0}단계</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>언어 선택</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision은 모든 곳에서 이 언어를 사용합니다. 나중에 설정에서 바꿀 수 있습니다.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>카메라 연결</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>휴대폰을 사용하려면 휴대폰에 Vision을 설치하고 같은 Wi-Fi에 연결하거나 USB 케이블을 꽂은 다음 페어링을 눌러 QR 코드를 스캔하세요. 웹캠을 쓰려면 창 위쪽의 소스 목록에서 선택하세요.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>화면 확인</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>화면이 들어오고 있으므로 Vision을 사용할 준비가 되었습니다.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>아직 화면이 없습니다. 돌아가서 휴대폰을 연결하거나 웹캠을 선택하세요.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>다음</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>이전</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>건너뛰기</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>완료</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>지금 다시 시작</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision을 다시 시작하지 못했습니다. 닫았다가 다시 여세요.</value></data>
 </root>

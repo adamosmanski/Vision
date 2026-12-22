@@ -22,11 +22,11 @@ public sealed class QuantumBeamTeleportStyle : ITeleportStyle
     private const float SparkStrength = 1.6f;
     private const int RingCount = 3;
     private const float RingSpacing = 0.12f;
-    private const int RingThickness = 3;
+    private static readonly int RingThickness = Math.Max(1, (int)Math.Round(3 * OutputFormat.Scale));
     private const float ColumnGlow = 0.35f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int SparkScale = 2;
 
     private static readonly Scalar Light = new(235, 245, 170);

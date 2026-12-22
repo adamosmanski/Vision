@@ -104,4 +104,13 @@
   <data name="Section_Picture" xml:space="preserve"><value>Bild</value></data>
   <data name="Section_App" xml:space="preserve"><value>App</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Hilfe</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Protokoll teilen</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Vision-Protokoll</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>Das Protokoll ist noch leer.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Belichtung</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Bildstabilisierung</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Nutzt optische und elektronische Stabilisierung, wenn das Telefon sie unterstützt. Schalte sie aus, wenn das Bild schwankt oder beschnitten wirkt.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>An den Computer anpassen</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Verwendet die am Computer eingestellte Auflösung und Bildrate. Eine manuelle Änderung schaltet dies aus.</value></data>
 </root>

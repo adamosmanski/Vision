@@ -39,6 +39,24 @@ public sealed class AppSettings
 
     public bool GlobalTeleportHotkey { get; set; } = true;
 
+    public string? TeleportHotkey { get; set; }
+
+    public string? PrivacyHotkey { get; set; }
+
+    public int PrivacyMode { get; set; }
+
+    public int OutputHeight { get; set; } = 720;
+
+    public int OutputFrameRate { get; set; } = 30;
+
+    public bool ApiEnabled { get; set; }
+
+    public int ApiPort { get; set; } = 5005;
+
+    public string? ApiToken { get; set; }
+
+    public bool SetupDone { get; set; }
+
     public bool RememberSession { get; set; } = true;
 
     public bool UseGpu { get; set; } = true;

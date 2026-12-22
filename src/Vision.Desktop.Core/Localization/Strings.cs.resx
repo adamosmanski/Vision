@@ -254,4 +254,69 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Obrázek do portálu</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Náhodný efekt při každém zmizení</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Obrázky</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Otevřít složku s protokoly</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Složku s protokoly se nepodařilo otevřít: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Něco se pokazilo, ale Vision běží dál.
+
+{0}
+
+Podrobnosti jsou v protokolu: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision narazil na opakované chyby a musí se zavřít.
+
+{0}
+
+Podrobnosti jsou v protokolu: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Klávesové zkratky</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Clona soukromí</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Stiskněte klávesy…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Obnovit výchozí</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Klikněte na zkratku a stiskněte klávesu spolu s Ctrl, Alt nebo Shift. Esc zruší.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} už používá druhá zkratka.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Clona soukromí</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Rozmazat obraz</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Zmrazit obraz</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Clona soukromí zapnuta</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Clona soukromí vypnuta</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Clona soukromí - ostatní vidí skrytý obraz</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Clona soukromí ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Výstupní rozlišení</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Restartujte Vision, aby se použilo nové rozlišení.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtuální kamera: {0} × {1}, {2} snímků/s</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Snímky za sekundu</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>Místní API (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Povolit ovládání z jiných aplikací v tomto počítači</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>Stream Deck a další nástroje v tomto počítači mohou spustit teleport, změnit efekt nebo pozadí a přepnout clonu soukromí. Připojit se může jen tento počítač a každý požadavek vyžaduje token.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Token</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Ukázkový požadavek (teleport)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Vygenerovat nový token</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>Místní API se nepodařilo spustit na portu {0}: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Přenést do jiného počítače</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Uloží nastavení, vlastní pozadí a obrázek portálu do jednoho souboru .vision. Spárované telefony a token API se nepřenášejí, takže v novém počítači telefon spárujte znovu.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Exportovat…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>Importovat…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Export nastavení Vision</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Import nastavení Vision</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Nastavení Vision</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>Nastavení uloženo do {0}.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Nastavení importováno (nová pozadí: {0}). Restartujte Vision, aby se vše použilo.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>Restartujte Vision, aby se importované nastavení použilo.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>Soubor se nepodařilo uložit: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>Tento soubor není platný soubor nastavení Vision.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Začínáme</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Zobrazit průvodce začátkem</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>Krok {0} z {1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Vyberte jazyk</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision bude tento jazyk používat všude. Později ho můžete změnit v Nastavení.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Připojte kameru</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>Chcete-li použít telefon, nainstalujte do něj Vision, připojte ho ke stejné síti Wi-Fi nebo kabelem USB, klikněte na Spárovat a naskenujte QR kód. Raději webkameru? Vyberte ji v seznamu zdrojů v horní části okna.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Zkontrolujte obraz</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>Obraz přichází, Vision je připraven.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>Zatím žádný obraz. Vraťte se a připojte telefon nebo vyberte webkameru.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>Další</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Zpět</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Přeskočit</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Hotovo</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Restartovat nyní</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision se nepodařilo restartovat. Zavřete ho a otevřete znovu.</value></data>
 </root>

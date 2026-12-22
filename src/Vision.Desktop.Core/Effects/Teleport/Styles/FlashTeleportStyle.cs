@@ -16,8 +16,8 @@ public sealed class FlashTeleportStyle : ITeleportStyle
     private const double AuraGain = 1.1;
     private const double AfterimageGain = 0.9;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int GlowScale = 4;
 
     private static readonly Scalar Yellow = new(40, 220, 255);

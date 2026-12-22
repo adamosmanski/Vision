@@ -254,4 +254,69 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Ảnh cho cổng</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Hiệu ứng ngẫu nhiên mỗi lần biến mất</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Ảnh</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Mở thư mục nhật ký</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Không thể mở thư mục nhật ký: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Đã xảy ra lỗi, nhưng Vision vẫn đang chạy.
+
+{0}
+
+Chi tiết có trong nhật ký: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision gặp lỗi lặp lại và phải đóng.
+
+{0}
+
+Chi tiết có trong nhật ký: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Dịch chuyển</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Màn che riêng tư</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Nhấn phím…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Nhấp vào một phím tắt, rồi nhấn một phím cùng Ctrl, Alt hoặc Shift. Esc để hủy.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} đã được phím tắt khác sử dụng.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Màn che riêng tư</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Làm mờ hình ảnh</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Đóng băng hình ảnh</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Đã bật màn che riêng tư</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Đã tắt màn che riêng tư</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Màn che riêng tư - người khác thấy hình ảnh đã bị che</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Màn che riêng tư ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Độ phân giải đầu ra</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Khởi động lại Vision để dùng độ phân giải mới.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Camera ảo: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Khung hình mỗi giây</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>API cục bộ (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Cho phép ứng dụng khác trên máy tính này điều khiển</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>Stream Deck và các công cụ khác trên máy tính này có thể bắt đầu dịch chuyển, đổi hiệu ứng hoặc nền và bật tắt rèm riêng tư. Chỉ máy tính này mới kết nối được và mọi yêu cầu đều cần mã token.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Mã token</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Yêu cầu mẫu (dịch chuyển)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Tạo mã token mới</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>Không thể khởi động API cục bộ trên cổng {0}: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Chuyển sang máy tính khác</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Lưu cài đặt, hình nền của bạn và ảnh cổng vào một tệp .vision. Điện thoại đã ghép nối và mã token API không được đưa vào, vì vậy hãy ghép nối lại điện thoại trên máy tính mới.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Xuất…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>Nhập…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Xuất cài đặt Vision</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Nhập cài đặt Vision</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Cài đặt Vision</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>Đã lưu cài đặt vào {0}.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Đã nhập cài đặt ({0} hình nền mới). Khởi động lại Vision để áp dụng tất cả.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>Khởi động lại Vision để áp dụng cài đặt đã nhập.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>Không thể lưu tệp: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>Tệp này không phải là tệp cài đặt Vision hợp lệ.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Bắt đầu</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Hiện hướng dẫn bắt đầu</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>Bước {0}/{1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Chọn ngôn ngữ</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision sẽ dùng ngôn ngữ này ở mọi nơi. Bạn có thể đổi sau trong Cài đặt.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Kết nối camera</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>Để dùng điện thoại, hãy cài Vision trên điện thoại, kết nối cùng Wi-Fi hoặc cắm cáp USB, sau đó nhấn Ghép nối và quét mã QR. Muốn dùng webcam? Hãy chọn nó trong danh sách nguồn ở đầu cửa sổ.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Kiểm tra hình ảnh</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>Hình ảnh đang được truyền tới, Vision đã sẵn sàng.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>Chưa có hình ảnh. Hãy quay lại để kết nối điện thoại hoặc chọn webcam.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>Tiếp</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Quay lại</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Bỏ qua</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Xong</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Khởi động lại ngay</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision không thể tự khởi động lại. Hãy đóng và mở lại.</value></data>
 </root>

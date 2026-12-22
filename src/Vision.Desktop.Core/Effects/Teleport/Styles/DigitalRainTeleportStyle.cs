@@ -32,16 +32,16 @@ public sealed class DigitalRainTeleportStyle : ITeleportStyle
     private const float CellGain = 1.9f;
     private const float DripDecay = 0.84f;
     private const float HotFrom = 0.75f;
-    private const int CellWidth = 8;
-    private const int CellHeight = 11;
+    private static readonly int CellWidth = Math.Max(1, (int)Math.Round(8 * OutputFormat.Scale));
+    private static readonly int CellHeight = Math.Max(1, (int)Math.Round(11 * OutputFormat.Scale));
     private const int MaxDrip = 14;
     private const string Characters = "0123456789ABCDEFGHKLMNPRSTUXZ=+*<>:";
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
-    private const int Columns = W / CellWidth;
-    private const int Rows = (H + CellHeight - 1) / CellHeight;
-    private const int Cells = Columns * Rows;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
+    private static readonly int Columns = W / CellWidth;
+    private static readonly int Rows = (H + CellHeight - 1) / CellHeight;
+    private static readonly int Cells = Columns * Rows;
 
     private readonly Random _random = new();
     private readonly Stopwatch _clock = new();

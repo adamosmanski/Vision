@@ -25,4 +25,10 @@ public static class AppPaths
     public static string UserBackgrounds => Path.Combine(UserData, "Backgrounds");
 
     public static string SettingsFile => Path.Combine(UserData, "settings.json");
+
+    public static string Logs => Path.Combine(UserData, "Logs");
+
+    public static string Version { get; } = System.Reflection.Assembly.GetEntryAssembly()?
+        .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
+        .OfType<System.Reflection.AssemblyInformationalVersionAttribute>().FirstOrDefault()?.InformationalVersion.Split('+')[0] ?? "unknown";
 }

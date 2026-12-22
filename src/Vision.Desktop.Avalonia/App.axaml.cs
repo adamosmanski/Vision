@@ -3,6 +3,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 
+using Vision.Desktop.Core.Diagnostics;
 using Vision.Desktop.Core.Localization;
 using Vision.Desktop.Avalonia.Localization;
 using Vision.Desktop.Core.Settings;
@@ -21,7 +22,10 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        Dispatcher.UIThread.UnhandledException += (_, e) => e.Handled = CrashHandler.CanKeepRunning(e.Exception);
+
         var settings = AppSettings.Load();
+        Vision.Desktop.Core.Video.OutputFormat.Configure(settings.OutputHeight, settings.OutputFrameRate);
         Loc.Initialize(settings.Language);
         ThemeSwitcher.Apply((AppTheme)settings.Theme);
 

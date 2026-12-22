@@ -13,8 +13,8 @@ namespace Vision.Desktop.Windows.Sources;
 
 public sealed class LocalCamera : ICameraSource
 {
-    private const uint PreferredWidth = 1280;
-    private const uint PreferredHeight = 720;
+    private static uint PreferredWidth => (uint)Vision.Desktop.Core.Video.OutputFormat.Width;
+    private static uint PreferredHeight => (uint)Vision.Desktop.Core.Video.OutputFormat.Height;
     private const uint MaxWidth = 1920;
     private const double MinFrameRate = 25;
 

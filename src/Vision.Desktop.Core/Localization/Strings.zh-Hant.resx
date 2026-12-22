@@ -254,4 +254,69 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>傳送門圖片</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>每次消失時隨機特效</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>圖片</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>開啟記錄檔資料夾</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>無法開啟記錄檔資料夾：{0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>發生問題，但 Vision 仍在執行。
+
+{0}
+
+詳細資訊請見記錄檔：{1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision 反覆發生錯誤，必須關閉。
+
+{0}
+
+詳細資訊請見記錄檔：{1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>鍵盤快速鍵</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>瞬間移動</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>隱私布幕</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>請按下按鍵…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>還原預設值</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>點選快速鍵，然後同時按下 Ctrl、Alt 或 Shift 與另一個按鍵。Esc 取消。</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} 已被另一個快速鍵使用。</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>隱私布幕</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>模糊畫面</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>凍結畫面</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>隱私布幕已開啟</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>隱私布幕已關閉</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>隱私布幕已開啟 - 他人看到的是被遮住的畫面</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>隱私布幕（{0}）</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>輸出解析度</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>重新啟動 Vision 以使用新的解析度。</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>虛擬攝影機：{0} × {1}，{2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>影格率</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>本機 API（Stream Deck）</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>允許本機上的其他應用程式進行控制</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>本機上的 Stream Deck 和其他工具可以啟動傳送、更換效果或背景，以及切換隱私簾。只有本機可以連線，每個請求都需要權杖。</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>權杖</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>請求範例（傳送）</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>產生新權杖</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>無法在連接埠 {0} 上啟動本機 API：{1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>移轉到另一台電腦</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>將設定、自訂背景和傳送門圖片儲存到一個 .vision 檔案中。已配對的手機和 API 權杖不會包含在內，因此請在新電腦上重新配對手機。</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>匯出…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>匯入…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>匯出 Vision 設定</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>匯入 Vision 設定</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision 設定</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>設定已儲存到 {0}。</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>已匯入設定（新背景：{0}）。重新啟動 Vision 以套用全部變更。</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>重新啟動 Vision 以套用匯入的設定。</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>無法儲存檔案：{0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>此檔案不是有效的 Vision 設定檔。</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>入門</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>顯示入門精靈</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>第 {0} 步，共 {1} 步</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>選擇語言</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision 會在所有地方使用此語言。你可以稍後在設定中變更。</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>連接攝影機</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>若要使用手機，請在手機上安裝 Vision，連線到同一個 Wi-Fi 或接上 USB 線，然後按一下配對並掃描 QR 碼。想用網路攝影機？請在視窗頂端的來源清單中選擇。</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>檢查畫面</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>畫面已傳入，Vision 已就緒。</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>還沒有畫面。請返回連接手機或選擇網路攝影機。</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>下一步</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>上一步</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>略過</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>完成</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>立即重新啟動</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision 無法自行重新啟動。請關閉後重新開啟。</value></data>
 </root>

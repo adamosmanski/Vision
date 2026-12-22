@@ -8,11 +8,11 @@ namespace Vision.Desktop.Core.Effects.Teleport.Styles;
 public sealed class WindUpTeleportStyle : ITeleportStyle
 {
     private const double Duration = 1.4;
-    private const float Softness = 12f;
+    private static readonly float Softness = 12f * OutputFormat.Scale;
     private const float Overshoot = 0.04f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
 
     private readonly Mat _mask = new();
     private readonly float[] _profile = new float[H];

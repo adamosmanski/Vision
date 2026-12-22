@@ -19,6 +19,9 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Pairing with your computer** - pair the phone once by scanning a QR code or entering a PIN; after that it connects to your computer automatically, even when other computers with Vision are on the same network (dorms, offices). No IP address needed.
 - **USB cable** - connect the phone with a cable instead of Wi-Fi: Vision sets the connection up by itself (USB debugging has to be turned on once).
 - **Encrypted video** - the picture travels between the phone and the computer encrypted.
+- **H.264 and 1080p** - the phone sends hardware-encoded H.264 video (several times less data than JPEG), and the virtual camera can run at 720p or 1080p and 30 or 60 fps. The bitrate follows your Wi-Fi by itself. With an older app on the other side Vision uses JPEG by itself.
+- **Stream Deck and local API** - start a teleport, switch effects, backgrounds or the privacy curtain from Stream Deck or any tool on your computer (see [Stream Deck and the local API](#stream-deck-and-the-local-api)).
+- **Easy start and moving** - a short guide on first launch (language, phone, picture test), and one file to move your settings and backgrounds to another computer.
 - **Phone status** - battery level and temperature of the phone are shown on the computer.
 - **Virtual camera** - video is available to any application that supports DirectShow cameras (Windows) or `v4l2loopback` (Linux). On Windows the app shows whether Teams, Zoom or another app is currently using it; on Linux the status shows whether the virtual camera device is ready, missing or failed.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML on Windows, optional CUDA on Linux) or on the CPU.
@@ -27,7 +30,12 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
 - **Phone remote** - with Vision 3.2 on both sides, the phone shows a slim remote while a custom background is on: pick the teleport effect, switch the random effect and vanish or appear right from the phone.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it. The phone app checks for new versions too and downloads them for the Android installer.
+- **Privacy curtain** - one click or a keyboard shortcut blurs or freezes the picture that others see, for example when someone walks into the room.
+- **Your own shortcuts** - choose the global shortcuts for teleport and the privacy curtain (Windows and Linux).
+- **Phone camera controls** - exposure slider, image stabilization, the flashlight on the rear camera and a screen light that lights up your face on the front camera.
+- **Live ping and logs** - the connection delay between the phone and the computer is shown live, and both apps keep a small log (at most about 1.5 MB) that you can open or share when something goes wrong.
 - **Light and dark theme** - on the computer and on the phone, following the system or chosen manually.
+- **Accessibility** - buttons, backgrounds and effects are named for screen readers, status messages are read out, and the app works with the keyboard (Tab, Enter, Esc closes panels).
 - **20 languages** - Polish, English, French, German, Spanish, Portuguese (Brazil), Italian, Czech, Slovak, Hungarian, Romanian, Dutch, Turkish, Japanese, Korean, Simplified and Traditional Chinese, Indonesian, Vietnamese and Hindi, switchable without restarting.
 
 ### Teleport effects
@@ -113,11 +121,11 @@ The AppImage includes .NET and all libraries, so nothing else needs to be instal
 
 Starting with 3.2, the phone app finds new versions by itself (*Settings → Updates*) and downloads them for you.
 
-Vision 3.1 on the phone works only with Vision 3.1 or newer on the computer (and the other way round). Versions 3.1 and 3.2 work together in any combination; the phone remote needs 3.2 on both sides.
+Vision 3.1 on the phone works only with Vision 3.1 or newer on the computer (and the other way round). Versions 3.1 to 4.1 work together in any combination; the phone remote needs 3.2 on both sides, H.264 needs 4.0, and 60 fps and *Match the computer* need 4.1.
 
 ## Usage
 
-1. Launch **Vision** on your computer.
+1. Launch **Vision** on your computer. On the first launch a short guide helps you choose the language, connect the phone and check the picture; you can open it again in **Settings**.
 2. Choose the video source in the top bar: **Phone (Wi-Fi)** or one of your computer's cameras.
 3. For the phone: launch **Vision** on the phone and tap **Connect to computer**. Allow camera access when prompted.
    - **The first time**, pair the phone: on the computer open the **Phone** panel (phone icon on the left) and click **Pair a new phone**. On the phone, scan the QR code, or choose the computer from the list and enter the PIN. From then on the phone connects to that computer by itself.
@@ -130,11 +138,11 @@ On the computer:
 - **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux or `~/Library/Application Support/Vision/Backgrounds` on macOS. **Solid color** replaces the background with green, blue or magenta for OBS, **Edge smoothing** softens the edges of the person and **Fill the silhouette** stops dark clothes from turning see-through.
 - **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport the smoke color for BAMF! or the place seen through the Sling Ring portal). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture, or **Random effect each time you vanish** (you come back with the same effect). Every tile shows a short animated preview of its effect.
 - **Phone** - pairing (QR code and PIN), paired phones, the USB connection and the phone's battery and temperature.
-- **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
+- **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, keyboard shortcuts and the privacy curtain mode, output resolution (720p or 1080p) and frames per second (30 or 60; **Restart now** applies them), Spout2, the local API for Stream Deck, GPU/CPU for background removal, the language, updates (Windows) and **Export / Import** of settings and backgrounds for another computer. The log button next to the version opens the log folder.
 - The **sun / moon** button on the left bar switches between the light and dark theme. Until you use it, Vision follows the system theme.
 - The dot in the status bar is green while the source is connected; the pill in the top right corner shows whether the virtual camera is ready, missing or has an error (Windows also shows when it is in use).
 
-On the phone, **Settings** (gear icon) hold the connection (automatic connection, choosing another computer, paired computers), the USB guide, resolution, frames per second, quality, theme and language. Swipe the panel down to close it. Tap the camera preview to focus, pinch it (or use the slider) to zoom, and tap **☾** to turn the screen dark while streaming. When the phone is connected to Vision 3.2, a remote panel under the preview lets you pick the teleport effect and vanish or appear right from the phone. If the phone gets hot or the battery runs low, a warning offers to lower the quality. *Settings → Updates* checks for new versions; when one is out, a bar on top downloads it and opens the Android installer (the first time Android asks you to allow installing apps from Vision).
+On the phone, **Settings** (gear icon) hold the connection (automatic connection, choosing another computer, paired computers), the USB guide, *Match the computer* (resolution and frames per second follow the computer), resolution, frames per second, quality, image stabilization, theme, language and *Share log*. Swipe the panel down to close it. Tap the camera preview to focus, pinch it (or use the slider) to zoom, use **☀** for exposure, **🔦** for the light, and tap **☾** to turn the screen dark while streaming. When the phone is connected to Vision 3.2 or newer, a remote panel under the preview lets you pick the teleport effect and vanish or appear right from the phone. If the phone gets hot or the battery runs low, a warning offers to lower the quality. *Settings → Updates* checks for new versions; when one is out, a bar on top downloads it and opens the Android installer (the first time Android asks you to allow installing apps from Vision).
 
 The preview window displays exactly what other people see. When the source disconnects, the virtual camera shows a black image instead of a frozen frame.
 
@@ -156,6 +164,24 @@ To appear over your game or scene without your room:
 
 With Spout2 the edges are smooth (no colored fringe in the hair) and teleport effects such as smoke or lightning stay visible around you.
 
+## Stream Deck and the local API
+
+Vision can be controlled by Stream Deck, Touch Portal, AutoHotkey, scripts or any tool that sends HTTP requests on the same computer.
+
+1. In Vision, turn on **Settings → Local API (Stream Deck)**. Vision shows a token and an example address.
+2. In the Stream Deck app, install a plugin that sends web requests, for example **API Ninja** from the Stream Deck store, and add its action to a key.
+3. Paste an address from the table below with your token, for example `http://127.0.0.1:5005/api/teleport?token=YOUR_TOKEN`. GET and POST both work.
+
+| Address | What it does |
+|---|---|
+| `/api/status` | Returns the state as JSON: phone, teleport, effect, privacy, background and the lists of effects and backgrounds |
+| `/api/teleport` | Starts a teleport (needs a custom background) |
+| `/api/effect?id=blink` | Chooses a teleport effect by its id from `/api/status`; `id=random` turns on random effects |
+| `/api/background?id=next` | Changes the background: `next`, `previous`, `none`, `blur`, `color`, a number from `/api/status` or the file name |
+| `/api/privacy?state=toggle` | Privacy curtain: `on`, `off` or `toggle` |
+
+The API listens only on `127.0.0.1`, so other devices on the network cannot reach it, and every request needs the token (in the address as `token=` or in the `Authorization: Bearer` header). **Generate a new token** in Settings makes the old one stop working.
+
 ## Linux port (experimental)
 
 > **Experimental:** Linux support is new in Vision 3.0 and may have rough edges. Please report issues.
@@ -166,7 +192,7 @@ What differs from Windows:
 
 - **UI shell**: Avalonia 11 (`src/Vision.Desktop.Avalonia`) instead of WPF; custom title bar instead of `WindowChrome`; bundled Inter font with Noto Color Emoji fallback and vector SVG icons instead of Segoe Fluent Icons/MDL2 and Segoe UI Emoji; Avalonia `StorageProvider` file picker instead of `OpenFileDialog`. The shell runs on X11 and on Wayland desktops through XWayland.
 - **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 20 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
-- **Virtual camera**: `v4l2loopback` `/dev/videoN` device with `card_label="Vision"`, written as YUYV (1280x720, 30 fps) from BGR24 frames using V4L2 `S_FMT` + `write(2)`. A missing device or a non-loopback/wrong-permission device is reported clearly in the top-right status pill. `VISION_V4L2_DEVICE=/dev/videoN` overrides auto-discovery. The Windows `scIsConnected` in-use indicator is removed on Linux because `v4l2loopback` does not expose a reliable client count.
+- **Virtual camera**: `v4l2loopback` `/dev/videoN` device with `card_label="Vision"`, written as YUYV (1280x720 or 1920x1080, 30 or 60 fps, as set in Settings) from BGR24 frames using V4L2 `S_FMT` + `write(2)`. A missing device or a non-loopback/wrong-permission device is reported clearly in the top-right status pill. `VISION_V4L2_DEVICE=/dev/videoN` overrides auto-discovery. The Windows `scIsConnected` in-use indicator is removed on Linux because `v4l2loopback` does not expose a reliable client count.
 - **Local cameras**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` with enumeration from `/sys/class/video4linux`, excluding the virtual "Vision" device and Softcam nodes as well as metadata nodes (`index != 0`). OpenCV returns BGR24, which the pipeline consumes through `FramePipeline.SubmitBgr`.
 - **Matting GPU/CPU**: ONNX Runtime CPU is the default Linux package. The **Graphics card** setting tries the CUDA execution provider (`Microsoft.ML.OnnxRuntime.Gpu` build with `-p:UseOnnxCuda=true`) and falls back to CPU when CUDA is not present; the status line reports the active provider (`CUDA` or `CPU`, `DirectML` on Windows).
 - **Start with system**: writes `~/.config/autostart/vision.desktop` (XDG autostart) with `Exec` pointing at the running app, instead of the Windows `HKCU\...\Run` registry key.
@@ -430,6 +456,14 @@ Before the first release build, download `adb` for the USB connection (it is not
 powershell -ExecutionPolicy Bypass -File scripts\windows\get-adb.ps1
 ```
 
+Then build the small H.264 decoder (FFmpeg with only the H.264 decoder, about 3 MB, not stored in the repository). It is built in WSL, so install the tools there once (`sudo apt install build-essential nasm pkg-config curl xz-utils mingw-w64`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\windows\get-ffmpeg.ps1
+```
+
+Without it Vision still works, the phone just sends JPEG. The AppImage script builds the Linux version of the decoder by itself.
+
 The installer is saved as `artifacts/Vision-Setup-<version>.exe`. The desktop version is set in `Directory.Build.props`; the Android version in `src/Vision.Mobile/Vision.Mobile.csproj`.
 
 For automatic updates to find a new version, the GitHub release must contain a file named exactly `Vision-Setup-<version>.exe` and must not be marked as a pre-release.
@@ -498,7 +532,7 @@ scripts/windows/          Windows helpers (download of adb for the USB connectio
 ```
 Phone (CameraX) → JPEG → encrypted TCP :5000 (Wi-Fi or USB via adb) → FrameReceiver → FramePipeline → Softcam / v4l2loopback → Teams / Zoom / Discord
                                                          │
-                                                         ├ FrameComposer: rotation, mirroring, 1280×720 framing
+                                                         ├ FrameComposer: rotation, mirroring, 720p/1080p framing
                                                          └ BackgroundCompositor: person mask (RVM), background, teleportation
 ```
 

@@ -84,7 +84,7 @@ public static partial class UpdateService
         get
         {
 #if ANDROID
-            if (Build.VERSION.SdkInt < BuildVersionCodes.O) return true;
+            if (!OperatingSystem.IsAndroidVersionAtLeast(26)) return true;
             return Android.App.Application.Context.PackageManager?.CanRequestPackageInstalls() == true;
 #else
             return false;
@@ -95,6 +95,7 @@ public static partial class UpdateService
     public static void OpenInstallPermission()
     {
 #if ANDROID
+        if (!OperatingSystem.IsAndroidVersionAtLeast(26)) return;
         var context = Android.App.Application.Context;
         var intent = new Intent(Android.Provider.Settings.ActionManageUnknownAppSources,
             Android.Net.Uri.Parse("package:" + context.PackageName));

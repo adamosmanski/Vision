@@ -12,8 +12,8 @@ namespace Vision.Desktop.Core.Tests;
 [Collection("Localization")]
 public class TeleportStyleTests
 {
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
 
     public static TheoryData<string> StyleIds()
     {

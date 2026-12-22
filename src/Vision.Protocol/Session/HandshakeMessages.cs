@@ -14,6 +14,14 @@ public sealed record RemoteState(RemoteEffect[] Effects, string? Selected, bool 
 
 public sealed record RemoteCommand(string Action, string? Effect);
 
+public sealed record Capabilities(string[] Codecs, string? Codec, int? PreferredHeight, int? PreferredFrameRate = null);
+
+public static class VideoCodecs
+{
+    public const string Jpeg = "jpeg";
+    public const string H264 = "h264";
+}
+
 public static class RemoteActions
 {
     public const string Teleport = "teleport";

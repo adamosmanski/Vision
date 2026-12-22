@@ -11,20 +11,20 @@ public sealed class SandTeleportStyle : ITeleportStyle
 {
     private const double Duration = 2.8;
     private const float CoatLength = 0.4f;
-    private const float CoatSoftness = 10f;
+    private static readonly float CoatSoftness = 10f * OutputFormat.Scale;
     private const float WaveHeight = 0.06f;
     private const float CollapseFrom = 0.5f;
     private const float CollapseLength = 0.35f;
     private const float CollapseSoftness = 0.03f;
     private const float CollapseNoise = 0.15f;
     private const float PileSinkFrom = 0.85f;
-    private const float Gravity = 1400f;
+    private static readonly float Gravity = 1400f * OutputFormat.Scale;
     private const int Step = 3;
     private const int StreamCount = 700;
     private const float StreamLife = 0.25f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int MapScale = 4;
 
     private static readonly Scalar SandBase = new(92, 162, 205);

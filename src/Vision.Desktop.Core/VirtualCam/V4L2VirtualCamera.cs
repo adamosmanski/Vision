@@ -26,10 +26,12 @@ public sealed partial class V4L2VirtualCamera : IVirtualCamera
     private bool _disposed;
 
     public V4L2VirtualCamera(
-        int width = OutputFormat.Width,
-        int height = OutputFormat.Height,
+        int width = 0,
+        int height = 0,
         string? devicePath = null)
     {
+        if (width == 0 && height == 0)
+            (width, height) = (OutputFormat.Width, OutputFormat.Height);
         if (width <= 0 || height <= 0 || (width & 1) != 0)
             throw new ArgumentException("Virtual camera dimensions must be positive and width must be even.");
 

@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Vision.Desktop.Avalonia.Services;
+using Vision.Desktop.Core.Services;
 
 namespace Vision.Desktop.Avalonia.Mac;
 
@@ -10,9 +11,12 @@ public sealed unsafe class MacGlobalHotkey : IGlobalHotkey
     private GCHandle _self;
     private nint _handle;
 
-    public event Action? Pressed;
+    public event Action<HotkeyAction>? Pressed;
 
-    public bool TrySetEnabled(bool enabled)
+    public IReadOnlyList<HotkeyAction> Apply(IReadOnlyDictionary<HotkeyAction, HotkeyBinding> bindings) =>
+        TrySetEnabled(bindings.ContainsKey(HotkeyAction.Teleport)) ? [] : [HotkeyAction.Teleport];
+
+    private bool TrySetEnabled(bool enabled)
     {
         if (!enabled)
         {
@@ -43,5 +47,5 @@ public sealed unsafe class MacGlobalHotkey : IGlobalHotkey
 
     [UnmanagedCallersOnly]
     private static void OnPressed(nint context) =>
-        ((MacGlobalHotkey)GCHandle.FromIntPtr(context).Target!).Pressed?.Invoke();
+        ((MacGlobalHotkey)GCHandle.FromIntPtr(context).Target!).Pressed?.Invoke(HotkeyAction.Teleport);
 }

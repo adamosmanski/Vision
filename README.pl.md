@@ -19,6 +19,9 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Parowanie z komputerem** - telefon parujesz raz, skanując kod QR albo wpisując PIN; potem łączy się z Twoim komputerem sam, nawet gdy w tej samej sieci działają inne komputery z Vision (akademiki, biura). Bez wpisywania adresu IP.
 - **Kabel USB** - zamiast Wi-Fi możesz połączyć telefon kablem; Vision sam ustawia połączenie (raz trzeba włączyć debugowanie USB).
 - **Szyfrowany obraz** - obraz między telefonem a komputerem jest szyfrowany.
+- **H.264 i 1080p** - telefon wysyła obraz H.264 kodowany sprzętowo (kilka razy mniej danych niż JPEG), a kamera wirtualna działa w 720p albo 1080p oraz 30 albo 60 kl./s. Bitrate sam dopasowuje się do Wi-Fi. Gdy po drugiej stronie jest starsza aplikacja, Vision sam przechodzi na JPEG.
+- **Stream Deck i lokalne API** - teleport, zmiana efektu, tła albo kurtyny prywatności ze Stream Decka lub dowolnego narzędzia na komputerze (zobacz [Stream Deck i lokalne API](#stream-deck-i-lokalne-api)).
+- **Łatwy start i przeprowadzka** - krótki przewodnik przy pierwszym uruchomieniu (język, telefon, test obrazu) i jeden plik do przeniesienia ustawień i teł na inny komputer.
 - **Stan telefonu** - poziom baterii i temperatura telefonu widoczne na komputerze.
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow (Windows) albo `v4l2loopback` (Linux). Na Windows aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa; na Linuksie status pokazuje, czy urządzenie kamery wirtualnej jest gotowe, brakuje go albo wystąpił błąd.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła. Wycinanie osoby działa na karcie graficznej (DirectML na Windows, opcjonalnie CUDA na Linuksie) albo na procesorze.
@@ -27,7 +30,12 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Pilot w telefonie** - gdy obie strony mają Vision 3.2, a na komputerze jest włączone własne tło, telefon pokazuje wąski pilot: wybierzesz efekt teleportacji, włączysz losowy efekt i znikniesz albo pojawisz się prosto z telefonu.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu. Aplikacja na telefon też sama sprawdza nowe wersje i pobiera je do instalatora Androida.
+- **Kurtyna prywatności** - jednym kliknięciem albo skrótem rozmyjesz lub zamrozisz obraz, który widzą inni, np. gdy ktoś wejdzie do pokoju.
+- **Własne skróty** - wybierasz globalne skróty do teleportacji i kurtyny prywatności (Windows i Linux).
+- **Sterowanie aparatem telefonu** - suwak ekspozycji, stabilizacja obrazu, latarka przy tylnym aparacie i podświetlenie ekranem, które oświetla twarz przy przednim aparacie.
+- **Ping na żywo i logi** - opóźnienie połączenia telefon–komputer widać na bieżąco, a obie aplikacje zapisują mały log (najwyżej ok. 1,5 MB), który otworzysz albo udostępnisz, gdy coś pójdzie nie tak.
 - **Motyw jasny i ciemny** - na komputerze i telefonie, zgodnie z systemem albo do wyboru.
+- **Dostępność** - przyciski, tła i efekty mają nazwy dla czytników ekranu, komunikaty statusu są odczytywane, a aplikację obsłużysz klawiaturą (Tab, Enter, Esc zamyka panele).
 - **20 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski (brazylijski), włoski, czeski, słowacki, węgierski, rumuński, niderlandzki, turecki, japoński, koreański, chiński uproszczony i tradycyjny, indonezyjski, wietnamski i hindi; zmiana bez restartu.
 
 ### Efekty teleportacji
@@ -113,11 +121,11 @@ AppImage zawiera .NET i wszystkie biblioteki, więc nie trzeba niczego doinstalo
 
 Od wersji 3.2 aplikacja na telefon sama znajduje nowe wersje (*Ustawienia → Aktualizacje*) i pobiera je za ciebie.
 
-Vision 3.1 na telefonie działa tylko z Vision 3.1 lub nowszym na komputerze (i odwrotnie). Wersje 3.1 i 3.2 działają ze sobą w dowolnym połączeniu; pilot w telefonie wymaga 3.2 po obu stronach.
+Vision 3.1 na telefonie działa tylko z Vision 3.1 lub nowszym na komputerze (i odwrotnie). Wersje od 3.1 do 4.1 działają ze sobą w dowolnym połączeniu; pilot w telefonie wymaga 3.2 po obu stronach, H.264 wymaga 4.0, a 60 kl./s i *Dopasuj do komputera* wymagają 4.1.
 
 ## Użycie
 
-1. Uruchom **Vision** na komputerze.
+1. Uruchom **Vision** na komputerze. Przy pierwszym uruchomieniu krótki przewodnik pomoże wybrać język, podłączyć telefon i sprawdzić obraz; otworzysz go ponownie w **Ustawieniach**.
 2. Wybierz źródło obrazu na górnym pasku: **Telefon (Wi-Fi)** albo jedną z kamer komputera.
 3. Dla telefonu: uruchom **Vision** na telefonie i dotknij **Połącz z komputerem**. Przy pierwszym połączeniu zezwól na dostęp do aparatu.
    - **Za pierwszym razem** sparuj telefon: na komputerze otwórz panel **Telefon** (ikona telefonu po lewej) i kliknij **Sparuj nowy telefon**. Na telefonie zeskanuj kod QR albo wybierz komputer z listy i wpisz PIN. Od tej pory telefon łączy się z tym komputerem sam.
@@ -130,11 +138,11 @@ Po stronie komputera:
 - **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds` na Windows, `~/.config/Vision/Backgrounds` na Linuksie albo `~/Library/Application Support/Vision/Backgrounds` na macOS. **Kolor jednolity** zastępuje tło zielonym, niebieskim lub purpurowym dla OBS, **Wygładzanie krawędzi** zmiękcza krawędzie sylwetki, a **Wypełnienie sylwetki** sprawia, że ciemne ubranie nie robi się półprzezroczyste.
 - Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport kolor dymu dla BAMF! albo miejsce widoczne w portalu Sling Ring). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest albo **Losowy efekt przy każdym zniknięciu** (pojawiasz się tym samym efektem). Każdy kafelek pokazuje krótki animowany podgląd swojego efektu.
 - **Telefon** - parowanie (kod QR i PIN), sparowane telefony, połączenie USB oraz bateria i temperatura telefonu.
-- **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z systemem, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje (Windows).
+- **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z systemem, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, skróty klawiszowe i tryb kurtyny prywatności, rozdzielczość wyjścia (720p albo 1080p) i liczba klatek (30 albo 60; **Uruchom ponownie teraz** je stosuje), Spout2, lokalne API dla Stream Decka, karta graficzna/procesor do usuwania tła, język, aktualizacje (Windows) oraz **Eksport / Import** ustawień i teł na inny komputer. Przycisk logów obok numeru wersji otwiera folder z logami.
 - Przycisk **słońce / księżyc** na lewym pasku przełącza motyw jasny i ciemny. Dopóki go nie użyjesz, Vision korzysta z motywu systemu.
 - Kropka na pasku stanu jest zielona, gdy źródło jest połączone; pigułka w prawym górnym rogu pokazuje, czy kamera wirtualna jest gotowa, czy jej brakuje, czy wystąpił błąd (na Windows także, czy jest w użyciu).
 
-Na telefonie w **Ustawieniach** (ikona koła zębatego) są: połączenie (automatyczne łączenie, wybór innego komputera, sparowane komputery), instrukcja USB, rozdzielczość, liczba klatek, jakość, motyw i język. Panel zamkniesz, zsuwając go w dół. Dotknij podglądu, aby ustawić ostrość, rozsuń na nim palce (albo użyj suwaka), aby przybliżyć, a **☾**, aby wygasić ekran podczas nadawania. Gdy telefon jest połączony z Vision 3.2, pod podglądem pojawia się pilot: wybierzesz efekt teleportacji i znikniesz albo się pojawisz prosto z telefonu. Jeśli telefon się nagrzeje albo bateria będzie słaba, pojawi się ostrzeżenie z propozycją obniżenia jakości. *Ustawienia → Aktualizacje* sprawdzają nowe wersje; gdy jakaś wyjdzie, pasek na górze pobierze ją i otworzy instalator Androida (za pierwszym razem Android poprosi o zgodę na instalowanie aplikacji z Vision).
+Na telefonie w **Ustawieniach** (ikona koła zębatego) są: połączenie (automatyczne łączenie, wybór innego komputera, sparowane komputery), instrukcja USB, *Dopasuj do komputera* (rozdzielczość i liczba klatek jak na komputerze), rozdzielczość, liczba klatek, jakość, stabilizacja obrazu, motyw, język i *Udostępnij log*. Panel zamkniesz, zsuwając go w dół. Dotknij podglądu, aby ustawić ostrość, rozsuń na nim palce (albo użyj suwaka), aby przybliżyć, **☀** zmienia ekspozycję, **🔦** włącza światło, a **☾** wygasza ekran podczas nadawania. Gdy telefon jest połączony z Vision 3.2 lub nowszym, pod podglądem pojawia się pilot: wybierzesz efekt teleportacji i znikniesz albo się pojawisz prosto z telefonu. Jeśli telefon się nagrzeje albo bateria będzie słaba, pojawi się ostrzeżenie z propozycją obniżenia jakości. *Ustawienia → Aktualizacje* sprawdzają nowe wersje; gdy jakaś wyjdzie, pasek na górze pobierze ją i otworzy instalator Androida (za pierwszym razem Android poprosi o zgodę na instalowanie aplikacji z Vision).
 
 Podgląd w oknie pokazuje dokładnie to, co widzą inni. Po rozłączeniu źródła kamera wirtualna pokazuje czarny obraz zamiast zamrożonej klatki.
 
@@ -156,6 +164,24 @@ Vision zapamiętuje ustawienia, rozmiar i położenie okna oraz ostatnio otwarty
 
 Ze Spout2 krawędzie są gładkie (bez kolorowej obwódki we włosach), a efekty teleportacji, np. dym czy błyskawice, pozostają widoczne wokół Ciebie.
 
+## Stream Deck i lokalne API
+
+Vision można sterować ze Stream Decka, Touch Portala, AutoHotkey, skryptów i każdego narzędzia, które wysyła żądania HTTP na tym samym komputerze.
+
+1. W Vision włącz **Ustawienia → Lokalne API (Stream Deck)**. Vision pokaże token i przykładowy adres.
+2. W aplikacji Stream Deck zainstaluj wtyczkę wysyłającą żądania sieciowe, np. **API Ninja** ze sklepu Stream Deck, i dodaj jej akcję do przycisku.
+3. Wklej adres z tabeli poniżej ze swoim tokenem, np. `http://127.0.0.1:5005/api/teleport?token=TWOJ_TOKEN`. Działa GET i POST.
+
+| Adres | Co robi |
+|---|---|
+| `/api/status` | Zwraca stan w JSON: telefon, teleport, efekt, kurtyna, tło oraz listy efektów i teł |
+| `/api/teleport` | Uruchamia teleport (wymaga własnego tła) |
+| `/api/effect?id=blink` | Wybiera efekt teleportu po id z `/api/status`; `id=random` włącza losowe efekty |
+| `/api/background?id=next` | Zmienia tło: `next`, `previous`, `none`, `blur`, `color`, numer z `/api/status` albo nazwa pliku |
+| `/api/privacy?state=toggle` | Kurtyna prywatności: `on`, `off` albo `toggle` |
+
+API nasłuchuje tylko na `127.0.0.1`, więc inne urządzenia w sieci nie mają do niego dostępu, a każde żądanie wymaga tokenu (w adresie jako `token=` albo w nagłówku `Authorization: Bearer`). **Wygeneruj nowy token** w Ustawieniach unieważnia poprzedni.
+
 ## Wersja na Linuksa (eksperymentalna)
 
 > **Eksperymentalnie:** obsługa Linuksa jest nowa od Vision 3.0 i może mieć niedoróbki. Zgłaszaj problemy.
@@ -166,7 +192,7 @@ Czym różni się od Windows:
 
 - **Interfejs**: Avalonia 11 (`src/Vision.Desktop.Avalonia`) zamiast WPF; własny pasek tytułu zamiast `WindowChrome`; dołączona czcionka Inter z Noto Color Emoji jako zapasową oraz wektorowe ikony SVG zamiast Segoe Fluent Icons/MDL2 i Segoe UI Emoji; okno wyboru plików Avalonii (`StorageProvider`) zamiast `OpenFileDialog`. Działa na X11 oraz na pulpitach Wayland przez XWayland.
 - **Wspólny rdzeń**: `src/Vision.Desktop.Core` (`net10.0`) zawiera odbiór i wykrywanie, potok klatek JPEG/ORB, tła, wszystkie 20 efektów teleportacji, gesty dłoni, wycinanie osoby, lokalizację, ustawienia i wspólny model widoku. Projekt WPF (`src/Vision.Desktop.Windows`) buduje aplikację na Windows z DirectShow i DirectML.
-- **Kamera wirtualna**: urządzenie `v4l2loopback` `/dev/videoN` z `card_label="Vision"`, do którego obraz trafia jako YUYV (1280x720, 30 kl./s) z klatek BGR24 przez V4L2 `S_FMT` + `write(2)`. Brak urządzenia albo urządzenie, które nie jest loopbackiem lub ma złe uprawnienia, jest wyraźnie zgłaszane w pigułce statusu w prawym górnym rogu. `VISION_V4L2_DEVICE=/dev/videoN` zastępuje automatyczne wyszukiwanie. Wskaźnik użycia kamery z Windows (`scIsConnected`) na Linuksie nie występuje, bo `v4l2loopback` nie podaje wiarygodnej liczby odbiorców.
+- **Kamera wirtualna**: urządzenie `v4l2loopback` `/dev/videoN` z `card_label="Vision"`, do którego obraz trafia jako YUYV (1280x720 albo 1920x1080, 30 albo 60 kl./s, zgodnie z Ustawieniami) z klatek BGR24 przez V4L2 `S_FMT` + `write(2)`. Brak urządzenia albo urządzenie, które nie jest loopbackiem lub ma złe uprawnienia, jest wyraźnie zgłaszane w pigułce statusu w prawym górnym rogu. `VISION_V4L2_DEVICE=/dev/videoN` zastępuje automatyczne wyszukiwanie. Wskaźnik użycia kamery z Windows (`scIsConnected`) na Linuksie nie występuje, bo `v4l2loopback` nie podaje wiarygodnej liczby odbiorców.
 - **Kamery lokalne**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` z listą urządzeń z `/sys/class/video4linux`, z pominięciem wirtualnego urządzenia „Vision”, węzłów Softcama i węzłów metadanych (`index != 0`). OpenCV zwraca BGR24, które potok przyjmuje przez `FramePipeline.SubmitBgr`.
 - **Wycinanie osoby GPU/CPU**: domyślny pakiet na Linuksa to ONNX Runtime na procesor. Ustawienie **Karta graficzna** próbuje użyć CUDA (build z `Microsoft.ML.OnnxRuntime.Gpu` przez `-p:UseOnnxCuda=true`) i przechodzi na procesor, gdy CUDA jest niedostępna; pasek stanu pokazuje aktywnego dostawcę (`CUDA` albo `CPU`, na Windows `DirectML`).
 - **Uruchamianie z systemem**: zapisuje `~/.config/autostart/vision.desktop` (XDG autostart) z `Exec` wskazującym na uruchomioną aplikację, zamiast klucza rejestru Windows `HKCU\...\Run`.
@@ -430,6 +456,14 @@ Przed pierwszym buildem wydania pobierz `adb` do połączenia USB (nie jest prze
 powershell -ExecutionPolicy Bypass -File scripts\windows\get-adb.ps1
 ```
 
+Potem zbuduj mały dekoder H.264 (FFmpeg z samym dekoderem H.264, ok. 3 MB, nie jest przechowywany w repozytorium). Buduje się w WSL, więc raz zainstaluj tam narzędzia (`sudo apt install build-essential nasm pkg-config curl xz-utils mingw-w64`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\windows\get-ffmpeg.ps1
+```
+
+Bez niego Vision dalej działa, telefon po prostu wysyła JPEG. Skrypt AppImage sam buduje wersję dekodera na Linuksa.
+
 Instalator trafia do `artifacts/Vision-Setup-<wersja>.exe`. Wersja aplikacji na komputery jest ustawiona w `Directory.Build.props`, a aplikacji na Androida w `src/Vision.Mobile/Vision.Mobile.csproj`.
 
 Żeby automatyczne aktualizacje znalazły nową wersję, wydanie na GitHubie musi zawierać plik o nazwie dokładnie `Vision-Setup-<wersja>.exe` i nie może być oznaczone jako pre-release.
@@ -498,7 +532,7 @@ scripts/windows/          skrypty pomocnicze dla Windows (pobieranie adb do poł
 ```
 Telefon (CameraX) → JPEG → szyfrowany TCP :5000 (Wi-Fi lub USB przez adb) → FrameReceiver → FramePipeline → Softcam / v4l2loopback → Teams / Zoom / Discord
                                                          │
-                                                         ├ FrameComposer: obrót, odbicie, kadr 1280×720
+                                                         ├ FrameComposer: obrót, odbicie, kadr 720p/1080p
                                                          └ BackgroundCompositor: maska osoby (RVM), tło, teleportacja
 ```
 

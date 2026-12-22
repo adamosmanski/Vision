@@ -254,4 +254,69 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Imagen para el portal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Efecto aleatorio cada vez que desapareces</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Imágenes</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Abrir la carpeta de registros</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>No se pudo abrir la carpeta de registros: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Algo salió mal, pero Vision sigue funcionando.
+
+{0}
+
+Los detalles están en el registro: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision encontró errores repetidos y tiene que cerrarse.
+
+{0}
+
+Los detalles están en el registro: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Atajos de teclado</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teletransporte</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Cortina de privacidad</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Pulsa las teclas…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Restaurar valores predeterminados</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Haz clic en un atajo y pulsa una tecla junto con Ctrl, Alt o Mayús. Esc cancela.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} ya lo usa el otro atajo.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Cortina de privacidad</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Desenfocar la imagen</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Congelar la imagen</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Cortina de privacidad activada</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Cortina de privacidad desactivada</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Cortina de privacidad: los demás ven una imagen oculta</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Cortina de privacidad ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Resolución de salida</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Reinicia Vision para usar la nueva resolución.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Cámara virtual: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Fotogramas por segundo</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>API local (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Permitir el control desde otras aplicaciones de este equipo</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>Stream Deck y otras herramientas de este equipo pueden iniciar un teletransporte, cambiar el efecto o el fondo y activar la cortina de privacidad. Solo este equipo puede conectarse y cada solicitud necesita el token.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Token</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Solicitud de ejemplo (teletransporte)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Generar un token nuevo</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>No se pudo iniciar la API local en el puerto {0}: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Pasar a otro equipo</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Guarda tus ajustes, tus fondos y la imagen del portal en un solo archivo .vision. Los teléfonos vinculados y el token de la API no se incluyen, así que vuelve a vincular el teléfono en el nuevo equipo.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Exportar…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>Importar…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Exportar los ajustes de Vision</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Importar los ajustes de Vision</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Ajustes de Vision</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>Ajustes guardados en {0}.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Ajustes importados ({0} fondos nuevos). Reinicia Vision para aplicarlo todo.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>Reinicia Vision para aplicar los ajustes importados.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>No se pudo guardar el archivo: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>Este archivo no es un archivo de ajustes de Vision válido.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Primeros pasos</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Mostrar la guía de inicio</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>Paso {0} de {1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Elige tu idioma</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision usará este idioma en todas partes. Puedes cambiarlo más tarde en Ajustes.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Conecta una cámara</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>Para usar tu teléfono, instala Vision en él, conéctalo a la misma Wi-Fi o con un cable USB, pulsa Vincular y escanea el código QR. ¿Prefieres una webcam? Elígela en la lista de fuentes de la parte superior de la ventana.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Comprueba la imagen</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>La imagen está llegando, así que Vision está listo.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>Todavía no hay imagen. Vuelve atrás y conecta tu teléfono o elige una webcam.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Atrás</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Omitir</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Listo</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Reiniciar ahora</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision no pudo reiniciarse. Ciérralo y vuelve a abrirlo.</value></data>
 </root>

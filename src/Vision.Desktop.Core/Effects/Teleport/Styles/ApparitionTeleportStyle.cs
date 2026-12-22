@@ -19,8 +19,8 @@ public sealed class ApparitionTeleportStyle : ITeleportStyle
     private const int PuffCount = 10;
     private const float SmokeOpacity = 0.8f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int MapScale = 2;
 
     private static readonly Scalar RingColor = new(240, 240, 240);

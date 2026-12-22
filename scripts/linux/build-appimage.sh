@@ -11,6 +11,10 @@ TOOL_URL="https://github.com/AppImage/appimagetool/releases/download/continuous/
 UPDATE_INFO="gh-releases-zsync|adamosmanski|Vision|latest|Vision-*x86_64.AppImage.zsync"
 APP_ID="io.github.adamosmanski.Vision"
 
+if ! ls "$ROOT/third_party/ffmpeg/linux-x64/"libavcodec.so.* >/dev/null 2>&1; then
+    bash "$ROOT/scripts/linux/build-ffmpeg.sh" linux
+fi
+
 rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/lib/vision"
 

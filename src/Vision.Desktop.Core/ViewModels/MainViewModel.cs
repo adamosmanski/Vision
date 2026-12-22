@@ -12,11 +12,13 @@ using Vision.Desktop.Core.Gestures;
 using Vision.Desktop.Core.Localization;
 using Vision.Desktop.Core.Networking;
 using Vision.Desktop.Core.Platform;
+using Vision.Desktop.Core.Services;
 using Vision.Desktop.Core.Settings;
 using Vision.Desktop.Core.Sources;
 using Vision.Desktop.Core.Video;
 using Vision.Desktop.Core.VirtualCam;
 using Vision.Protocol;
+using Vision.Protocol.Diagnostics;
 using Vision.Protocol.Session;
 
 namespace Vision.Desktop.Core.ViewModels;
@@ -111,10 +113,20 @@ public partial class MainViewModel : ObservableObject, IDisposable
         });
 
         _receiver.FrameReceived += OnFrameReceived;
+        _receiver.VideoFrameReceived += OnVideoFrameReceived;
+        _receiver.CanDecodeH264 = () => H264Decoder.IsAvailable;
+        _receiver.CodecSelected += codec =>
+        {
+            _codec = codec;
+            AppLog.Info("Video codec: " + codec);
+        };
         _receiver.Connected += hello =>
         {
+            _codec = VideoCodecs.Jpeg;
+            ResetDecoder();
             _phoneConnected = true;
             _phoneOverUsb = hello.Mode == HandshakeMode.Usb;
+            AppLog.Info($"Phone connected: {hello.PhoneName}, {hello.Mode}, protocol {hello.Version}");
             NotifySourceState();
             var name = hello.PhoneName;
             var key = hello.Mode == HandshakeMode.Usb ? "Phone.ConnectedUsb" : "Phone.Connected";
@@ -125,6 +137,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _receiver.Disconnected += () =>
         {
             _phoneConnected = false;
+            ResetDecoder();
             _platform.Post(() => Phone.UpdateStatus(null));
             NotifySourceState();
             if (_source.IsPhone)
@@ -164,11 +177,23 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial string Status { get; set; }
 
+    partial void OnStatusChanged(string value)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+            AppLog.Info(value);
+    }
+
     [ObservableProperty]
     public partial string Stats { get; set; }
 
     [ObservableProperty]
     public partial string VirtualCameraStatus { get; set; }
+
+    partial void OnVirtualCameraStatusChanged(string value)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+            AppLog.Info("Virtual camera: " + value);
+    }
 
     [ObservableProperty]
     public partial bool IsVirtualCameraActive { get; set; }
@@ -300,16 +325,145 @@ public partial class MainViewModel : ObservableObject, IDisposable
             _settings.GlobalTeleportHotkey = value;
             _settings.Save();
             OnPropertyChanged();
+            HotkeysChanged?.Invoke();
         }
     }
 
-    public string GlobalTeleportHotkeyLabel => Loc.T("Settings.GlobalTeleport", _platform.TeleportHotkeyText);
+    public string GlobalTeleportHotkeyLabel => Loc.T("Settings.GlobalTeleport", TeleportHotkeyText);
 
-    public string TeleportHotkeyText => _platform.TeleportHotkeyText;
+    public string TeleportHotkeyText => Hotkey(HotkeyAction.Teleport).Format();
 
-    public string GlobalTeleportHelp => Loc.T("Help.GlobalTeleport", _platform.TeleportHotkeyText);
+    public string PrivacyHotkeyText => Hotkey(HotkeyAction.Privacy).Format();
 
-    public void ReportHotkeyFailed() => Status = Loc.T("Hotkey.Failed", _platform.TeleportHotkeyText);
+    public string GlobalTeleportHelp => Loc.T("Help.GlobalTeleport", TeleportHotkeyText);
+
+    public bool CanCustomizeHotkeys => _platform.CanCustomizeHotkeys;
+
+    public event Action? HotkeysChanged;
+
+    public IReadOnlyDictionary<HotkeyAction, HotkeyBinding> ActiveHotkeys =>
+        !GlobalTeleportHotkey || RecordingHotkey is not null
+            ? new Dictionary<HotkeyAction, HotkeyBinding>()
+            : new Dictionary<HotkeyAction, HotkeyBinding>
+            {
+                [HotkeyAction.Teleport] = Hotkey(HotkeyAction.Teleport),
+                [HotkeyAction.Privacy] = Hotkey(HotkeyAction.Privacy),
+            };
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TeleportHotkeyButtonText))]
+    [NotifyPropertyChangedFor(nameof(PrivacyHotkeyButtonText))]
+    public partial HotkeyAction? RecordingHotkey { get; set; }
+
+    public string TeleportHotkeyButtonText => RecordingHotkey == HotkeyAction.Teleport ? Loc.T("Hotkey.Press") : TeleportHotkeyText;
+
+    public string PrivacyHotkeyButtonText => RecordingHotkey == HotkeyAction.Privacy ? Loc.T("Hotkey.Press") : PrivacyHotkeyText;
+
+    partial void OnRecordingHotkeyChanged(HotkeyAction? value) => HotkeysChanged?.Invoke();
+
+    [RelayCommand]
+    private void RecordHotkey(string action)
+    {
+        if (!CanCustomizeHotkeys || !Enum.TryParse<HotkeyAction>(action, out var parsed)) return;
+        RecordingHotkey = RecordingHotkey == parsed ? null : parsed;
+    }
+
+    public bool FinishRecording(bool control, bool alt, bool shift, bool meta, string key, bool cancel)
+    {
+        if (RecordingHotkey is not { } action) return false;
+        if (cancel)
+        {
+            RecordingHotkey = null;
+            return true;
+        }
+
+        if (HotkeyBinding.Create(control, alt, shift, meta, key) is not { } binding) return true;
+
+        var other = action == HotkeyAction.Teleport ? HotkeyAction.Privacy : HotkeyAction.Teleport;
+        if (Hotkey(other) == binding)
+        {
+            Status = Loc.T("Hotkey.InUse", binding.Format());
+            return true;
+        }
+
+        if (action == HotkeyAction.Teleport)
+            _settings.TeleportHotkey = binding.Serialize();
+        else
+            _settings.PrivacyHotkey = binding.Serialize();
+        _settings.Save();
+        RecordingHotkey = null;
+        OnHotkeyTextsChanged();
+        return true;
+    }
+
+    [RelayCommand]
+    private void ResetHotkeys()
+    {
+        _settings.TeleportHotkey = null;
+        _settings.PrivacyHotkey = null;
+        _settings.Save();
+        RecordingHotkey = null;
+        OnHotkeyTextsChanged();
+    }
+
+    private void OnHotkeyTextsChanged()
+    {
+        OnPropertyChanged(nameof(TeleportHotkeyText));
+        OnPropertyChanged(nameof(PrivacyHotkeyText));
+        OnPropertyChanged(nameof(TeleportHotkeyButtonText));
+        OnPropertyChanged(nameof(PrivacyHotkeyButtonText));
+        OnPropertyChanged(nameof(GlobalTeleportHotkeyLabel));
+        OnPropertyChanged(nameof(GlobalTeleportHelp));
+        OnPropertyChanged(nameof(PrivacyToolTip));
+        HotkeysChanged?.Invoke();
+    }
+
+    private HotkeyBinding Hotkey(HotkeyAction action)
+    {
+        string? saved = action == HotkeyAction.Teleport ? _settings.TeleportHotkey : _settings.PrivacyHotkey;
+        return _platform.CanCustomizeHotkeys && HotkeyBinding.TryParse(saved, out var binding)
+            ? binding
+            : _platform.DefaultHotkey(action);
+    }
+
+    public void ReportHotkeyFailed(HotkeyAction action) =>
+        Status = Loc.T("Hotkey.Failed", Hotkey(action).Format());
+
+    private readonly PrivacyCurtain _curtain = new();
+    private volatile bool _privacyActive;
+
+    [ObservableProperty]
+    public partial bool IsPrivacyOn { get; set; }
+
+    partial void OnIsPrivacyOnChanged(bool value)
+    {
+        _curtain.Mode = (PrivacyMode)PrivacyModeIndex;
+        _curtain.Reset();
+        _privacyActive = value;
+        Status = Loc.T(value ? "Privacy.On" : "Privacy.Off");
+    }
+
+    [RelayCommand]
+    private void TogglePrivacy() => IsPrivacyOn = !IsPrivacyOn;
+
+    public string PrivacyToolTip => Loc.T("Privacy.Tip", PrivacyHotkeyText);
+
+    public IReadOnlyList<string> PrivacyModes => [Loc.T("Privacy.Blur"), Loc.T("Privacy.Freeze")];
+
+    public int PrivacyModeIndex
+    {
+        get => Math.Clamp(_settings.PrivacyMode, 0, 1);
+        set
+        {
+            value = Math.Clamp(value, 0, 1);
+            if (_settings.PrivacyMode == value) return;
+            _settings.PrivacyMode = value;
+            _settings.Save();
+            _curtain.Mode = (PrivacyMode)value;
+            _curtain.Reset();
+            OnPropertyChanged();
+        }
+    }
 
     public bool SupportsSpout => _platform.SupportsSpout;
 
@@ -439,6 +593,46 @@ public partial class MainViewModel : ObservableObject, IDisposable
         new(() => Loc.T("Matting.Cpu")),
     ];
 
+    public IReadOnlyList<string> OutputResolutions { get; } = ["720p · 1280 × 720", "1080p · 1920 × 1080"];
+
+    public int OutputResolutionIndex
+    {
+        get => _settings.OutputHeight == 1080 ? 1 : 0;
+        set
+        {
+            int height = value == 1 ? 1080 : 720;
+            if (value < 0 || _settings.OutputHeight == height) return;
+            _settings.OutputHeight = height;
+            _settings.Save();
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsRestartNeeded));
+            if (IsRestartNeeded)
+                Status = Loc.T("Output.RestartNeeded");
+        }
+    }
+
+    public IReadOnlyList<string> OutputFrameRates { get; } = ["30 fps", "60 fps"];
+
+    public int OutputFrameRateIndex
+    {
+        get => _settings.OutputFrameRate == 60 ? 1 : 0;
+        set
+        {
+            int fps = value == 1 ? 60 : 30;
+            if (value < 0 || _settings.OutputFrameRate == fps) return;
+            _settings.OutputFrameRate = fps;
+            _settings.Save();
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsRestartNeeded));
+            if (IsRestartNeeded)
+                Status = Loc.T("Output.RestartNeeded");
+        }
+    }
+
+    public bool IsRestartNeeded => _settings.OutputHeight != OutputFormat.Height || _settings.OutputFrameRate != (int)OutputFormat.FrameRate;
+
+    public string OutputInfo => Loc.T("Settings.OutputInfoFormat", OutputFormat.Width, OutputFormat.Height, (int)OutputFormat.FrameRate);
+
     public int MattingDeviceIndex
     {
         get => _settings.UseGpu ? 0 : 1;
@@ -504,11 +698,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
             _settings.LastSource = null;
         }
 
+        ShowSetupOnFirstRun();
         CheckUpdated();
         StartVirtualCamera();
         if (SpoutEnabled)
             StartSpout();
         StartPhoneServer();
+        StartApi();
         _statsTimer.Change(StatsInterval, StatsInterval);
         Backgrounds.Load();
         TeleportStyles.Load();
@@ -607,6 +803,21 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     [RelayCommand]
     private void OpenRepository() => OpenUrl("https://github.com/adamosmanski/Vision");
+
+    [RelayCommand]
+    private void OpenLogFolder()
+    {
+        if (AppLog.Folder is not { } folder) return;
+        try
+        {
+            Directory.CreateDirectory(folder);
+            OpenUrl(folder);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
+        {
+            Status = Loc.T("Log.OpenFailed", ex.Message);
+        }
+    }
 
     [RelayCommand]
     private void OpenReleaseNotes()
@@ -727,6 +938,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(GlobalTeleportHotkeyLabel));
         OnPropertyChanged(nameof(GlobalTeleportHelp));
         OnPropertyChanged(nameof(UpdatedText));
+        OnPropertyChanged(nameof(PrivacyToolTip));
+        OnPropertyChanged(nameof(OutputInfo));
+        OnPropertyChanged(nameof(PrivacyModes));
+        OnPropertyChanged(nameof(PrivacyModeIndex));
+        OnPropertyChanged(nameof(TeleportHotkeyButtonText));
+        OnPropertyChanged(nameof(PrivacyHotkeyButtonText));
+        OnSetupTextChanged();
 
         Phone.OnLanguageChanged();
         SendRemoteState();
@@ -903,6 +1121,86 @@ public partial class MainViewModel : ObservableObject, IDisposable
             _pipeline.SubmitBgr(pixels, width, height);
     }
 
+    private const int MaxDecodeFailures = 5;
+    private static readonly TimeSpan KeyframeRequestInterval = TimeSpan.FromMilliseconds(500);
+
+    private readonly Lock _decoderLock = new();
+    private readonly OpenCvSharp.Mat _decoded = new();
+    private H264Decoder? _decoder;
+    private bool _waitingForKeyframe = true;
+    private int _decodeFailures;
+    private long _lastKeyframeRequest;
+    private volatile string _codec = VideoCodecs.Jpeg;
+
+    private void OnVideoFrameReceived(ReadOnlyMemory<byte> data, int deviceRotation, bool keyframe)
+    {
+        if (!_source.IsPhone) return;
+
+        _outputEnabled = true;
+        Interlocked.Increment(ref _frameCount);
+        Interlocked.Add(ref _byteCount, data.Length);
+
+        lock (_decoderLock)
+        {
+            _decoder ??= H264Decoder.TryCreate();
+            if (_decoder is null)
+            {
+                _receiver.SwitchToJpeg();
+                return;
+            }
+
+            if (_waitingForKeyframe && !keyframe)
+            {
+                RequestKeyframe();
+                return;
+            }
+
+            try
+            {
+                if (_decoder.Decode(data.Span, _decoded))
+                {
+                    _waitingForKeyframe = false;
+                    _decodeFailures = 0;
+                    _pipeline.SubmitDecoded(_decoded, deviceRotation);
+                }
+            }
+            catch (Exception ex) when (ex is H264DecodeException or OpenCvSharp.OpenCVException)
+            {
+                AppLog.Warn("H.264 frame could not be decoded", ex);
+                _waitingForKeyframe = true;
+                _decoder.Flush();
+                if (++_decodeFailures >= MaxDecodeFailures)
+                {
+                    AppLog.Warn("Too many H.264 errors, switching the phone to JPEG");
+                    _receiver.SwitchToJpeg();
+                }
+                else
+                {
+                    RequestKeyframe();
+                }
+            }
+        }
+    }
+
+    private void RequestKeyframe()
+    {
+        long now = Environment.TickCount64;
+        if (now - _lastKeyframeRequest < KeyframeRequestInterval.TotalMilliseconds) return;
+        _lastKeyframeRequest = now;
+        _receiver.RequestKeyframe();
+    }
+
+    private void ResetDecoder()
+    {
+        lock (_decoderLock)
+        {
+            _decoder?.Dispose();
+            _decoder = null;
+            _waitingForKeyframe = true;
+            _decodeFailures = 0;
+        }
+    }
+
     private void OnFrameReceived(byte[] jpeg, int deviceRotation)
     {
         if (!_source.IsPhone) return;
@@ -923,9 +1221,18 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
         if (!_outputEnabled) return;
 
-        SendVirtualCamera(frame);
-        var alpha = _pipeline.CurrentAlpha;
-        SendSpout(alpha is null ? frame : _pipeline.CurrentAlphaColor ?? frame, alpha);
+        if (_privacyActive)
+        {
+            frame = _curtain.Apply(frame);
+            SendVirtualCamera(frame);
+            SendSpout(frame, null);
+        }
+        else
+        {
+            SendVirtualCamera(frame);
+            var alpha = _pipeline.CurrentAlpha;
+            SendSpout(alpha is null ? frame : _pipeline.CurrentAlphaColor ?? frame, alpha);
+        }
 
         if (Interlocked.Exchange(ref _previewPending, 1) == 1) return;
 
@@ -943,6 +1250,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private void NotifySourceState() => _platform.Post(() =>
     {
         OnPropertyChanged(nameof(IsSourceConnected));
+        if (IsSetupVisible) OnSetupTextChanged();
         OnPropertyChanged(nameof(IsPhoneInfoVisible));
     });
 
@@ -972,6 +1280,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
         var frames = Interlocked.Exchange(ref _frameCount, 0);
         var bytes = Interlocked.Exchange(ref _byteCount, 0);
         var bandwidth = _source.IsPhone ? $" · {bytes * 8 / 1_000_000.0:F1} Mb/s" : string.Empty;
+        if (_source.IsPhone && _receiver.RoundTripMs is { } ping)
+            bandwidth += $" · ping {ping:F0} ms";
+        if (_source.IsPhone && _phoneConnected)
+            bandwidth += _codec == VideoCodecs.H264 ? " · H.264" : " · JPEG";
         Stats = Loc.T("Stats.Format", frames, bandwidth, _pipeline.ProcessingMs, _pipeline.MattingMs);
     }
 
@@ -988,6 +1300,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             camera.FrameArrived -= OnCameraFrame;
             Task.Run(() => camera.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(2));
         }
+        StopApi();
         _receiver.Dispose();
         _usb.Dispose();
         _discovery?.Dispose();
@@ -996,6 +1309,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _gestures.Dispose();
         Backgrounds.Dispose();
         _pipeline.Dispose();
+        ResetDecoder();
+        _decoded.Dispose();
+        _curtain.Dispose();
         TeleportStyles.Dispose();
         _platform.Preview.Dispose();
         GC.SuppressFinalize(this);

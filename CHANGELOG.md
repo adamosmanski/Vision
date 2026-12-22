@@ -1,5 +1,55 @@
 # Changelog
 
+## 4.1.0
+
+Works with any 3.1 to 4.1 app on the other side. 60 fps and matching the computer need 4.1 on both sides.
+
+### Smoother picture
+
+- **60 fps** - Settings → Frames per second: 30 or 60. After changing it (or the resolution), **Restart now** restarts Vision in one click. The phone sends 60 fps with H.264; with JPEG it stays at 30.
+- **Adaptive bitrate** - when Wi-Fi gets slower, the phone lowers the H.264 bitrate and raises it again when the connection recovers, instead of dropping frames. The quality slider is the upper limit, and the statistics on the phone show the current level.
+- **Match the computer** - the phone picks the resolution and frame rate set on the computer by itself (on by default). Choosing them by hand on the phone turns this off.
+
+### Computer
+
+- **Stream Deck and local API** - Settings → Local API: Stream Deck (for example with the API Ninja plugin), Touch Portal or scripts can start a teleport, choose an effect or background and switch the privacy curtain. Only this computer can connect, and every request needs a token. See the README for the addresses.
+- **Move to another computer** - Settings → Export saves your settings, your own backgrounds and the portal image to one `.vision` file; Import on the other computer brings them back. Paired phones and the API token are never exported.
+- **Getting started** - on first launch a short guide sets the language, connects a phone or webcam and checks the picture. Skip it at any time or open it again from Settings.
+- **Accessibility** - icon buttons, backgrounds and effects have names for screen readers, panel titles are headings, status messages are announced, and Esc closes the open panel or the guide. On the phone, switches and sliders are named too.
+
+## 4.0.0
+
+Works with any 3.1, 3.2, 3.3 or 4.0 app on the other side. H.264 needs 4.0 on both sides; otherwise the phone sends JPEG as before, with nothing to set.
+
+### Sharper picture with less data (H.264)
+
+- **H.264 video from the phone** - the phone now encodes the video with its built-in hardware encoder instead of sending a JPEG for every frame. The same quality needs several times less data, so Wi-Fi is smoother, the phone stays cooler and uses less battery. The statistics show **H.264** or **JPEG**.
+- **Nothing to install** - Vision for Windows and the Linux AppImage bring a small H.264 decoder (FFmpeg, only the H.264 part, about 3 MB). If anything goes wrong - an older app on the other side, a phone without an encoder, decoding errors - Vision switches back to JPEG by itself.
+
+### 1080p output
+
+- **Full HD virtual camera** - Settings → Output resolution: 720p (1280 × 720) or 1080p (1920 × 1080). Restart Vision after changing it. Backgrounds, teleport effects and the privacy curtain all work at 1080p. For the sharpest picture choose 1080p on the phone too.
+
+## 3.3.0
+
+Works with any 3.1, 3.2 or 3.3 app on the other side. Ping needs 3.3 on both sides; with an older app it simply isn't shown.
+
+### Computer
+
+- **Privacy curtain** - a lock button next to Teleport, and a shortcut (Ctrl+Alt+P on Windows, Ctrl+Alt+Shift+P on Linux), blur or freeze the picture that others see. A badge over the preview shows that it is on. Choose blur or freeze in Settings.
+- **Your own shortcuts** - Settings → Keyboard shortcuts: click a shortcut and press a new key combination with Ctrl, Alt, Shift or Win/Super. Works for teleport and the privacy curtain on Windows and Linux.
+- **Live ping** - the statistics under the preview show the delay to the phone.
+- **Logs** - Vision writes the important events and errors to a log in `%AppData%\Vision\Logs` (Windows) or `~/.config/Vision/Logs` (Linux, macOS). The log rotates at 512 KB and keeps three files, so it never takes more than about 1.5 MB. Repeated messages are written once a minute at most. The button next to the version in Settings opens the folder.
+- **Unexpected errors** - an error no longer just closes the app: Vision shows what happened, writes the details to the log and keeps running. Only after several errors in a row does it close.
+
+### Phone (Android)
+
+- **Exposure** - a ☀ slider under the zoom brightens or darkens the picture in the camera itself. Tap ☀ to reset it.
+- **Light** - 🔦 turns on the flashlight with the rear camera. With the front camera the screen turns into a bright frame that lights up your face.
+- **Image stabilization** - Settings → Picture: optical and electronic stabilization when the phone supports it (on by default).
+- **Live ping** - shown in the statistics on the phone.
+- **Logs** - Settings → Share log sends the phone's log (also limited to about 1.5 MB) by e-mail or any app. The log is not included in phone backups.
+
 ## 3.2.0
 
 Phone and computer are both at 3.2.0 again. The connection did not change, so any 3.1 or 3.2 app works with any 3.1 or 3.2 app on the other side; the phone remote needs 3.2 on both.

@@ -6,6 +6,8 @@ using Vision.Protocol.Session;
 
 namespace Vision.Desktop.Core.Networking;
 
+public delegate void VideoFrameHandler(ReadOnlyMemory<byte> data, int rotation, bool keyframe);
+
 public sealed class FrameReceiver : IDisposable
 {
     private static readonly TimeSpan HandshakeTimeout = TimeSpan.FromSeconds(10);
@@ -18,6 +20,7 @@ public sealed class FrameReceiver : IDisposable
     private TcpListener? _listener;
     private CancellationTokenSource? _session;
     private SecureChannel? _channel;
+    private LatencyProbe? _probe;
 
     public FrameReceiver(IReadOnlyList<int> ports, ServerIdentity identity, IServerAuthenticator authenticator)
     {
@@ -29,6 +32,8 @@ public sealed class FrameReceiver : IDisposable
     }
 
     public event Action<byte[], int>? FrameReceived;
+    public event VideoFrameHandler? VideoFrameReceived;
+    public event Action<string>? CodecSelected;
     public event Action<PhoneStatus>? PhoneStatusReceived;
     public event Action<RemoteCommand>? RemoteCommandReceived;
     public event Action<ClientHello>? Connected;
@@ -38,6 +43,34 @@ public sealed class FrameReceiver : IDisposable
     public event Action? Disconnected;
 
     public int Port { get; private set; }
+
+    public double? RoundTripMs => Volatile.Read(ref _probe)?.RoundTripMs;
+
+    public Func<bool> CanDecodeH264 { get; set; } = () => false;
+
+    public void RequestKeyframe() => SendControl(MessageType.KeyframeRequest, []);
+
+    public void SwitchToJpeg()
+    {
+        CodecSelected?.Invoke(VideoCodecs.Jpeg);
+        SendControl(MessageType.Capabilities, Messages.EncodeCapabilities(new Capabilities([VideoCodecs.Jpeg], VideoCodecs.Jpeg, Vision.Desktop.Core.Video.OutputFormat.Height, (int)Vision.Desktop.Core.Video.OutputFormat.FrameRate)));
+    }
+
+    private void SendControl(MessageType type, byte[] payload)
+    {
+        if (Volatile.Read(ref _channel) is not { } channel) return;
+        var token = Volatile.Read(ref _session)?.Token ?? CancellationToken.None;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await channel.SendAsync(type, payload, token);
+            }
+            catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or OperationCanceledException or InvalidOperationException)
+            {
+            }
+        });
+    }
 
     public void DisconnectPhone()
     {
@@ -146,24 +179,30 @@ public sealed class FrameReceiver : IDisposable
                 Paired?.Invoke(session.Hello, key);
 
             Volatile.Write(ref _channel, session.Channel);
+            var probe = new LatencyProbe();
+            Volatile.Write(ref _probe, probe);
             Connected?.Invoke(session.Hello);
+            var pings = LatencyProbe.RunAsync(session.Channel, probe, sessionCts.Token);
             try
             {
-                await ReceiveLoopAsync(session.Channel, sessionCts.Token);
+                await ReceiveLoopAsync(session.Channel, probe, sessionCts.Token);
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
             }
             finally
             {
+                sessionCts.Cancel();
+                await pings;
                 Volatile.Write(ref _channel, null);
+                Volatile.Write(ref _probe, null);
                 Volatile.Write(ref _session, null);
                 Disconnected?.Invoke();
             }
         }
     }
 
-    private async Task ReceiveLoopAsync(SecureChannel channel, CancellationToken ct)
+    private async Task ReceiveLoopAsync(SecureChannel channel, LatencyProbe probe, CancellationToken ct)
     {
         while (true)
         {
@@ -184,6 +223,26 @@ public sealed class FrameReceiver : IDisposable
 
                 case MessageType.RemoteCommand when Messages.DecodeRemoteCommand(message.Payload) is { } command:
                     RemoteCommandReceived?.Invoke(command);
+                    break;
+
+                case MessageType.VideoFrame when Messages.TryDecodeVideoFrame(message.Payload, out _, out var videoRotation, out var keyframe, out var video):
+                    VideoFrameReceived?.Invoke(video, videoRotation, keyframe);
+                    break;
+
+                case MessageType.Capabilities when Messages.DecodeCapabilities(message.Payload) is { } capabilities:
+                    bool h264 = capabilities.Codecs.Contains(VideoCodecs.H264) && CanDecodeH264();
+                    string codec = h264 ? VideoCodecs.H264 : VideoCodecs.Jpeg;
+                    string[] supported = CanDecodeH264() ? [VideoCodecs.Jpeg, VideoCodecs.H264] : [VideoCodecs.Jpeg];
+                    CodecSelected?.Invoke(codec);
+                    await channel.SendAsync(MessageType.Capabilities, Messages.EncodeCapabilities(new Capabilities(supported, codec, Vision.Desktop.Core.Video.OutputFormat.Height, (int)Vision.Desktop.Core.Video.OutputFormat.FrameRate)), ct);
+                    break;
+
+                case MessageType.Ping when message.Payload.Length == Messages.PingSize:
+                    await channel.SendAsync(MessageType.Pong, message.Payload, ct);
+                    break;
+
+                case MessageType.Pong:
+                    probe.OnPong(message.Payload);
                     break;
             }
         }

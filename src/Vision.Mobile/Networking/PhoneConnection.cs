@@ -9,6 +9,7 @@ public sealed class PhoneConnection : IDisposable
     private readonly TcpClient _client;
     private readonly ClientSession _session;
     private readonly CancellationTokenSource _cts = new();
+    private readonly LatencyProbe _probe = new();
     private uint _frameNumber;
     private int _busy;
     private int _dropped;
@@ -26,9 +27,12 @@ public sealed class PhoneConnection : IDisposable
     public byte[]? PairingKey => _session.PairingKey;
     public bool IsUsb { get; }
     public int Dropped => _dropped;
+    public double? RoundTripMs => _probe.RoundTripMs;
 
     public event Action<string>? Disconnected;
     public event Action<RemoteState>? RemoteStateReceived;
+    public event Action<Capabilities>? CapabilitiesReceived;
+    public event Action? KeyframeRequested;
 
     public static async Task<PhoneConnection> ConnectAsync(
         string host, int port, ClientCredentials credentials, TimeSpan timeout, CancellationToken ct)
@@ -40,15 +44,21 @@ public sealed class PhoneConnection : IDisposable
             cts.CancelAfter(timeout);
             await client.ConnectAsync(host, port, cts.Token);
             var session = await Handshake.ConnectAsync(client.GetStream(), credentials, cts.Token);
-            var connection = new PhoneConnection(client, session, credentials.Mode == HandshakeMode.Usb);
-            connection.Watch();
-            return connection;
+            return new PhoneConnection(client, session, credentials.Mode == HandshakeMode.Usb);
         }
         catch
         {
             client.Dispose();
             throw;
         }
+    }
+
+    public void Start()
+    {
+        if (Volatile.Read(ref _closed) == 1) return;
+        Watch();
+        SendCapabilities();
+        _ = LatencyProbe.RunAsync(_session.Channel, _probe, _cts.Token);
     }
 
     public void Send(byte[] jpeg, int rotation)
@@ -61,6 +71,37 @@ public sealed class PhoneConnection : IDisposable
         }
 
         _ = SendFrameAsync(jpeg, rotation);
+    }
+
+    public bool SendVideo(byte[] data, int rotation, bool keyframe)
+    {
+        if (Volatile.Read(ref _closed) == 1) return false;
+        if (Interlocked.Exchange(ref _busy, 1) == 1)
+        {
+            Interlocked.Increment(ref _dropped);
+            return false;
+        }
+
+        _ = SendVideoAsync(data, rotation, keyframe);
+        return true;
+    }
+
+    private async Task SendVideoAsync(byte[] data, int rotation, bool keyframe)
+    {
+        try
+        {
+            await SendAsync(MessageType.VideoFrame, Messages.EncodeVideoFrame(_frameNumber++, rotation, keyframe, data));
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _busy, 0);
+        }
+    }
+
+    private void SendCapabilities()
+    {
+        string[] codecs = Vision.Mobile.Camera.VideoEncoding.IsSupported ? [VideoCodecs.Jpeg, VideoCodecs.H264] : [VideoCodecs.Jpeg];
+        _ = SendAsync(MessageType.Capabilities, Messages.EncodeCapabilities(new Capabilities(codecs, null, null)));
     }
 
     public void SendStatus(PhoneStatus status)
@@ -106,8 +147,24 @@ public sealed class PhoneConnection : IDisposable
         {
             while (await _session.Channel.ReceiveAsync(_cts.Token) is { } message)
             {
-                if (message.Type == MessageType.RemoteState && Messages.DecodeRemoteState(message.Payload) is { } state)
-                    RemoteStateReceived?.Invoke(state);
+                switch (message.Type)
+                {
+                    case MessageType.RemoteState when Messages.DecodeRemoteState(message.Payload) is { } state:
+                        RemoteStateReceived?.Invoke(state);
+                        break;
+                    case MessageType.Ping when message.Payload.Length == Messages.PingSize:
+                        await SendAsync(MessageType.Pong, message.Payload.ToArray());
+                        break;
+                    case MessageType.Pong:
+                        _probe.OnPong(message.Payload);
+                        break;
+                    case MessageType.Capabilities when Messages.DecodeCapabilities(message.Payload) is { } capabilities:
+                        CapabilitiesReceived?.Invoke(capabilities);
+                        break;
+                    case MessageType.KeyframeRequest:
+                        KeyframeRequested?.Invoke();
+                        break;
+                }
             }
         }
         catch (Exception ex)

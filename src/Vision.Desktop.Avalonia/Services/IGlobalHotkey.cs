@@ -1,8 +1,10 @@
+﻿using Vision.Desktop.Core.Services;
+
 namespace Vision.Desktop.Avalonia.Services;
 
 public interface IGlobalHotkey : IDisposable
 {
-    event Action? Pressed;
+    event Action<HotkeyAction>? Pressed;
 
-    bool TrySetEnabled(bool enabled);
+    IReadOnlyList<HotkeyAction> Apply(IReadOnlyDictionary<HotkeyAction, HotkeyBinding> bindings);
 }

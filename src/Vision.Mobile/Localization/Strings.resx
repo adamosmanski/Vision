@@ -104,4 +104,13 @@
   <data name="Section_Picture" xml:space="preserve"><value>Picture</value></data>
   <data name="Section_App" xml:space="preserve"><value>App</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Share log</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Vision log</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>There are no log entries yet.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Exposure</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Image stabilization</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Uses optical and electronic stabilization when the phone supports it. Turn it off if the picture wobbles or looks cropped.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Match the computer</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Uses the resolution and frame rate set on the computer. Changing them by hand turns this off.</value></data>
 </root>

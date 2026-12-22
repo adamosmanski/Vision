@@ -254,4 +254,69 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Afbeelding voor het portaal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Willekeurig effect bij elke verdwijning</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Afbeeldingen</value></data>
+  <data name="Ui.OpenLogs" xml:space="preserve"><value>Logmap openen</value></data>
+  <data name="Log.OpenFailed" xml:space="preserve"><value>Kan de logmap niet openen: {0}</value></data>
+  <data name="Crash.Recovered" xml:space="preserve"><value>Er ging iets mis, maar Vision blijft draaien.
+
+{0}
+
+Details staan in het logboek: {1}</value></data>
+  <data name="Crash.Closing" xml:space="preserve"><value>Vision kreeg herhaaldelijk fouten en moet sluiten.
+
+{0}
+
+Details staan in het logboek: {1}</value></data>
+  <data name="Settings.Hotkeys" xml:space="preserve"><value>Sneltoetsen</value></data>
+  <data name="Hotkey.Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="Hotkey.Privacy" xml:space="preserve"><value>Privacygordijn</value></data>
+  <data name="Hotkey.Press" xml:space="preserve"><value>Druk op toetsen…</value></data>
+  <data name="Hotkey.Reset" xml:space="preserve"><value>Standaard herstellen</value></data>
+  <data name="Hotkey.Hint" xml:space="preserve"><value>Klik op een sneltoets en druk dan op een toets samen met Ctrl, Alt of Shift. Esc annuleert.</value></data>
+  <data name="Hotkey.InUse" xml:space="preserve"><value>{0} wordt al door de andere sneltoets gebruikt.</value></data>
+  <data name="Settings.Privacy" xml:space="preserve"><value>Privacygordijn</value></data>
+  <data name="Privacy.Blur" xml:space="preserve"><value>Beeld vervagen</value></data>
+  <data name="Privacy.Freeze" xml:space="preserve"><value>Beeld bevriezen</value></data>
+  <data name="Privacy.On" xml:space="preserve"><value>Privacygordijn aan</value></data>
+  <data name="Privacy.Off" xml:space="preserve"><value>Privacygordijn uit</value></data>
+  <data name="Privacy.Badge" xml:space="preserve"><value>Privacygordijn - anderen zien een verborgen beeld</value></data>
+  <data name="Privacy.Tip" xml:space="preserve"><value>Privacygordijn ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Uitvoerresolutie</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Start Vision opnieuw om de nieuwe resolutie te gebruiken.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtuele camera: {0} × {1}, {2} fps</value></data>
+  <data name="Settings.FrameRate" xml:space="preserve"><value>Beelden per seconde</value></data>
+  <data name="Api.Title" xml:space="preserve"><value>Lokale API (Stream Deck)</value></data>
+  <data name="Api.Enable" xml:space="preserve"><value>Bediening door andere apps op deze computer toestaan</value></data>
+  <data name="Api.Info" xml:space="preserve"><value>Stream Deck en andere tools op deze computer kunnen een teleport starten, het effect of de achtergrond wijzigen en het privacygordijn schakelen. Alleen deze computer kan verbinden en elk verzoek heeft het token nodig.</value></data>
+  <data name="Api.Token" xml:space="preserve"><value>Token</value></data>
+  <data name="Api.Example" xml:space="preserve"><value>Voorbeeldverzoek (teleport)</value></data>
+  <data name="Api.NewToken" xml:space="preserve"><value>Nieuw token maken</value></data>
+  <data name="Api.Failed" xml:space="preserve"><value>De lokale API kon niet starten op poort {0}: {1}</value></data>
+  <data name="Transfer.Title" xml:space="preserve"><value>Naar een andere computer overzetten</value></data>
+  <data name="Transfer.Info" xml:space="preserve"><value>Slaat je instellingen, eigen achtergronden en de portaalafbeelding op in één .vision-bestand. Gekoppelde telefoons en het API-token worden niet meegenomen, dus koppel je telefoon opnieuw op de nieuwe computer.</value></data>
+  <data name="Transfer.Export" xml:space="preserve"><value>Exporteren…</value></data>
+  <data name="Transfer.Import" xml:space="preserve"><value>Importeren…</value></data>
+  <data name="Transfer.ExportTitle" xml:space="preserve"><value>Vision-instellingen exporteren</value></data>
+  <data name="Transfer.ImportTitle" xml:space="preserve"><value>Vision-instellingen importeren</value></data>
+  <data name="Transfer.FileType" xml:space="preserve"><value>Vision-instellingen</value></data>
+  <data name="Transfer.Exported" xml:space="preserve"><value>Instellingen opgeslagen in {0}.</value></data>
+  <data name="Transfer.Imported" xml:space="preserve"><value>Instellingen geïmporteerd ({0} nieuwe achtergronden). Start Vision opnieuw om alles toe te passen.</value></data>
+  <data name="Transfer.RestartNeeded" xml:space="preserve"><value>Start Vision opnieuw om de geïmporteerde instellingen toe te passen.</value></data>
+  <data name="Transfer.Failed" xml:space="preserve"><value>Het bestand kon niet worden opgeslagen: {0}</value></data>
+  <data name="Transfer.InvalidFile" xml:space="preserve"><value>Dit bestand is geen geldig Vision-instellingenbestand.</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Aan de slag</value></data>
+  <data name="Setup.Open" xml:space="preserve"><value>Introductiegids tonen</value></data>
+  <data name="Setup.Progress" xml:space="preserve"><value>Stap {0} van {1}</value></data>
+  <data name="Setup.LanguageTitle" xml:space="preserve"><value>Kies je taal</value></data>
+  <data name="Setup.LanguageText" xml:space="preserve"><value>Vision gebruikt deze taal overal. Je kunt hem later wijzigen in Instellingen.</value></data>
+  <data name="Setup.SourceTitle" xml:space="preserve"><value>Verbind een camera</value></data>
+  <data name="Setup.SourceText" xml:space="preserve"><value>Wil je je telefoon gebruiken, installeer er dan Vision op, verbind hem met hetzelfde wifi-netwerk of via een USB-kabel, klik op Koppelen en scan de QR-code. Liever een webcam? Kies die in de bronnenlijst boven in het venster.</value></data>
+  <data name="Setup.TestTitle" xml:space="preserve"><value>Controleer het beeld</value></data>
+  <data name="Setup.TestOk" xml:space="preserve"><value>Het beeld komt binnen, dus Vision is klaar.</value></data>
+  <data name="Setup.TestWaiting" xml:space="preserve"><value>Nog geen beeld. Ga terug en verbind je telefoon of kies een webcam.</value></data>
+  <data name="Setup.Next" xml:space="preserve"><value>Volgende</value></data>
+  <data name="Setup.Back" xml:space="preserve"><value>Terug</value></data>
+  <data name="Setup.Skip" xml:space="preserve"><value>Overslaan</value></data>
+  <data name="Setup.Finish" xml:space="preserve"><value>Klaar</value></data>
+  <data name="Restart.Now" xml:space="preserve"><value>Nu opnieuw starten</value></data>
+  <data name="Restart.Failed" xml:space="preserve"><value>Vision kon zichzelf niet opnieuw starten. Sluit het en open het opnieuw.</value></data>
 </root>

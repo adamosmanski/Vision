@@ -8,13 +8,13 @@ namespace Vision.Desktop.Core.Effects.Teleport.Styles;
 public sealed class BlinkTeleportStyle : ITeleportStyle
 {
     private const double Duration = 0.4;
-    private const float MaxShift = 90f;
-    private const int MinStrip = 3;
-    private const int MaxStrip = 18;
-    private const int MaxStreak = 60;
+    private static readonly float MaxShift = 90f * OutputFormat.Scale;
+    private static readonly int MinStrip = Math.Max(1, (int)Math.Round(3 * OutputFormat.Scale));
+    private static readonly int MaxStrip = Math.Max(1, (int)Math.Round(18 * OutputFormat.Scale));
+    private static readonly int MaxStreak = Math.Max(1, (int)Math.Round(60 * OutputFormat.Scale));
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
 
     private readonly Random _random = new();
     private readonly Mat _gridX;

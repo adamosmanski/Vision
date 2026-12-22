@@ -14,19 +14,19 @@ public sealed class VortexTeleportStyle : ITeleportStyle
     private const float BackgroundTwist = 2.6f;
     private const float BackgroundPinch = 0.35f;
     private const float Darken = 0.5f;
-    private const float Reach = 1100f;
+    private static readonly float Reach = 1100f * OutputFormat.Scale;
     private const float PersonReach = 1.1f;
     private const float DarkReach = 0.7f;
-    private const float MaxHole = 60f;
+    private static readonly float MaxHole = 60f * OutputFormat.Scale;
     private const int SpiralCount = 8;
     private const int SpiralPoints = 60;
     private const float SpiralCurl = 1.6f;
     private const float SpiralReach = 0.55f;
-    private const int SpiralThickness = 3;
+    private static readonly int SpiralThickness = Math.Max(1, (int)Math.Round(3 * OutputFormat.Scale));
     private const float LineOpacity = 0.6f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int MapScale = 2;
     private const int MeasureScale = 4;
 

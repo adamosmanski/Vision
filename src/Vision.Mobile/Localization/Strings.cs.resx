@@ -104,4 +104,13 @@
   <data name="Section_Picture" xml:space="preserve"><value>Obraz</value></data>
   <data name="Section_App" xml:space="preserve"><value>Aplikace</value></data>
   <data name="Section_Help" xml:space="preserve"><value>Nápověda</value></data>
+  <data name="Button_ShareLogs" xml:space="preserve"><value>Sdílet protokol</value></data>
+  <data name="Log_ShareTitle" xml:space="preserve"><value>Protokol Vision</value></data>
+  <data name="Log_Empty" xml:space="preserve"><value>Protokol je zatím prázdný.</value></data>
+  <data name="Label_Exposure" xml:space="preserve"><value>Expozice</value></data>
+  <data name="Button_Light" xml:space="preserve"><value>Světlo</value></data>
+  <data name="Label_Stabilization" xml:space="preserve"><value>Stabilizace obrazu</value></data>
+  <data name="Stabilization_Hint" xml:space="preserve"><value>Použije optickou a elektronickou stabilizaci, pokud ji telefon podporuje. Vypněte ji, pokud se obraz vlní nebo vypadá oříznutý.</value></data>
+  <data name="Label_MatchComputer" xml:space="preserve"><value>Přizpůsobit počítači</value></data>
+  <data name="MatchComputer_Hint" xml:space="preserve"><value>Použije rozlišení a snímkovou frekvenci nastavenou v počítači. Ruční změna tuto volbu vypne.</value></data>
 </root>

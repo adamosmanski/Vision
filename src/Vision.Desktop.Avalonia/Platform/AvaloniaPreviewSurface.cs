@@ -11,7 +11,7 @@ namespace Vision.Desktop.Avalonia.Platform;
 
 public sealed class AvaloniaPreviewSurface(Action updated) : IPreviewSurface
 {
-    private const int Stride = OutputFormat.Width * 4;
+    private static readonly int Stride = OutputFormat.Width * 4;
 
     private readonly WriteableBitmap _bitmap = new(
         new PixelSize(OutputFormat.Width, OutputFormat.Height),

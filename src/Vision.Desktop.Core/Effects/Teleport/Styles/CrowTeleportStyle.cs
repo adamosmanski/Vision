@@ -27,12 +27,12 @@ public sealed class CrowTeleportStyle(ICrowSprites sprites) : ITeleportStyle
     private const float FadeOutFrom = 0.85f;
     private const float MaxTilt = 35f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int SampleScale = 4;
     private const int RegionScale = 8;
-    private const int RegionWidth = W / RegionScale;
-    private const int RegionHeight = H / RegionScale;
+    private static readonly int RegionWidth = W / RegionScale;
+    private static readonly int RegionHeight = H / RegionScale;
     private static readonly Scalar FeatherColor = new(26, 20, 22);
     private static readonly Scalar ShaftColor = new(70, 64, 66);
 

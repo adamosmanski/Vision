@@ -8,9 +8,9 @@ namespace Vision.Desktop.Core.Sources;
 
 public sealed class LinuxLocalCamera : ICameraSource
 {
-    private const int PreferredWidth = 1280;
-    private const int PreferredHeight = 720;
-    private const double PreferredFps = 30;
+    private static int PreferredWidth => Vision.Desktop.Core.Video.OutputFormat.Width;
+    private static int PreferredHeight => Vision.Desktop.Core.Video.OutputFormat.Height;
+    private static double PreferredFps => Vision.Desktop.Core.Video.OutputFormat.FrameRate;
 
     private CancellationTokenSource? _cts;
     private Task? _loop;

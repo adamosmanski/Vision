@@ -1,5 +1,6 @@
-﻿using Android.Runtime;
-
+﻿using Android.Hardware.Camera2;
+using Android.Runtime;
+using AndroidX.Camera.Camera2.InterOp;
 using AndroidX.Camera.Core;
 using AndroidX.Camera.Core.ResolutionSelector;
 using AndroidX.Camera.Lifecycle;
@@ -25,6 +26,8 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
     private ICamera? _camera;
     private Range? _frameRate;
     private bool _frameRateChecked;
+    private Stabilization _stabilization;
+    private bool _stabilizationChecked;
     private readonly IExecutorService _analysisExecutor = Executors.NewSingleThreadExecutor()!;
     private bool _disconnected;
 
@@ -38,6 +41,8 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
         base.ConnectHandler(platformView);
         VirtualView.RebindRequested += Rebind;
         VirtualView.ZoomRequested += ApplyZoom;
+        VirtualView.TorchRequested += ApplyTorch;
+        VirtualView.ExposureRequested += ApplyExposure;
         VirtualView.RotationRequested += ApplyRotation;
         platformView.SetOnTouchListener(new FocusListener(this, new Android.Views.ScaleGestureDetector(MauiContext!.Context!, new PinchListener(this))));
 
@@ -59,6 +64,7 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
         var builder = new Preview.Builder();
         if (_frameRate is not null)
             builder.SetTargetFrameRate(_frameRate);
+        ApplyStabilization(new Camera2Interop.Extender(builder));
         var preview = builder.Build()!.JavaCast<Preview>()!;
         preview.SetSurfaceProvider(ContextCompat.GetMainExecutor(MauiContext!.Context!), PlatformView.SurfaceProvider);
         return preview;
@@ -77,12 +83,16 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
         var builder = new ImageAnalysis.Builder()
             .SetResolutionSelector(resolution)!
             .SetBackpressureStrategy(ImageAnalysis.StrategyKeepOnlyLatest)!;
+        ApplyStabilization(new Camera2Interop.Extender(builder));
         var analysis = builder.Build()!.JavaCast<ImageAnalysis>()!;
 
         Action<string>? onCode = VirtualView.ScanMode ? code => VirtualView?.RaiseCodeDetected(code) : null;
         analysis.SetAnalyzer(
             _analysisExecutor,
-            new FrameAnalyzer((jpeg, rotation) => VirtualView?.RaiseFrameReady(jpeg, rotation), onCode));
+            new FrameAnalyzer(
+                (jpeg, rotation) => VirtualView?.RaiseFrameReady(jpeg, rotation),
+                onCode,
+                VirtualView.ScanMode ? null : (data, rotation, keyframe) => VirtualView?.RaiseVideoReady(data, rotation, keyframe)));
 
         return analysis;
     }
@@ -91,6 +101,8 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
     {
         _frameRate = null;
         _frameRateChecked = false;
+        _stabilization = default;
+        _stabilizationChecked = false;
         Bind();
     }
 
@@ -109,13 +121,119 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
         _camera = _provider.BindToLifecycle(
             (ILifecycleOwner)Platform.CurrentActivity!, selector, _preview, _analysis);
         ApplyZoom();
+        ApplyExposure();
+        ApplyTorch();
+        ReportFeatures();
 
-        if (_frameRateChecked || VirtualView.ScanMode || CameraSettings.FrameRate <= 30) return;
+        if (VirtualView.ScanMode) return;
 
-        _frameRateChecked = true;
-        _frameRate = PickFrameRate(_camera, CameraSettings.FrameRate);
-        if (_frameRate is not null)
+        bool again = false;
+        if (!_stabilizationChecked)
+        {
+            _stabilizationChecked = true;
+            _stabilization = CameraSettings.Stabilization ? PickStabilization(_camera) : default;
+            again |= _stabilization.Any;
+        }
+
+        if (!_frameRateChecked && CameraSettings.FrameRate > 30)
+        {
+            _frameRateChecked = true;
+            _frameRate = PickFrameRate(_camera, CameraSettings.FrameRate);
+            again |= _frameRate is not null;
+        }
+
+        if (again)
             Bind();
+    }
+
+    private void ApplyStabilization(Camera2Interop.Extender extender)
+    {
+        if (!_stabilization.Any || VirtualView?.ScanMode != false) return;
+
+        try
+        {
+            if (_stabilization.Optical)
+                extender.SetCaptureRequestOption(CaptureRequest.LensOpticalStabilizationMode!, Java.Lang.Integer.ValueOf((int)LensOpticalStabilizationMode.On));
+            if (_stabilization.Video)
+                extender.SetCaptureRequestOption(CaptureRequest.ControlVideoStabilizationMode!, Java.Lang.Integer.ValueOf((int)ControlVideoStabilizationMode.On));
+        }
+        catch (Java.Lang.Exception)
+        {
+        }
+    }
+
+    private static Stabilization PickStabilization(ICamera? camera)
+    {
+        if (camera is null) return default;
+
+        try
+        {
+            if (camera.CameraInfo is not { } cameraInfo) return default;
+            var info = Camera2CameraInfo.From(cameraInfo);
+            bool optical = Contains(info.GetCameraCharacteristic(CameraCharacteristics.LensInfoAvailableOpticalStabilization!), (int)LensOpticalStabilizationMode.On);
+            bool video = Contains(info.GetCameraCharacteristic(CameraCharacteristics.ControlAvailableVideoStabilizationModes!), (int)ControlVideoStabilizationMode.On);
+            return new Stabilization(optical, video);
+        }
+        catch (Java.Lang.Exception)
+        {
+            return default;
+        }
+    }
+
+    private static bool Contains(Java.Lang.Object? modes, int mode)
+    {
+        if (modes is null) return false;
+        var values = JNIEnv.GetArray<int>(modes.Handle);
+        return values is not null && values.Contains(mode);
+    }
+
+    private void ApplyTorch()
+    {
+        if (_camera is null || VirtualView is null || VirtualView.ScanMode) return;
+
+        try
+        {
+            if (_camera.CameraInfo is { HasFlashUnit: true } && _camera.CameraControl is { } control)
+                control.EnableTorch(VirtualView.Torch && !VirtualView.UseFrontCamera);
+        }
+        catch (Java.Lang.Exception)
+        {
+        }
+    }
+
+    private void ApplyExposure()
+    {
+        if (_camera is null || VirtualView is null || VirtualView.ScanMode) return;
+
+        try
+        {
+            var state = _camera.CameraInfo?.ExposureState;
+            if (state is null || !state.IsExposureCompensationSupported || state.ExposureCompensationRange is not { } range) return;
+            if (_camera.CameraControl is not { } control) return;
+
+            double exposure = VirtualView.Exposure;
+            int index = (int)Math.Round(exposure >= 0 ? exposure * Upper(range) : -exposure * Lower(range));
+            control.SetExposureCompensationIndex(index);
+        }
+        catch (Java.Lang.Exception)
+        {
+        }
+    }
+
+    private void ReportFeatures()
+    {
+        if (_camera is null || VirtualView is null || VirtualView.ScanMode) return;
+
+        bool flash = false, exposure = false;
+        try
+        {
+            flash = _camera.CameraInfo?.HasFlashUnit == true;
+            exposure = _camera.CameraInfo?.ExposureState?.IsExposureCompensationSupported == true;
+        }
+        catch (Java.Lang.Exception)
+        {
+        }
+        VirtualView.RaiseFeaturesChanged(new CameraFeatures(flash, exposure, VirtualView.UseFrontCamera));
     }
 
     private Range? PickFrameRate(ICamera? camera, int fps)
@@ -124,7 +242,7 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         try
         {
-            if (camera.CameraInfo.SupportedFrameRateRanges is not System.Collections.IEnumerable supported) return null;
+            if (camera.CameraInfo?.SupportedFrameRateRanges is not System.Collections.IEnumerable supported) return null;
 
             var ranges = new List<Range>();
             foreach (var item in supported)
@@ -167,7 +285,7 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         try
         {
-            _camera.CameraControl.SetLinearZoom((float)VirtualView.Zoom);
+            _camera.CameraControl?.SetLinearZoom((float)VirtualView.Zoom);
         }
         catch (Java.Lang.Exception)
         {
@@ -188,12 +306,12 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
         try
         {
-            var point = view.MeteringPointFactory.CreatePoint(x, y);
+            if (view.MeteringPointFactory?.CreatePoint(x, y) is not { } point || _camera.CameraControl is not { } control) return;
             var action = new FocusMeteringAction.Builder(point)
                 .SetAutoCancelDuration(3, TimeUnit.Seconds!)!
                 .Build()!;
-            _camera.CameraControl.StartFocusAndMetering(action);
-            VirtualView.RaiseFocused(x / Math.Max(1, view.Width), y / Math.Max(1, view.Height));
+            control.StartFocusAndMetering(action);
+            VirtualView.RaiseFocusTapped(x / Math.Max(1, view.Width), y / Math.Max(1, view.Height));
         }
         catch (Java.Lang.Exception)
         {
@@ -205,12 +323,19 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
         _disconnected = true;
         VirtualView.RebindRequested -= Rebind;
         VirtualView.ZoomRequested -= ApplyZoom;
+        VirtualView.TorchRequested -= ApplyTorch;
+        VirtualView.ExposureRequested -= ApplyExposure;
         VirtualView.RotationRequested -= ApplyRotation;
         platformView.SetOnTouchListener(null);
         _provider?.UnbindAll();
         _analysis?.ClearAnalyzer();
         _analysisExecutor.Shutdown();
         base.DisconnectHandler(platformView);
+    }
+
+    private readonly record struct Stabilization(bool Optical, bool Video)
+    {
+        public bool Any => Optical || Video;
     }
 
     private sealed class FocusListener(CameraPreviewHandler handler, Android.Views.ScaleGestureDetector pinch)
