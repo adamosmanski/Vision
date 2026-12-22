@@ -280,4 +280,7 @@ Les détails sont dans le journal : {1}</value></data>
   <data name="Privacy.Off" xml:space="preserve"><value>Rideau de confidentialité désactivé</value></data>
   <data name="Privacy.Badge" xml:space="preserve"><value>Rideau de confidentialité - les autres voient une image masquée</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Rideau de confidentialité ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Résolution de sortie</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Redémarrez Vision pour utiliser la nouvelle résolution.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Caméra virtuelle : {0} × {1}, 30 i/s</value></data>
 </root>

@@ -16,6 +16,7 @@ Vision korzysta z poniższych bibliotek i modeli. Każdy z nich podlega własnej
 | QRCoder | kod QR do parowania telefonu | MIT | https://github.com/codebude/QRCoder |
 | Android Debug Bridge (adb, Android SDK Platform-Tools) | połączenie z telefonem przez kabel USB | Apache-2.0 | https://android.googlesource.com/platform/packages/modules/adb |
 | Vortice.Windows (Vortice.Direct3D11, Vortice.DXGI) | wspólna tekstura Direct3D 11 dla wyjścia Spout2 | MIT | https://github.com/amerkoleci/Vortice.Windows |
+| FFmpeg 6.1 (tylko `libavcodec` i `libavutil` z dekoderem H.264, budowane przez `scripts/linux/build-ffmpeg.sh`) | dekodowanie obrazu H.264 z telefonu | LGPL-2.1+ | https://ffmpeg.org |
 
 Wyjście Spout2 jest własną implementacją protokołu współdzielenia tekstur Spout (https://spout.zeal.co, BSD-2-Clause) i nie zawiera kodu ani bibliotek Spout. Wtyczkę Spout2 do OBS (https://github.com/Off-World-Live/obs-spout2-plugin) instaluje użytkownik.
 
@@ -34,6 +35,7 @@ Wyjście Spout2 jest własną implementacją protokołu współdzielenia tekstur
 | CommunityToolkit.Mvvm | MVVM | MIT | https://github.com/CommunityToolkit/dotnet |
 | QRCoder | kod QR do parowania telefonu | MIT | https://github.com/codebude/QRCoder |
 | Android Debug Bridge (adb, Android SDK Platform-Tools; tylko AppImage) | połączenie z telefonem przez kabel USB | Apache-2.0 | https://android.googlesource.com/platform/packages/modules/adb |
+| FFmpeg 6.1 (tylko `libavcodec` i `libavutil` z dekoderem H.264, w AppImage, budowane przez `scripts/linux/build-ffmpeg.sh`) | dekodowanie obrazu H.264 z telefonu | LGPL-2.1+ | https://ffmpeg.org |
 
 `v4l2loopback` jest zewnętrznym modułem jądra Linux instalowanym przez użytkownika (GPL-2.0, https://github.com/umlaeute/v4l2loopback) i nie jest dołączony do repozytorium.
 

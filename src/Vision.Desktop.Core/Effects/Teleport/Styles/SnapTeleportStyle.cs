@@ -24,8 +24,8 @@ public sealed class SnapTeleportStyle : ITeleportStyle
     private const float BigFor = 0.35f;
     private const float EndFadeFrom = 0.9f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int MapScale = 4;
 
     private static readonly Scalar Ash = new(78, 88, 98);

@@ -280,4 +280,7 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="Privacy.Off" xml:space="preserve"><value>Cortina de confidențialitate dezactivată</value></data>
   <data name="Privacy.Badge" xml:space="preserve"><value>Cortină de confidențialitate - ceilalți văd o imagine ascunsă</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Cortină de confidențialitate ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Rezoluția de ieșire</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Reporniți Vision pentru a folosi noua rezoluție.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Cameră virtuală: {0} × {1}, 30 fps</value></data>
 </root>

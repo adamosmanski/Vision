@@ -74,6 +74,23 @@ public sealed class FramePipeline : IDisposable
         Process(0, (rotation, mirror) => _composer.Compose(_raw, rotation, mirror, _output));
     }
 
+    public void SubmitDecoded(Mat bgr, int deviceRotation)
+    {
+        if (Interlocked.Exchange(ref _busy, 1) == 1) return;
+
+        try
+        {
+            bgr.CopyTo(_raw);
+        }
+        catch
+        {
+            Interlocked.Exchange(ref _busy, 0);
+            throw;
+        }
+
+        Process(deviceRotation, (rotation, mirror) => _composer.Compose(_raw, rotation, mirror, _output));
+    }
+
     public void SubmitBgr(byte[] bgr, int width, int height)
     {
         if (Interlocked.Exchange(ref _busy, 1) == 1) return;

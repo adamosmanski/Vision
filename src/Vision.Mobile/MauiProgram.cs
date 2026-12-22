@@ -32,6 +32,9 @@ public static class MauiProgram
             });
 
 #if ANDROID
+        VideoEncoding.IsSupported = H264Encoder.CheckSupport();
+        AppLog.Info("H.264 encoder: " + (VideoEncoding.IsSupported ? "available" : "not available"));
+
         builder.ConfigureMauiHandlers(handlers =>
             handlers.AddHandler<CameraPreview, CameraPreviewHandler>());
 #endif

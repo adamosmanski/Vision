@@ -20,11 +20,11 @@ public sealed class LeafSwirlTeleportStyle : ITeleportStyle
     private const float ScatterFrom = 0.62f;
     private const float FadeOutFrom = 0.8f;
     private const float Climb = 0.35f;
-    private const float MinSize = 28f;
+    private static readonly float MinSize = 28f * OutputFormat.Scale;
     private const float InnerShare = 0.25f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int CoverScale = 4;
 
     private readonly ProceduralLeafSprites _sprites = new();

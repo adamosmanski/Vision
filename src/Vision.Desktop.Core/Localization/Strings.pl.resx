@@ -280,4 +280,7 @@ Szczegóły są w logu: {1}</value></data>
   <data name="Privacy.Off" xml:space="preserve"><value>Kurtyna prywatności wyłączona</value></data>
   <data name="Privacy.Badge" xml:space="preserve"><value>Kurtyna prywatności - inni widzą ukryty obraz</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Kurtyna prywatności ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Rozdzielczość wyjścia</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Uruchom Vision ponownie, aby użyć nowej rozdzielczości.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Kamera wirtualna: {0} × {1}, 30 kl./s</value></data>
 </root>

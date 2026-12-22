@@ -280,4 +280,7 @@ Details staan in het logboek: {1}</value></data>
   <data name="Privacy.Off" xml:space="preserve"><value>Privacygordijn uit</value></data>
   <data name="Privacy.Badge" xml:space="preserve"><value>Privacygordijn - anderen zien een verborgen beeld</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Privacygordijn ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Uitvoerresolutie</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Start Vision opnieuw om de nieuwe resolutie te gebruiken.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtuele camera: {0} × {1}, 30 fps</value></data>
 </root>

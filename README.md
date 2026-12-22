@@ -19,6 +19,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Pairing with your computer** - pair the phone once by scanning a QR code or entering a PIN; after that it connects to your computer automatically, even when other computers with Vision are on the same network (dorms, offices). No IP address needed.
 - **USB cable** - connect the phone with a cable instead of Wi-Fi: Vision sets the connection up by itself (USB debugging has to be turned on once).
 - **Encrypted video** - the picture travels between the phone and the computer encrypted.
+- **H.264 and 1080p** - the phone sends hardware-encoded H.264 video (several times less data than JPEG), and the virtual camera can run at 720p or 1080p. With an older app on the other side Vision uses JPEG by itself.
 - **Phone status** - battery level and temperature of the phone are shown on the computer.
 - **Virtual camera** - video is available to any application that supports DirectShow cameras (Windows) or `v4l2loopback` (Linux). On Windows the app shows whether Teams, Zoom or another app is currently using it; on Linux the status shows whether the virtual camera device is ready, missing or failed.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML on Windows, optional CUDA on Linux) or on the CPU.
@@ -433,6 +434,14 @@ Before the first release build, download `adb` for the USB connection (it is not
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\windows\get-adb.ps1
 ```
+
+Then build the small H.264 decoder (FFmpeg with only the H.264 decoder, about 3 MB, not stored in the repository). It is built in WSL, so install the tools there once (`sudo apt install build-essential nasm pkg-config curl xz-utils mingw-w64`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\windows\get-ffmpeg.ps1
+```
+
+Without it Vision still works, the phone just sends JPEG. The AppImage script builds the Linux version of the decoder by itself.
 
 The installer is saved as `artifacts/Vision-Setup-<version>.exe`. The desktop version is set in `Directory.Build.props`; the Android version in `src/Vision.Mobile/Vision.Mobile.csproj`.
 

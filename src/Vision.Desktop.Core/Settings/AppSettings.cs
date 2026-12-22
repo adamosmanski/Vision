@@ -45,6 +45,8 @@ public sealed class AppSettings
 
     public int PrivacyMode { get; set; }
 
+    public int OutputHeight { get; set; } = 720;
+
     public bool RememberSession { get; set; } = true;
 
     public bool UseGpu { get; set; } = true;

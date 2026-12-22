@@ -662,8 +662,14 @@
                                 <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"
                                           ItemsSource="{Binding MattingDevices}" DisplayMemberPath="Name"
                                           SelectedIndex="{Binding MattingDeviceIndex}" />
+                                <TextBlock Text="{loc:T Settings.Resolution}" Style="{StaticResource PanelText}" />
+                                <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"
+                                          ItemsSource="{Binding OutputResolutions}" SelectedIndex="{Binding OutputResolutionIndex}" />
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource AccentBrush}"
+                                           Text="{loc:T Output.RestartNeeded}"
+                                           Visibility="{Binding IsRestartNeeded, Converter={StaticResource BoolToVisibility}}" />
                                 <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
-                                           Text="{loc:T Settings.OutputInfo}" />
+                                           Text="{Binding OutputInfo}" />
 
                                 <TextBlock Text="{loc:T Settings.Streaming}" Style="{StaticResource SectionTitle}" />
                                 <CheckBox Content="{loc:T Settings.Spout}" Style="{StaticResource PanelCheckBox}"

@@ -898,6 +898,28 @@ public sealed partial class MainViewModel : ObservableObject
         Loc.SetLanguage(code);
     }
 
+    public void OnVideo(byte[] data, int rotation, bool keyframe)
+    {
+        if (_connection is not { } connection) return;
+
+        if (!connection.SendVideo(data, rotation, keyframe))
+            VideoEncoding.RequestKeyframe();
+
+        if (++_frames % 30 == 0)
+        {
+            var text = Loc.T("Stats_Format", _frames, CameraStats.JpegMs, connection.Dropped, data.Length / 1024).Replace("JPEG", "H.264");
+            if (connection.RoundTripMs is { } ping)
+                text += $" · ping {ping:F0} ms";
+            MainThread.BeginInvokeOnMainThread(() => Stats = text);
+        }
+    }
+
+    private void OnCapabilities(Capabilities capabilities)
+    {
+        VideoEncoding.UseH264 = capabilities.Codec == VideoCodecs.H264;
+        AppLog.Info($"Video codec: {(VideoEncoding.UseH264 ? "H.264" : "JPEG")}, computer output {capabilities.PreferredHeight}p");
+    }
+
     public void OnFrame(byte[] jpeg, int rotation)
     {
         if (_connection is not { } connection) return;
@@ -1056,6 +1078,8 @@ public sealed partial class MainViewModel : ObservableObject
         _target = new Target(connection.IsUsb, connection.PcId);
         connection.Disconnected += OnConnectionLost;
         connection.RemoteStateReceived += OnRemoteState;
+        connection.CapabilitiesReceived += OnCapabilities;
+        connection.KeyframeRequested += VideoEncoding.RequestKeyframe;
 
         _frames = 0;
         IsPickerOpen = false;
@@ -1159,8 +1183,11 @@ public sealed partial class MainViewModel : ObservableObject
         if (_connection is not { } connection) return;
 
         _connection = null;
+        VideoEncoding.UseH264 = false;
         connection.Disconnected -= OnConnectionLost;
         connection.RemoteStateReceived -= OnRemoteState;
+        connection.CapabilitiesReceived -= OnCapabilities;
+        connection.KeyframeRequested -= VideoEncoding.RequestKeyframe;
         connection.Dispose();
         ResetRemote();
         HasWarning = false;

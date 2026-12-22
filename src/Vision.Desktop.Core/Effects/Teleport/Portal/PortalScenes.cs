@@ -8,9 +8,9 @@ namespace Vision.Desktop.Core.Effects.Teleport.Portal;
 
 public static class PortalScenes
 {
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
-    private const float Aspect = (float)W / H;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
+    private static readonly float Aspect = (float)W / H;
 
     public static Mat Render(string id)
     {

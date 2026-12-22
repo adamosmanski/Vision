@@ -31,6 +31,8 @@ public sealed class PhoneConnection : IDisposable
 
     public event Action<string>? Disconnected;
     public event Action<RemoteState>? RemoteStateReceived;
+    public event Action<Capabilities>? CapabilitiesReceived;
+    public event Action? KeyframeRequested;
 
     public static async Task<PhoneConnection> ConnectAsync(
         string host, int port, ClientCredentials credentials, TimeSpan timeout, CancellationToken ct)
@@ -44,6 +46,7 @@ public sealed class PhoneConnection : IDisposable
             var session = await Handshake.ConnectAsync(client.GetStream(), credentials, cts.Token);
             var connection = new PhoneConnection(client, session, credentials.Mode == HandshakeMode.Usb);
             connection.Watch();
+            connection.SendCapabilities();
             _ = LatencyProbe.RunAsync(session.Channel, connection._probe, connection._cts.Token);
             return connection;
         }
@@ -64,6 +67,37 @@ public sealed class PhoneConnection : IDisposable
         }
 
         _ = SendFrameAsync(jpeg, rotation);
+    }
+
+    public bool SendVideo(byte[] data, int rotation, bool keyframe)
+    {
+        if (Volatile.Read(ref _closed) == 1) return false;
+        if (Interlocked.Exchange(ref _busy, 1) == 1)
+        {
+            Interlocked.Increment(ref _dropped);
+            return false;
+        }
+
+        _ = SendVideoAsync(data, rotation, keyframe);
+        return true;
+    }
+
+    private async Task SendVideoAsync(byte[] data, int rotation, bool keyframe)
+    {
+        try
+        {
+            await SendAsync(MessageType.VideoFrame, Messages.EncodeVideoFrame(_frameNumber++, rotation, keyframe, data));
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _busy, 0);
+        }
+    }
+
+    private void SendCapabilities()
+    {
+        string[] codecs = Vision.Mobile.Camera.VideoEncoding.IsSupported ? [VideoCodecs.Jpeg, VideoCodecs.H264] : [VideoCodecs.Jpeg];
+        _ = SendAsync(MessageType.Capabilities, Messages.EncodeCapabilities(new Capabilities(codecs, null, null)));
     }
 
     public void SendStatus(PhoneStatus status)
@@ -119,6 +153,12 @@ public sealed class PhoneConnection : IDisposable
                         break;
                     case MessageType.Pong:
                         _probe.OnPong(message.Payload);
+                        break;
+                    case MessageType.Capabilities when Messages.DecodeCapabilities(message.Payload) is { } capabilities:
+                        CapabilitiesReceived?.Invoke(capabilities);
+                        break;
+                    case MessageType.KeyframeRequest:
+                        KeyframeRequested?.Invoke();
                         break;
                 }
             }

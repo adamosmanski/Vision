@@ -20,8 +20,8 @@ public sealed class SubstitutionTeleportStyle : ITeleportStyle
     private const int PuffCount = 28;
     private const int WispCount = 10;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int SmokeScale = 2;
     private const int MeasureScale = 4;
 

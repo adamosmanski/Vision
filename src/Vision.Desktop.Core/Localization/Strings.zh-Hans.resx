@@ -280,4 +280,7 @@
   <data name="Privacy.Off" xml:space="preserve"><value>隐私幕布已关闭</value></data>
   <data name="Privacy.Badge" xml:space="preserve"><value>隐私幕布已开启 - 他人看到的是被遮挡的画面</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>隐私幕布（{0}）</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>输出分辨率</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>重新启动 Vision 以使用新的分辨率。</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>虚拟摄像头：{0} × {1}，30 fps</value></data>
 </root>

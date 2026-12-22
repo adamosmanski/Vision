@@ -36,6 +36,7 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
 
         _camera = new CameraPreview(_useFrontCamera);
         _camera.FrameReady += _viewModel.OnFrame;
+        _camera.VideoReady += _viewModel.OnVideo;
         _camera.Focused += OnCameraFocused;
         _camera.ZoomChanged += OnCameraZoomChanged;
         _camera.FeaturesChanged += OnCameraFeatures;
@@ -54,6 +55,7 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
         _camera = null;
         _useFrontCamera = camera.UseFrontCamera;
         camera.FrameReady -= _viewModel.OnFrame;
+        camera.VideoReady -= _viewModel.OnVideo;
         camera.Focused -= OnCameraFocused;
         camera.ZoomChanged -= OnCameraZoomChanged;
         camera.FeaturesChanged -= OnCameraFeatures;

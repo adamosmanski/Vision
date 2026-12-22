@@ -14,13 +14,13 @@ public sealed class SpeedTeleportStyle : ITeleportStyle
     private const float Travel = 0.9f;
     private const float BlurFrom = 0.1f;
     private const float BlurLength = 0.2f;
-    private const int MaxBlur = 160;
+    private static readonly int MaxBlur = Math.Max(1, (int)Math.Round(160 * OutputFormat.Scale));
     private const int MaxStreaks = 14;
     private const float StreakFadeFrom = 0.55f;
     private const int MaxSparks = 6;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
 
     private static readonly Scalar Yellow = new(40, 200, 255);
     private static readonly Scalar Red = new(40, 60, 255);

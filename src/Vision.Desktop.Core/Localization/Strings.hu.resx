@@ -280,4 +280,7 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="Privacy.Off" xml:space="preserve"><value>Adatvédelmi függöny kikapcsolva</value></data>
   <data name="Privacy.Badge" xml:space="preserve"><value>Adatvédelmi függöny - mások elrejtett képet látnak</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Adatvédelmi függöny ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Kimeneti felbontás</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Indítsa újra a Visiont az új felbontás használatához.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtuális kamera: {0} × {1}, 30 fps</value></data>
 </root>
