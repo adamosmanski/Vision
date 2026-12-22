@@ -600,7 +600,13 @@
                                                 </DataTemplate>
                                             </ComboBox.ItemTemplate>
                                         </ComboBox>
-                                        <TextBlock Text="{loc:T Settings.OutputInfo}" Classes="panelText"
+                                        <TextBlock Text="{loc:T Settings.Resolution}" Classes="panelText" />
+                                        <ComboBox Classes="dark" Margin="4,2,4,8"
+                                                  ItemsSource="{Binding OutputResolutions}"
+                                                  SelectedIndex="{Binding OutputResolutionIndex, Mode=TwoWay}" />
+                                        <TextBlock Text="{loc:T Output.RestartNeeded}" Classes="panelText"
+                                                   Foreground="{DynamicResource AccentBrush}" IsVisible="{Binding IsRestartNeeded}" />
+                                        <TextBlock Text="{Binding OutputInfo}" Classes="panelText"
                                                    Foreground="{DynamicResource MutedTextBrush}" />
 
                                         <TextBlock Text="{loc:T Settings.Language}" Classes="sectionTitle" />

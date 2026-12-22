@@ -17,19 +17,19 @@ public sealed class HologramTeleportStyle : ITeleportStyle
     private const float DerezLength = 0.25f;
     private const float Opacity = 0.65f;
     private const float ScanlineDepth = 0.4f;
-    private const int ScanlinePeriod = 4;
-    private const float ScrollSpeed = 60f;
+    private static readonly int ScanlinePeriod = Math.Max(1, (int)Math.Round(4 * OutputFormat.Scale));
+    private static readonly float ScrollSpeed = 60f * OutputFormat.Scale;
     private const float FlickerChance = 0.3f;
-    private const int MaxJitter = 3;
-    private const float JitterShift = 18f;
+    private static readonly int MaxJitter = Math.Max(1, (int)Math.Round(3 * OutputFormat.Scale));
+    private static readonly float JitterShift = 18f * OutputFormat.Scale;
     private const float EdgeGlow = 0.9f;
     private const float BarGlow = 0.5f;
     private const float BarFrom = 0.25f;
     private const float BarLength = 0.45f;
     private const float BarHeight = 0.08f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
 
     private static readonly Scalar Tint = new(255, 190, 60);
 

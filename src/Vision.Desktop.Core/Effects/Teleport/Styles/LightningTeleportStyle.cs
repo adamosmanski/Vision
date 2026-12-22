@@ -13,13 +13,13 @@ public sealed class LightningTeleportStyle : ITeleportStyle
     private const float ChargeLength = 0.2f;
     private const float SettleLength = 0.6f;
     private const int MaxArcs = 10;
-    private const float BoltSway = 200f;
-    private const float BoltDisplacement = 120f;
+    private static readonly float BoltSway = 200f * OutputFormat.Scale;
+    private static readonly float BoltDisplacement = 120f * OutputFormat.Scale;
     private const int BoltDepth = 7;
-    private const float ArcReach = 90f;
+    private static readonly float ArcReach = 90f * OutputFormat.Scale;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
 
     private static readonly Scalar BoltColor = new(255, 230, 200);
     private static readonly Scalar CoreColor = new(255, 255, 255);

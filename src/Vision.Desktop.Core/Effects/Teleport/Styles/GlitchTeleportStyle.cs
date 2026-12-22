@@ -14,14 +14,14 @@ public sealed class GlitchTeleportStyle : ITeleportStyle
     private const float VanishLength = 0.3f;
     private const float SpikeChance = 0.25f;
     private const int MaxSlices = 14;
-    private const float SliceShift = 90f;
+    private static readonly float SliceShift = 90f * OutputFormat.Scale;
     private const int MaxBlocks = 12;
-    private const float MaxSplit = 14f;
+    private static readonly float MaxSplit = 14f * OutputFormat.Scale;
     private const int MaxTears = 4;
     private const int Margin = 80;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
 
     private static readonly Scalar[] Corrupt = [new(255, 255, 0), new(255, 0, 255), new(0, 255, 0), new(255, 255, 255)];
 

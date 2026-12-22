@@ -280,4 +280,7 @@ Detailnya ada di log: {1}</value></data>
   <data name="Privacy.Off" xml:space="preserve"><value>Tirai privasi nonaktif</value></data>
   <data name="Privacy.Badge" xml:space="preserve"><value>Tirai privasi - orang lain melihat gambar tersembunyi</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Tirai privasi ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Resolusi keluaran</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Mulai ulang Vision untuk memakai resolusi baru.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Kamera virtual: {0} × {1}, 30 fps</value></data>
 </root>

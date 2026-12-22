@@ -10,8 +10,8 @@ namespace Vision.Desktop.Core.Video;
 
 public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
 {
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
 
     private readonly Mat _small = new();
     private readonly Mat _weightsSmall = new();

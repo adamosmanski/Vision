@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.0.0
+
+Works with any 3.1, 3.2, 3.3 or 4.0 app on the other side. H.264 needs 4.0 on both sides; otherwise the phone sends JPEG as before, with nothing to set.
+
+### Sharper picture with less data (H.264)
+
+- **H.264 video from the phone** - the phone now encodes the video with its built-in hardware encoder instead of sending a JPEG for every frame. The same quality needs several times less data, so Wi-Fi is smoother, the phone stays cooler and uses less battery. The statistics show **H.264** or **JPEG**.
+- **Nothing to install** - Vision for Windows and the Linux AppImage bring a small H.264 decoder (FFmpeg, only the H.264 part, about 3 MB). If anything goes wrong - an older app on the other side, a phone without an encoder, decoding errors - Vision switches back to JPEG by itself.
+
+### 1080p output
+
+- **Full HD virtual camera** - Settings → Output resolution: 720p (1280 × 720) or 1080p (1920 × 1080). Restart Vision after changing it. Backgrounds, teleport effects and the privacy curtain all work at 1080p. For the sharpest picture choose 1080p on the phone too.
+
 ## 3.3.0
 
 Works with any 3.1, 3.2 or 3.3 app on the other side. Ping needs 3.3 on both sides; with an older app it simply isn't shown.

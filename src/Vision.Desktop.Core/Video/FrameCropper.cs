@@ -5,7 +5,7 @@ namespace Vision.Desktop.Core.Video;
 public sealed class FrameCropper : IDisposable
 {
     private const double Smoothing = 0.08;
-    private const double AspectRatio = (double)OutputFormat.Width / OutputFormat.Height;
+    private static readonly double AspectRatio = (double)OutputFormat.Width / OutputFormat.Height;
 
     private readonly PersonTracker _tracker = new();
     private readonly Mat _scaled = new();

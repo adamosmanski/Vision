@@ -4,6 +4,8 @@ public sealed class CameraPreview : View
 {
     public event Action<byte[], int>? FrameReady;
 
+    public event Action<byte[], int, bool>? VideoReady;
+
     public event Action<string>? CodeDetected;
 
     public event Action<double, double>? Focused;
@@ -81,6 +83,8 @@ public sealed class CameraPreview : View
     public void UpdateRotation() => RotationRequested?.Invoke();
 
     internal void RaiseFrameReady(byte[] jpeg, int rotation) => FrameReady?.Invoke(jpeg, rotation);
+
+    internal void RaiseVideoReady(byte[] data, int rotation, bool keyframe) => VideoReady?.Invoke(data, rotation, keyframe);
 
     internal void RaiseCodeDetected(string text) => CodeDetected?.Invoke(text);
 

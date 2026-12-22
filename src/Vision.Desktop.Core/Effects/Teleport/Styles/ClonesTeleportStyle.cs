@@ -11,7 +11,7 @@ public sealed class ClonesTeleportStyle : ITeleportStyle
     private const float SpreadLength = 0.22f;
     private const float SpreadStagger = 0.04f;
     private const float BobFrom = 0.25f;
-    private const float BobAmount = 10f;
+    private static readonly float BobAmount = 10f * OutputFormat.Scale;
     private const float FirstPop = 0.5f;
     private const float PopStep = 0.08f;
     private const float PopLength = 0.05f;
@@ -19,8 +19,8 @@ public sealed class ClonesTeleportStyle : ITeleportStyle
     private const float FlashRadius = 0.45f;
     private static readonly float[] Offsets = [-1.1f, -0.55f, 0.55f, 1.1f];
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
 
     private readonly Random _random = new();
     private readonly Mat _sourcePerson = new();

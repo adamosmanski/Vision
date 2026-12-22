@@ -6,8 +6,8 @@ namespace Vision.Desktop.Core.Effects.Teleport;
 
 public static class TeleportPreviewRenderer
 {
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int PreviewWidth = 160;
     private const int PreviewHeight = 90;
     private const int Steps = 7;

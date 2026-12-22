@@ -9,4 +9,7 @@ public enum MessageType : byte
     RemoteCommand = 5,
     Ping = 6,
     Pong = 7,
+    Capabilities = 8,
+    VideoFrame = 9,
+    KeyframeRequest = 10,
 }

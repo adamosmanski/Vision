@@ -21,9 +21,9 @@ public sealed class SpoutSender : IFrameSender
     private const int NameLength = 256;
     private const int InfoSize = 280;
     private const int DefaultMaxSenders = 10;
-    private const int Width = OutputFormat.Width;
-    private const int Height = OutputFormat.Height;
-    private const int Pitch = Width * 4;
+    private static readonly uint Width = (uint)OutputFormat.Width;
+    private static readonly uint Height = (uint)OutputFormat.Height;
+    private static readonly uint Pitch = Width * 4;
     private const uint BgraFormat = 87;
 
     private readonly Lock _gate = new();

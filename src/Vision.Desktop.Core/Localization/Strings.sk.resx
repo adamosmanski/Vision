@@ -280,4 +280,7 @@ Podrobnosti sú v protokole: {1}</value></data>
   <data name="Privacy.Off" xml:space="preserve"><value>Clona súkromia vypnutá</value></data>
   <data name="Privacy.Badge" xml:space="preserve"><value>Clona súkromia - ostatní vidia skrytý obraz</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>Clona súkromia ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>Výstupné rozlíšenie</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>Reštartujte Vision, aby sa použilo nové rozlíšenie.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>Virtuálna kamera: {0} × {1}, 30 snímok/s</value></data>
 </root>

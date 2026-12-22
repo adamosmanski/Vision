@@ -19,6 +19,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Parowanie z komputerem** - telefon parujesz raz, skanując kod QR albo wpisując PIN; potem łączy się z Twoim komputerem sam, nawet gdy w tej samej sieci działają inne komputery z Vision (akademiki, biura). Bez wpisywania adresu IP.
 - **Kabel USB** - zamiast Wi-Fi możesz połączyć telefon kablem; Vision sam ustawia połączenie (raz trzeba włączyć debugowanie USB).
 - **Szyfrowany obraz** - obraz między telefonem a komputerem jest szyfrowany.
+- **H.264 i 1080p** - telefon wysyła obraz H.264 kodowany sprzętowo (kilka razy mniej danych niż JPEG), a kamera wirtualna działa w 720p albo 1080p. Gdy po drugiej stronie jest starsza aplikacja, Vision sam przechodzi na JPEG.
 - **Stan telefonu** - poziom baterii i temperatura telefonu widoczne na komputerze.
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow (Windows) albo `v4l2loopback` (Linux). Na Windows aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa; na Linuksie status pokazuje, czy urządzenie kamery wirtualnej jest gotowe, brakuje go albo wystąpił błąd.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła. Wycinanie osoby działa na karcie graficznej (DirectML na Windows, opcjonalnie CUDA na Linuksie) albo na procesorze.
@@ -433,6 +434,14 @@ Przed pierwszym buildem wydania pobierz `adb` do połączenia USB (nie jest prze
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\windows\get-adb.ps1
 ```
+
+Potem zbuduj mały dekoder H.264 (FFmpeg z samym dekoderem H.264, ok. 3 MB, nie jest przechowywany w repozytorium). Buduje się w WSL, więc raz zainstaluj tam narzędzia (`sudo apt install build-essential nasm pkg-config curl xz-utils mingw-w64`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\windows\get-ffmpeg.ps1
+```
+
+Bez niego Vision dalej działa, telefon po prostu wysyła JPEG. Skrypt AppImage sam buduje wersję dekodera na Linuksa.
 
 Instalator trafia do `artifacts/Vision-Setup-<wersja>.exe`. Wersja aplikacji na komputery jest ustawiona w `Directory.Build.props`, a aplikacji na Androida w `src/Vision.Mobile/Vision.Mobile.csproj`.
 

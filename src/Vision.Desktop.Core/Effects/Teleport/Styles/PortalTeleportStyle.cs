@@ -23,14 +23,14 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
     private const int SparkCount = 900;
     private const float WidthFactor = 0.8f;
     private const float HeightFactor = 0.64f;
-    private const float MinWidth = 220f;
-    private const int RingThickness = 4;
-    private const float SparkTail = 12f;
-    private const float SparkFall = 40f;
+    private static readonly float MinWidth = 220f * OutputFormat.Scale;
+    private static readonly int RingThickness = Math.Max(1, (int)Math.Round(4 * OutputFormat.Scale));
+    private static readonly float SparkTail = 12f * OutputFormat.Scale;
+    private static readonly float SparkFall = 40f * OutputFormat.Scale;
     private const float EdgeSoftness = 1.5f;
 
-    private const int W = OutputFormat.Width;
-    private const int H = OutputFormat.Height;
+    private static readonly int W = OutputFormat.Width;
+    private static readonly int H = OutputFormat.Height;
     private const int GlowScale = 4;
     private const int MaskScale = 4;
 

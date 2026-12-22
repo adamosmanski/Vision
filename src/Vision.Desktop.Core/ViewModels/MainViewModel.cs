@@ -113,8 +113,17 @@ public partial class MainViewModel : ObservableObject, IDisposable
         });
 
         _receiver.FrameReceived += OnFrameReceived;
+        _receiver.VideoFrameReceived += OnVideoFrameReceived;
+        _receiver.CanDecodeH264 = () => H264Decoder.IsAvailable;
+        _receiver.CodecSelected += codec =>
+        {
+            _codec = codec;
+            AppLog.Info("Video codec: " + codec);
+        };
         _receiver.Connected += hello =>
         {
+            _codec = VideoCodecs.Jpeg;
+            ResetDecoder();
             _phoneConnected = true;
             _phoneOverUsb = hello.Mode == HandshakeMode.Usb;
             AppLog.Info($"Phone connected: {hello.PhoneName}, {hello.Mode}, protocol {hello.Version}");
@@ -128,6 +137,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _receiver.Disconnected += () =>
         {
             _phoneConnected = false;
+            ResetDecoder();
             _platform.Post(() => Phone.UpdateStatus(null));
             NotifySourceState();
             if (_source.IsPhone)
@@ -583,6 +593,28 @@ public partial class MainViewModel : ObservableObject, IDisposable
         new(() => Loc.T("Matting.Cpu")),
     ];
 
+    public IReadOnlyList<string> OutputResolutions { get; } = ["720p · 1280 × 720", "1080p · 1920 × 1080"];
+
+    public int OutputResolutionIndex
+    {
+        get => _settings.OutputHeight == 1080 ? 1 : 0;
+        set
+        {
+            int height = value == 1 ? 1080 : 720;
+            if (value < 0 || _settings.OutputHeight == height) return;
+            _settings.OutputHeight = height;
+            _settings.Save();
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsRestartNeeded));
+            if (IsRestartNeeded)
+                Status = Loc.T("Output.RestartNeeded");
+        }
+    }
+
+    public bool IsRestartNeeded => _settings.OutputHeight != OutputFormat.Height;
+
+    public string OutputInfo => Loc.T("Settings.OutputInfoFormat", OutputFormat.Width, OutputFormat.Height);
+
     public int MattingDeviceIndex
     {
         get => _settings.UseGpu ? 0 : 1;
@@ -887,6 +919,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(GlobalTeleportHelp));
         OnPropertyChanged(nameof(UpdatedText));
         OnPropertyChanged(nameof(PrivacyToolTip));
+        OnPropertyChanged(nameof(OutputInfo));
         OnPropertyChanged(nameof(PrivacyModes));
         OnPropertyChanged(nameof(PrivacyModeIndex));
         OnPropertyChanged(nameof(TeleportHotkeyButtonText));
@@ -1067,6 +1100,86 @@ public partial class MainViewModel : ObservableObject, IDisposable
             _pipeline.SubmitBgr(pixels, width, height);
     }
 
+    private const int MaxDecodeFailures = 5;
+    private static readonly TimeSpan KeyframeRequestInterval = TimeSpan.FromMilliseconds(500);
+
+    private readonly Lock _decoderLock = new();
+    private readonly OpenCvSharp.Mat _decoded = new();
+    private H264Decoder? _decoder;
+    private bool _waitingForKeyframe = true;
+    private int _decodeFailures;
+    private long _lastKeyframeRequest;
+    private volatile string _codec = VideoCodecs.Jpeg;
+
+    private void OnVideoFrameReceived(ReadOnlyMemory<byte> data, int deviceRotation, bool keyframe)
+    {
+        if (!_source.IsPhone) return;
+
+        _outputEnabled = true;
+        Interlocked.Increment(ref _frameCount);
+        Interlocked.Add(ref _byteCount, data.Length);
+
+        lock (_decoderLock)
+        {
+            _decoder ??= H264Decoder.TryCreate();
+            if (_decoder is null)
+            {
+                _receiver.SwitchToJpeg();
+                return;
+            }
+
+            if (_waitingForKeyframe && !keyframe)
+            {
+                RequestKeyframe();
+                return;
+            }
+
+            try
+            {
+                if (_decoder.Decode(data.Span, _decoded))
+                {
+                    _waitingForKeyframe = false;
+                    _decodeFailures = 0;
+                    _pipeline.SubmitDecoded(_decoded, deviceRotation);
+                }
+            }
+            catch (Exception ex) when (ex is H264DecodeException or OpenCvSharp.OpenCVException)
+            {
+                AppLog.Warn("H.264 frame could not be decoded", ex);
+                _waitingForKeyframe = true;
+                _decoder.Flush();
+                if (++_decodeFailures >= MaxDecodeFailures)
+                {
+                    AppLog.Warn("Too many H.264 errors, switching the phone to JPEG");
+                    _receiver.SwitchToJpeg();
+                }
+                else
+                {
+                    RequestKeyframe();
+                }
+            }
+        }
+    }
+
+    private void RequestKeyframe()
+    {
+        long now = Environment.TickCount64;
+        if (now - _lastKeyframeRequest < KeyframeRequestInterval.TotalMilliseconds) return;
+        _lastKeyframeRequest = now;
+        _receiver.RequestKeyframe();
+    }
+
+    private void ResetDecoder()
+    {
+        lock (_decoderLock)
+        {
+            _decoder?.Dispose();
+            _decoder = null;
+            _waitingForKeyframe = true;
+            _decodeFailures = 0;
+        }
+    }
+
     private void OnFrameReceived(byte[] jpeg, int deviceRotation)
     {
         if (!_source.IsPhone) return;
@@ -1147,6 +1260,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
         var bandwidth = _source.IsPhone ? $" · {bytes * 8 / 1_000_000.0:F1} Mb/s" : string.Empty;
         if (_source.IsPhone && _receiver.RoundTripMs is { } ping)
             bandwidth += $" · ping {ping:F0} ms";
+        if (_source.IsPhone && _phoneConnected)
+            bandwidth += _codec == VideoCodecs.H264 ? " · H.264" : " · JPEG";
         Stats = Loc.T("Stats.Format", frames, bandwidth, _pipeline.ProcessingMs, _pipeline.MattingMs);
     }
 
@@ -1171,6 +1286,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _gestures.Dispose();
         Backgrounds.Dispose();
         _pipeline.Dispose();
+        ResetDecoder();
+        _decoded.Dispose();
         _curtain.Dispose();
         TeleportStyles.Dispose();
         _platform.Preview.Dispose();

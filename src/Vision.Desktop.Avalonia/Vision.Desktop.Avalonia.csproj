@@ -27,6 +27,13 @@
     <PackageReference Include="OpenCvSharp4.runtime.osx.arm64" Version="4.14.0.20261127" Condition="'$(TargetIsMac)' == 'true'" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(TargetIsMac)' != 'true' And Exists('..\..\third_party\ffmpeg\linux-x64\README-FFmpeg.txt')">
+    <None Include="..\..\third_party\ffmpeg\linux-x64\*" Link="ffmpeg\%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Vision.Desktop.Core\Vision.Desktop.Core.csproj" />
     <ProjectReference Include="..\Vision.Protocol\Vision.Protocol.csproj" />

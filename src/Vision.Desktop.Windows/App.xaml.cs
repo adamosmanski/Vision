@@ -33,6 +33,8 @@ public partial class App : Application
         DispatcherUnhandledException += OnUnexpectedError;
 
         var settings = AppSettings.Load();
+        Core.Video.OutputFormat.Configure(settings.OutputHeight);
+        AppLog.Info($"Output {Core.Video.OutputFormat.Width}x{Core.Video.OutputFormat.Height}");
         Loc.Initialize(settings.Language);
         ThemeManager.Apply((AppTheme)settings.Theme);
         base.OnStartup(e);

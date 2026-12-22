@@ -89,7 +89,10 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
         Action<string>? onCode = VirtualView.ScanMode ? code => VirtualView?.RaiseCodeDetected(code) : null;
         analysis.SetAnalyzer(
             _analysisExecutor,
-            new FrameAnalyzer((jpeg, rotation) => VirtualView?.RaiseFrameReady(jpeg, rotation), onCode));
+            new FrameAnalyzer(
+                (jpeg, rotation) => VirtualView?.RaiseFrameReady(jpeg, rotation),
+                onCode,
+                VirtualView.ScanMode ? null : (data, rotation, keyframe) => VirtualView?.RaiseVideoReady(data, rotation, keyframe)));
 
         return analysis;
     }

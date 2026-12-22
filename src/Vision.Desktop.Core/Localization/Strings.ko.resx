@@ -280,4 +280,7 @@
   <data name="Privacy.Off" xml:space="preserve"><value>개인정보 커튼 꺼짐</value></data>
   <data name="Privacy.Badge" xml:space="preserve"><value>개인정보 커튼 - 상대방에게는 가려진 화면이 보입니다</value></data>
   <data name="Privacy.Tip" xml:space="preserve"><value>개인정보 커튼 ({0})</value></data>
+  <data name="Settings.Resolution" xml:space="preserve"><value>출력 해상도</value></data>
+  <data name="Output.RestartNeeded" xml:space="preserve"><value>새 해상도를 사용하려면 Vision을 다시 시작하세요.</value></data>
+  <data name="Settings.OutputInfoFormat" xml:space="preserve"><value>가상 카메라: {0} × {1}, 30fps</value></data>
 </root>
