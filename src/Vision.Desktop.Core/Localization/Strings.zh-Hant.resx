@@ -319,4 +319,86 @@
   <data name="Setup.Finish" xml:space="preserve"><value>完成</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>立即重新啟動</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision 無法自行重新啟動。請關閉後重新開啟。</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>無濾鏡</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>暖色</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>冷色</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>黑白</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>懷舊棕</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>復古</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>鮮豔</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>電影感</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>外觀</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>美膚</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>弱光時提亮</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>房間較暗時，Vision 會提亮畫面並減少雜訊。</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>色彩濾鏡</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>濾鏡強度</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>顯示「馬上回來」畫面</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>{0} 秒後</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>馬上回來</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>正在顯示「馬上回來」</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>你已離開畫面，正在顯示提示畫面</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>你已離開畫面，已顯示「馬上回來」。</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>歡迎回來，畫面已恢復顯示。</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>畫面文字</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>留空則顯示「馬上回來」。</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>離開畫面時顯示「馬上回來」</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>畫面中無人時 Vision 會自動隱藏畫面，你回來後再顯示。</value></data>
+  <data name="Break.End" xml:space="preserve"><value>我回來了</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>設定檔</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>刪除設定檔</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>儲存</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>設定檔名稱</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>輸入名稱（如「工作」或「直播」），儲存目前的背景、效果、畫面和隱私設定。在上方或視窗頂端選擇設定檔即可一次切換全部設定。</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>最多可儲存 {0} 個設定檔。</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>已儲存設定檔「{0}」。</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>已刪除設定檔「{0}」。</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>已切換到設定檔「{0}」。</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>診斷</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>檢查畫面變慢的原因並告訴你該怎麼做。</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>立即檢查</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>隱藏</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>一切正常。</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>虛擬攝影機未運作</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>虛擬攝影機已就緒</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>目前有應用程式正在使用。</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>沒有來自手機或攝影機的畫面</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>在「手機」面板中連接手機，或在視窗頂端選擇攝影機。</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>每秒 {0} 格，而不是 {1}</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>畫面流暢：每秒 {0} 格</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>攝影機影格很少，通常是因為房間太暗。請增加光線或開啟「弱光時提亮」。</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>電腦處理不過來（每格 {0} 毫秒）</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>關閉美膚或色彩濾鏡，在設定中為背景移除選擇顯示卡，或改用 720p 和每秒 30 格。</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>電腦處理正常（每格 {0} 毫秒）</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>透過 USB 線連接</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>透過 Wi-Fi 連接</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>硬體 H.264 影片</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>手機傳送的是 JPEG 而不是 H.264</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>此電腦缺少 H.264 解碼器（FFmpeg）。請重新安裝 Vision。</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>手機沒有硬體 H.264 編碼器，或 Vision 版本較舊。請更新手機應用程式。</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>出現了 H.264 錯誤，Vision 已切換到 JPEG。請中斷後重新連接手機。</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>用 USB 線連接手機，或靠近路由器並使用 5 GHz Wi-Fi。</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>換一條 USB 線或換個連接埠，並關閉手機上的其他應用程式。</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>延遲很低：{0} 毫秒</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>延遲較高：{0} 毫秒</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>手機過熱（{0} °C）</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>手機有些發熱（{0} °C）</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>取下手機殼、避免陽光直射，或降低畫質。手機過熱時會自動降速。</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>手機電量低（{0}%）</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>請插上充電器，Android 會為省電而降低相機效能。</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>返回設定</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>設定檔</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>儲存的背景、效果和畫面組合</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>一般</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>啟動、系統匣、語言和更新</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>攝影機和畫面</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>鏡像、解析度和影格率</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>隱私</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>隱私簾和「馬上回來」畫面</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>鍵盤快速鍵</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>傳送和隱私簾</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS 和 Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 輸出和本機 API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>移轉和說明</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>匯出、匯入和入門精靈</value></data>
 </root>

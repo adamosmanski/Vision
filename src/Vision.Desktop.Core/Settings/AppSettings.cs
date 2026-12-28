@@ -8,6 +8,8 @@ public sealed class AppSettings
     public const int CurrentSchema = 2;
     private static readonly Lock SaveLock = new();
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
+    private const int SaveDelayMs = 400;
+    private Timer? _saveTimer;
 
     public int SchemaVersion { get; set; }
 
@@ -44,6 +46,24 @@ public sealed class AppSettings
     public string? PrivacyHotkey { get; set; }
 
     public int PrivacyMode { get; set; }
+
+    public string? BreakMessage { get; set; }
+
+    public bool AutoAway { get; set; }
+
+    public int AutoAwaySeconds { get; set; } = 10;
+
+    public int SkinSmoothing { get; set; }
+
+    public bool LowLight { get; set; }
+
+    public int ColorFilter { get; set; }
+
+    public int ColorFilterStrength { get; set; } = 100;
+
+    public List<SettingsProfile> Profiles { get; set; } = [];
+
+    public string? ActiveProfile { get; set; }
 
     public int OutputHeight { get; set; } = 720;
 
@@ -137,6 +157,7 @@ public sealed class AppSettings
     {
         TeleportColors ??= new();
         PairedPhones ??= [];
+        Profiles ??= [];
         SchemaVersion = CurrentSchema;
     }
 
@@ -146,10 +167,37 @@ public sealed class AppSettings
         Save();
     }
 
+    public void SaveSoon()
+    {
+        var context = SynchronizationContext.Current;
+        lock (SaveLock)
+        {
+            _saveTimer?.Dispose();
+            _saveTimer = new Timer(_ =>
+            {
+                if (context is null)
+                    Save();
+                else
+                    context.Post(_ => Save(), null);
+            }, null, SaveDelayMs, Timeout.Infinite);
+        }
+    }
+
+    public void FlushPendingSave()
+    {
+        bool pending;
+        lock (SaveLock)
+            pending = _saveTimer is not null;
+        if (pending)
+            Save();
+    }
+
     public void Save()
     {
         lock (SaveLock)
         {
+            _saveTimer?.Dispose();
+            _saveTimer = null;
             try
             {
                 Directory.CreateDirectory(AppPaths.UserData);

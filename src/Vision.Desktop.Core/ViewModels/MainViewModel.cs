@@ -154,6 +154,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         };
         _receiver.PhoneStatusReceived += status => _platform.Post(() =>
         {
+            _lastPhoneStatus = status;
             Phone.UpdateStatus(status);
             OnPropertyChanged(nameof(IsPhoneInfoVisible));
         });
@@ -227,6 +228,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
             OnPropertyChanged(nameof(IsHelpPanel));
             OnPropertyChanged(nameof(IsSettingsPanel));
             OnPropertyChanged(nameof(IsPhonePanel));
+            if (value == "Settings")
+                SettingsPage = null;
         }
     }
 
@@ -437,10 +440,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     partial void OnIsPrivacyOnChanged(bool value)
     {
-        _curtain.Mode = (PrivacyMode)PrivacyModeIndex;
         _curtain.Reset();
-        _privacyActive = value;
         Status = Loc.T(value ? "Privacy.On" : "Privacy.Off");
+        if (value)
+            StartBreak();
+        else
+            StopBreak();
+        _privacyActive = value;
     }
 
     [RelayCommand]
@@ -448,22 +454,31 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     public string PrivacyToolTip => Loc.T("Privacy.Tip", PrivacyHotkeyText);
 
-    public IReadOnlyList<string> PrivacyModes => [Loc.T("Privacy.Blur"), Loc.T("Privacy.Freeze")];
+    public IReadOnlyList<string> PrivacyModes => [Loc.T("Privacy.Blur"), Loc.T("Privacy.Freeze"), Loc.T("Privacy.Card")];
 
     public int PrivacyModeIndex
     {
-        get => Math.Clamp(_settings.PrivacyMode, 0, 1);
+        get => Math.Clamp(_settings.PrivacyMode, 0, 2);
         set
         {
-            value = Math.Clamp(value, 0, 1);
+            value = Math.Clamp(value, 0, 2);
             if (_settings.PrivacyMode == value) return;
             _settings.PrivacyMode = value;
             _settings.Save();
-            _curtain.Mode = (PrivacyMode)value;
             _curtain.Reset();
             OnPropertyChanged();
+            OnPropertyChanged(nameof(IsCardMode));
+            OnPropertyChanged(nameof(ShowBreakMessage));
+            if (IsPrivacyOn)
+                StartBreak();
+            else
+                _curtain.Mode = CurrentCurtainMode;
         }
     }
+
+    public bool IsCardMode => PrivacyModeIndex == (int)PrivacyMode.Card;
+
+    public bool ShowBreakMessage => IsCardMode || AutoAway;
 
     public bool SupportsSpout => _platform.SupportsSpout;
 
@@ -709,6 +724,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         Backgrounds.Load();
         TeleportStyles.Load();
         TeleportStyles.PreviewsVisible = IsTeleportPanel;
+        LoadProfiles();
         _ = Sources.LoadAsync();
     }
 
@@ -860,7 +876,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     {
         if (EqualityComparer<T>.Default.Equals(current, value)) return;
         store(value);
-        _settings.Save();
+        _settings.SaveSoon();
         ApplyImageSettings();
         OnPropertyChanged(name);
     }
@@ -879,6 +895,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
         cropper.Zoom = _settings.Zoom;
         cropper.PanX = _settings.PanX;
         cropper.PanY = _settings.PanY;
+        cropper.TrackPresence = _settings.AutoAway;
+
+        ApplyLookSettings();
     }
 
     private bool DefaultMirror(VideoSourceItem source) => source.IsPhone ? _settings.MirrorPhone : _settings.MirrorCameras;
@@ -942,6 +961,11 @@ public partial class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(OutputInfo));
         OnPropertyChanged(nameof(PrivacyModes));
         OnPropertyChanged(nameof(PrivacyModeIndex));
+        OnPropertyChanged(nameof(ColorFilters));
+        OnPropertyChanged(nameof(ColorFilterIndex));
+        OnBreakLanguageChanged();
+        OnPropertyChanged(nameof(SettingsTitle));
+        OnDiagnosticsLanguageChanged();
         OnPropertyChanged(nameof(TeleportHotkeyButtonText));
         OnPropertyChanged(nameof(PrivacyHotkeyButtonText));
         OnSetupTextChanged();
@@ -1273,12 +1297,16 @@ public partial class MainViewModel : ObservableObject, IDisposable
         UpdateStats();
         UpdateVirtualCameraUsage();
         Phone.Tick();
+        TickBreak();
+        TickDiagnostics();
     }
 
     private void UpdateStats()
     {
         var frames = Interlocked.Exchange(ref _frameCount, 0);
         var bytes = Interlocked.Exchange(ref _byteCount, 0);
+        _lastFps = frames;
+        RecordDiagnostics(frames, bytes);
         var bandwidth = _source.IsPhone ? $" · {bytes * 8 / 1_000_000.0:F1} Mb/s" : string.Empty;
         if (_source.IsPhone && _receiver.RoundTripMs is { } ping)
             bandwidth += $" · ping {ping:F0} ms";
@@ -1294,6 +1322,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _outputEnabled = false;
 
         _statsTimer.Dispose();
+        _settings.FlushPendingSave();
         Loc.LanguageChanged -= OnLanguageChanged;
         if (_camera is { } camera)
         {

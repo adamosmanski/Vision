@@ -31,7 +31,10 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
 - **Phone remote** - with Vision 3.2 on both sides, the phone shows a slim remote while a custom background is on: pick the teleport effect, switch the random effect and vanish or appear right from the phone.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it. The phone app checks for new versions too and downloads them for the Android installer.
-- **Privacy curtain** - one click or a keyboard shortcut blurs or freezes the picture that others see, for example when someone walks into the room.
+- **Privacy curtain** - one click or a keyboard shortcut blurs or freezes the picture that others see, for example when someone walks into the room, or shows a “Be right back” screen. It can turn on by itself when you leave the frame and off when you come back.
+- **Look and color filters** - skin smoothing, brightening in low light and color filters (warm, cool, black and white, sepia, vintage, vivid, cinematic).
+- **Profiles** - save backgrounds, effects and image settings as Work, Stream or anything else and switch everything with one click.
+- **Diagnostics** - one button tells you what slows the picture down (Wi-Fi, H.264, the computer, a hot phone) and what to do.
 - **Your own shortcuts** - choose the global shortcuts for teleport and the privacy curtain (Windows and Linux).
 - **Phone camera controls** - exposure slider, image stabilization, the flashlight on the rear camera and a screen light that lights up your face on the front camera.
 - **Live ping and logs** - the connection delay between the phone and the computer is shown live, and both apps keep a small log (at most about 1.5 MB) that you can open or share when something goes wrong.
@@ -180,6 +183,9 @@ Vision can be controlled by Stream Deck, Touch Portal, AutoHotkey, scripts or an
 | `/api/effect?id=blink` | Chooses a teleport effect by its id from `/api/status`; `id=random` turns on random effects |
 | `/api/background?id=next` | Changes the background: `next`, `previous`, `none`, `blur`, `color`, a number from `/api/status` or the file name |
 | `/api/privacy?state=toggle` | Privacy curtain: `on`, `off` or `toggle` |
+| `/api/break` | Shows the “Be right back” screen; `state=off` turns it off |
+| `/api/profile?name=Work` | Switches to a saved profile |
+| `/api/filter?id=warm&strength=80` | Color filter: `none`, `warm`, `cool`, `blackwhite`, `sepia`, `vintage`, `vivid`, `cinematic`; `strength` 0–100 is optional |
 
 The API listens only on `127.0.0.1`, so other devices on the network cannot reach it, and every request needs the token (in the address as `token=` or in the `Authorization: Bearer` header). **Generate a new token** in Settings makes the old one stop working.
 

@@ -319,4 +319,86 @@
   <data name="Setup.Finish" xml:space="preserve"><value>完了</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>今すぐ再起動</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision を再起動できませんでした。閉じてからもう一度開いてください。</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>フィルターなし</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>暖色</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>寒色</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>モノクロ</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>セピア</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>ヴィンテージ</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>ビビッド</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>シネマ</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>見た目</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>肌補正</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>暗い場所で明るくする</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>部屋が暗いとき、Vision が映像を明るくしてノイズを減らします。</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>カラーフィルター</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>フィルターの強さ</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>「すぐ戻ります」画面を表示</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>{0} 秒後</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>すぐ戻ります</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>「すぐ戻ります」を表示中</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>フレームから外れたので画面を表示中</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>フレームから外れたため「すぐ戻ります」を表示しました。</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>おかえりなさい。映像が再び表示されています。</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>画面のテキスト</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>空欄なら「すぐ戻ります」と表示されます。</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>フレームから外れたら「すぐ戻ります」を表示</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>誰もフレームにいないと Vision が自動で映像を隠し、戻ると再び表示します。</value></data>
+  <data name="Break.End" xml:space="preserve"><value>戻りました</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>プロファイル</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>プロファイルを削除</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>プロファイル名</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>名前（例：仕事、配信）を入力して、現在の背景・エフェクト・映像・プライバシー設定を保存します。上またはウィンドウ上部でプロファイルを選ぶと、すべてを一度に切り替えます。</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>プロファイルは最大 {0} 個までです。</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>プロファイル「{0}」を保存しました。</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>プロファイル「{0}」を削除しました。</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>プロファイル「{0}」に切り替えました。</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>診断</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>映像が遅くなる原因を調べ、対処法を表示します。</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>今すぐ確認</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>問題は見つかりませんでした。</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>仮想カメラが動作していません</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>仮想カメラの準備ができています</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>現在アプリが使用中です。</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>電話またはカメラからの映像がありません</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>「電話」パネルで電話を接続するか、ウィンドウ上部でカメラを選んでください。</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{1} ではなく {0} fps</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>滑らかな映像：{0} fps</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>カメラのフレームが少なく、多くの場合は部屋が暗すぎるためです。明るくするか「暗い場所で明るくする」をオンにしてください。</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>コンピューターの処理が追いついていません（1 フレーム {0} ms）</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>肌補正やカラーフィルターをオフにする、設定で背景除去にグラフィックカードを選ぶ、または 720p・30 fps にしてください。</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>コンピューターの処理は十分です（1 フレーム {0} ms）</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>USB ケーブルで接続</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Wi-Fi で接続</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>ハードウェア H.264 映像</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>電話が H.264 ではなく JPEG を送信しています</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>このコンピューターに H.264 デコーダー（FFmpeg）がありません。Vision を再インストールしてください。</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>電話にハードウェア H.264 エンコーダーがないか、Vision が古いバージョンです。電話のアプリを更新してください。</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>H.264 のエラーが発生したため JPEG に切り替えました。電話を切断して再接続してください。</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>電話を USB ケーブルで接続するか、ルーターに近づいて 5 GHz の Wi-Fi を使ってください。</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>別の USB ケーブルやポートを試し、電話の他のアプリを閉じてください。</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>遅延は小さいです：{0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>遅延が大きいです：{0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>電話が熱くなっています（{0} °C）</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>電話が温かくなっています（{0} °C）</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>ケースを外す、日光を避ける、または画質を下げてください。熱くなった電話は自動的に遅くなります。</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>電話のバッテリー残量が少なくなっています（{0}%）</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>充電器をつないでください。Android はバッテリー節約のためにカメラを遅くします。</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>設定に戻る</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>プロファイル</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>背景・エフェクト・映像の保存セット</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>一般</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>起動、タスクトレイ、言語、更新</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>カメラと映像</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>ミラー、解像度、フレームレート</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>プライバシー</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>プライバシーカーテンと「すぐ戻ります」画面</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>キーボードショートカット</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>テレポートとプライバシーカーテン</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS と Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 出力とローカル API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>移行とヘルプ</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>エクスポート、インポート、はじめにガイド</value></data>
 </root>

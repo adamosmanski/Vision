@@ -48,6 +48,8 @@ public sealed class FrameReceiver : IDisposable
 
     public Func<bool> CanDecodeH264 { get; set; } = () => false;
 
+    public IReadOnlyList<string> PhoneCodecs { get; private set; } = [];
+
     public void RequestKeyframe() => SendControl(MessageType.KeyframeRequest, []);
 
     public void SwitchToJpeg()
@@ -181,6 +183,7 @@ public sealed class FrameReceiver : IDisposable
             Volatile.Write(ref _channel, session.Channel);
             var probe = new LatencyProbe();
             Volatile.Write(ref _probe, probe);
+            PhoneCodecs = [];
             Connected?.Invoke(session.Hello);
             var pings = LatencyProbe.RunAsync(session.Channel, probe, sessionCts.Token);
             try
@@ -230,6 +233,7 @@ public sealed class FrameReceiver : IDisposable
                     break;
 
                 case MessageType.Capabilities when Messages.DecodeCapabilities(message.Payload) is { } capabilities:
+                    PhoneCodecs = capabilities.Codecs ?? [];
                     bool h264 = capabilities.Codecs.Contains(VideoCodecs.H264) && CanDecodeH264();
                     string codec = h264 ? VideoCodecs.H264 : VideoCodecs.Jpeg;
                     string[] supported = CanDecodeH264() ? [VideoCodecs.Jpeg, VideoCodecs.H264] : [VideoCodecs.Jpeg];

@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using Vision.Desktop.Core.Backgrounds;
 using Vision.Desktop.Core.Localization;
 using Vision.Desktop.Core.Services;
+using Vision.Desktop.Core.Video;
 using Vision.Protocol.Diagnostics;
 
 namespace Vision.Desktop.Core.ViewModels;
@@ -142,6 +143,34 @@ public partial class MainViewModel
                 };
                 return ApiStatus(200);
 
+            case "/api/break":
+            {
+                string state = (query.GetValueOrDefault("state") ?? "on").ToLowerInvariant();
+                if (state is "off" or "false" or "0")
+                {
+                    if (IsBreakActive) IsPrivacyOn = false;
+                    return ApiStatus(200);
+                }
+                BeginBreak();
+                return ApiStatus(200);
+            }
+
+            case "/api/profile":
+                return ApplyProfile(query.GetValueOrDefault("name") ?? string.Empty)
+                    ? ApiStatus(200)
+                    : ApiFailure(404, "unknown profile");
+
+            case "/api/filter":
+            {
+                string id = query.GetValueOrDefault("id") ?? string.Empty;
+                int index = Array.FindIndex(ColorFilter.All, k => k.ToString().Equals(id, StringComparison.OrdinalIgnoreCase));
+                if (index < 0) return ApiFailure(404, "unknown filter");
+                ColorFilterIndex = index;
+                if (int.TryParse(query.GetValueOrDefault("strength"), out int strength))
+                    ColorFilterStrength = strength;
+                return ApiStatus(200);
+            }
+
             default:
                 return ApiFailure(404, "unknown endpoint");
         }
@@ -161,6 +190,14 @@ public partial class MainViewModel
         json.WriteString("effect", TeleportStyles.SelectedItem?.Id);
         json.WriteBoolean("random", TeleportStyles.RandomMode);
         json.WriteBoolean("privacy", IsPrivacyOn);
+        json.WriteBoolean("break", IsBreakActive);
+        json.WriteString("profile", SelectedProfile);
+        json.WriteString("filter", ColorFilter.All[ColorFilterIndex].ToString().ToLowerInvariant());
+
+        json.WriteStartArray("profiles");
+        foreach (var profile in Profiles)
+            json.WriteStringValue(profile);
+        json.WriteEndArray();
 
         var items = Backgrounds.Items;
         json.WriteNumber("background", Backgrounds.SelectedItem is { } selected ? items.IndexOf(selected) : -1);

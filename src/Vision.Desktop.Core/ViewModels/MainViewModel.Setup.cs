@@ -126,6 +126,11 @@ public partial class MainViewModel
             FinishSetup();
             return true;
         }
+        if (IsSettingsPanel && SettingsPage is not null)
+        {
+            SettingsPage = null;
+            return true;
+        }
         if (ActivePanel is not null)
         {
             ActivePanel = null;

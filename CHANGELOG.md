@@ -1,5 +1,41 @@
 # Changelog
 
+## 4.2.0
+
+Works with any 3.1 to 4.2 app on the other side.
+
+### Breaks and privacy
+
+- **“Be right back” screen** - a third privacy curtain mode (Settings → Privacy curtain) shows your blurred picture with a big “Be right back” (or your own text). **I'm back** above the preview turns it off.
+- **Automatic when you leave** - optionally the screen turns on by itself when nobody is in the frame for a few seconds, and turns off by itself when you come back. It works with and without a custom background.
+
+### Look
+
+- **Skin smoothing** - Image → Appearance: a gentle, adjustable smoothing of the skin only.
+- **Brighten in low light** - in a dark room Vision brightens the picture and reduces the grain.
+- **Color filters** - warm, cool, black and white, sepia, vintage, vivid and cinematic, with adjustable strength.
+
+### Clearer settings
+
+- **Settings in sections** - instead of one long list, Settings now opens a short menu: Profiles, General, Camera and picture, Privacy, Keyboard shortcuts, OBS and Stream Deck, Move and help. Each item says what is inside; the arrow or Esc goes back.
+- **Live sliders** - on Windows the picture and the number next to a slider now change while you drag it, not only after you let go.
+
+### Profiles
+
+- **Profiles** - save the background, effect, image, look and privacy settings under a name (for example Work or Stream) and switch everything at once from the list at the top of the window, from Settings or from Stream Deck.
+
+### Diagnostics
+
+- **What slows the picture down?** - Phone → Diagnostics checks the virtual camera, frame rate, H.264 or JPEG (and why), delay, how hard the computer works and the phone's temperature and battery, and says in plain words what to do.
+
+### Phone (Android)
+
+- **Same logo everywhere** - the top of the phone app shows the Vision camera icon, the same as the app icon and the computer app, instead of a “V” in a square.
+
+### Local API
+
+- New addresses: `/api/break` (and `state=off`), `/api/profile?name=Work` and `/api/filter?id=warm&strength=80`. `/api/status` also returns the break, profile and filter.
+
 ## 4.1.0
 
 Works with any 3.1 to 4.1 app on the other side. 60 fps and matching the computer need 4.1 on both sides.
