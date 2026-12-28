@@ -46,4 +46,6 @@ public interface IDesktopPlatform
     event Action? ThemeChanged;
 
     void SetStartupEnabled(bool enabled);
+
+    byte[] RenderCard(string title, string? subtitle, int width, int height);
 }

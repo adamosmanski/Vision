@@ -31,7 +31,10 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Pilot w telefonie** - gdy obie strony mają Vision 3.2, a na komputerze jest włączone własne tło, telefon pokazuje wąski pilot: wybierzesz efekt teleportacji, włączysz losowy efekt i znikniesz albo pojawisz się prosto z telefonu.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu. Aplikacja na telefon też sama sprawdza nowe wersje i pobiera je do instalatora Androida.
-- **Kurtyna prywatności** - jednym kliknięciem albo skrótem rozmyjesz lub zamrozisz obraz, który widzą inni, np. gdy ktoś wejdzie do pokoju.
+- **Kurtyna prywatności** - jednym kliknięciem albo skrótem rozmyjesz lub zamrozisz obraz, który widzą inni, np. gdy ktoś wejdzie do pokoju, albo pokażesz planszę „Zaraz wracam”. Może włączać się sama, gdy wyjdziesz z kadru, i wyłączać, gdy wrócisz.
+- **Wygląd i filtry kolorów** - wygładzanie skóry, rozjaśnianie przy słabym świetle i filtry kolorów (ciepły, chłodny, czarno-biały, sepia, retro, żywe kolory, filmowy).
+- **Profile** - zapisz tła, efekty i ustawienia obrazu jako Praca, Stream albo cokolwiek innego i przełączaj wszystko jednym kliknięciem.
+- **Diagnostyka** - jeden przycisk powie, co spowalnia obraz (Wi-Fi, H.264, komputer, gorący telefon) i co z tym zrobić.
 - **Własne skróty** - wybierasz globalne skróty do teleportacji i kurtyny prywatności (Windows i Linux).
 - **Sterowanie aparatem telefonu** - suwak ekspozycji, stabilizacja obrazu, latarka przy tylnym aparacie i podświetlenie ekranem, które oświetla twarz przy przednim aparacie.
 - **Ping na żywo i logi** - opóźnienie połączenia telefon–komputer widać na bieżąco, a obie aplikacje zapisują mały log (najwyżej ok. 1,5 MB), który otworzysz albo udostępnisz, gdy coś pójdzie nie tak.
@@ -180,6 +183,9 @@ Vision można sterować ze Stream Decka, Touch Portala, AutoHotkey, skryptów i 
 | `/api/effect?id=blink` | Wybiera efekt teleportu po id z `/api/status`; `id=random` włącza losowe efekty |
 | `/api/background?id=next` | Zmienia tło: `next`, `previous`, `none`, `blur`, `color`, numer z `/api/status` albo nazwa pliku |
 | `/api/privacy?state=toggle` | Kurtyna prywatności: `on`, `off` albo `toggle` |
+| `/api/break` | Pokazuje planszę „Zaraz wracam”; `state=off` ją wyłącza |
+| `/api/profile?name=Praca` | Przełącza na zapisany profil |
+| `/api/filter?id=warm&strength=80` | Filtr kolorów: `none`, `warm`, `cool`, `blackwhite`, `sepia`, `vintage`, `vivid`, `cinematic`; `strength` 0–100 jest opcjonalne |
 
 API nasłuchuje tylko na `127.0.0.1`, więc inne urządzenia w sieci nie mają do niego dostępu, a każde żądanie wymaga tokenu (w adresie jako `token=` albo w nagłówku `Authorization: Bearer`). **Wygeneruj nowy token** w Ustawieniach unieważnia poprzedni.
 

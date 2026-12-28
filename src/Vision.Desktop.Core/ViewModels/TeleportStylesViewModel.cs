@@ -232,6 +232,34 @@ public sealed partial class TeleportStylesViewModel(
 
     public void Dispose() => _animation?.Dispose();
 
+    public void ApplyFromSettings()
+    {
+        settings.TeleportColors ??= new();
+        foreach (var style in teleport.Styles.OfType<IColoredTeleportStyle>())
+        {
+            var id = settings.TeleportColors.GetValueOrDefault(style.Id)
+                ?? (style is LightBeamTeleportStyle ? settings.TeleportColor : null);
+            style.Color = style.Colors.FirstOrDefault(c => c.Id == id) ?? style.Colors[0];
+        }
+
+        teleport.RandomMode = settings.TeleportRandom;
+        OnPropertyChanged(nameof(RandomMode));
+        OnPropertyChanged(nameof(CanPickStyle));
+        OnPropertyChanged(nameof(StylesOpacity));
+
+        var target = settings.TeleportRandom ? null : Items.FirstOrDefault(i => i.Id == settings.TeleportStyle) ?? Items[0];
+        if (!ReferenceEquals(target, SelectedItem))
+            SelectedItem = target;
+        else if (_colored is not null)
+        {
+            OnPropertyChanged(nameof(Colors));
+            SelectedColor = Colors.FirstOrDefault(c => c.Color.Id == _colored.Color.Id) ?? Colors[0];
+        }
+
+        OnPropertyChanged(nameof(HasColors));
+        OnPropertyChanged(nameof(IsPortal));
+    }
+
     public void Load()
     {
         settings.TeleportColors ??= new();

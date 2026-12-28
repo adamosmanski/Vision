@@ -49,6 +49,9 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
             ? Loc.T("VirtualCam.Missing")
             : Loc.T("VirtualCam.Error", error.Message);
 
+    public byte[] RenderCard(string title, string? subtitle, int width, int height) =>
+        CardRenderer.Render(title, subtitle, width, height);
+
     public object CreateColorBrush(byte red, byte green, byte blue) =>
         new SolidColorBrush(Color.FromRgb(red, green, blue));
 

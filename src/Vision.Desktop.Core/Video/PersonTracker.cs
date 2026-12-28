@@ -20,6 +20,9 @@ public sealed class PersonTracker : IDisposable
     private long _lastSample;
     private int _busy;
     private Rect2f? _person;
+    private bool _measured;
+    private bool _visible;
+    private const double VisibleCoverage = 0.02;
     private bool _disposed;
 
     public bool UseGpu { get; set; } = true;
@@ -29,6 +32,16 @@ public sealed class PersonTracker : IDisposable
     public Rect2f? Person
     {
         get { lock (_lock) return _person; }
+    }
+
+    public bool HasMeasurement
+    {
+        get { lock (_lock) return _measured; }
+    }
+
+    public bool IsPersonVisible
+    {
+        get { lock (_lock) return _visible; }
     }
 
     public void Submit(Mat frame)
@@ -73,6 +86,8 @@ public sealed class PersonTracker : IDisposable
             _matter = null;
             _loading = null;
             _person = null;
+            _visible = false;
+            _measured = false;
         }
     }
 
@@ -89,7 +104,7 @@ public sealed class PersonTracker : IDisposable
                     _matter = matter;
             }
         }
-        catch (Exception ex) when (ex is OnnxRuntimeException or IOException or DllNotFoundException)
+        catch (Exception ex) when (ex is OnnxRuntimeException or IOException or DllNotFoundException or EntryPointNotFoundException or TypeInitializationException)
         {
             LoadFailed?.Invoke(ex.Message);
         }
@@ -117,8 +132,14 @@ public sealed class PersonTracker : IDisposable
                 (float)box.Width / BackgroundMatter.Width,
                 (float)box.Height / BackgroundMatter.Height);
 
+        bool visible = Cv2.CountNonZero(inside) > inside.Rows * inside.Cols * VisibleCoverage;
+
         lock (_lock)
+        {
             _person = person;
+            _visible = visible;
+            _measured = true;
+        }
     }
 
     public void Dispose()

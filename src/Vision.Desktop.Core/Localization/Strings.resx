@@ -319,4 +319,86 @@ Details are in the log: {1}</value></data>
   <data name="Setup.Finish" xml:space="preserve"><value>Done</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>Restart now</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision could not restart itself. Close it and open it again.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>No filter</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>Warm</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>Cool</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>Black and white</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>Sepia</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>Vintage</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>Vivid</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>Cinematic</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>Skin smoothing</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>Brighten in low light</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>When the room is dark, Vision brightens the picture and reduces the grain.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>Color filter</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>Filter strength</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>Show a “Be right back” screen</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>after {0} s</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>Be right back</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>“Be right back” is on</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>You left the frame, so the screen is shown</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>You left the frame – the “Be right back” screen is on.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>Welcome back – the picture is visible again.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>Text on the screen</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>Leave empty for “Be right back”.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>Show the “Be right back” screen when I leave the frame</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>Vision hides the picture by itself when nobody is in the frame and shows it again when you come back.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>I'm back</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Profiles</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>Delete profile</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>Profile name</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Type a name (for example Work or Stream) and save the current background, effect, image and privacy settings. Pick a profile above or at the top of the window to switch everything at once.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>You can keep up to {0} profiles.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>Profile “{0}” saved.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>Profile “{0}” deleted.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>Profile “{0}” is on.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>Checks what slows the picture down and tells you what to do about it.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>Check now</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>Hide</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>Everything looks good.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>The virtual camera is not working</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>The virtual camera is ready</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>An app is using it right now.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>No picture from the phone or camera</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>Connect the phone in the Phone panel or choose a camera at the top of the window.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{0} frames per second instead of {1}</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>Smooth picture: {0} frames per second</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>The camera sends few frames, usually because the room is too dark. Add light or turn on Brighten in low light.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>The computer cannot keep up ({0} ms per frame)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>Turn off skin smoothing or the color filter, choose the graphics card for background removal in Settings, or use 720p and 30 frames per second.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>The computer keeps up ({0} ms per frame)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>Connected with a USB cable</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Connected over Wi-Fi</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>Hardware H.264 video</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>The phone sends JPEG instead of H.264</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>The H.264 decoder (FFmpeg) is missing on this computer. Install Vision again to bring it back.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>The phone has no H.264 hardware encoder or runs an older Vision. Update the phone app.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>There were H.264 errors, so Vision switched to JPEG. Disconnect and connect the phone again.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>Plug the phone in with a USB cable, or move closer to the router and use 5 GHz Wi-Fi.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>Try another USB cable or port, and close other apps on the phone.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>Low delay: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>High delay: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>The phone is hot ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>The phone is warm ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>Take off the case, keep the phone out of the sun, or lower the quality. A hot phone slows down by itself.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>Low phone battery ({0}%)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>Plug in the charger; Android slows the camera down to save battery.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>Back to settings</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>Profiles</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>Saved sets of background, effect and image</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>General</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>Startup, tray, language and updates</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>Camera and picture</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>Mirroring, resolution and frames per second</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>Privacy curtain and the “Be right back” screen</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>Teleport and privacy curtain</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS and Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 output and the local API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>Move and help</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, import and the getting started guide</value></data>
 </root>

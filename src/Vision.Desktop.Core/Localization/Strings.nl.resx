@@ -319,4 +319,86 @@ Details staan in het logboek: {1}</value></data>
   <data name="Setup.Finish" xml:space="preserve"><value>Klaar</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>Nu opnieuw starten</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision kon zichzelf niet opnieuw starten. Sluit het en open het opnieuw.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>Geen filter</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>Warm</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>Koel</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>Zwart-wit</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>Sepia</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>Vintage</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>Levendig</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>Filmisch</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>Uiterlijk</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>Huid verzachten</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>Ophelderen bij weinig licht</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>Als de kamer donker is, maakt Vision het beeld lichter en vermindert het de ruis.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>Kleurfilter</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>Filtersterkte</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>Scherm ‘Ben zo terug’ tonen</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>na {0} s</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>Ben zo terug</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>‘Ben zo terug’ staat aan</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>Je bent uit beeld, het scherm wordt getoond</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>Je bent uit beeld – ‘Ben zo terug’ staat aan.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>Welkom terug – het beeld is weer zichtbaar.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>Tekst op het scherm</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>Laat leeg voor ‘Ben zo terug’.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>‘Ben zo terug’ tonen als ik uit beeld ga</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>Vision verbergt het beeld vanzelf als er niemand in beeld is en toont het weer als je terugkomt.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>Ik ben terug</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Profielen</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>Profiel verwijderen</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>Profielnaam</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Typ een naam (bijvoorbeeld Werk of Stream) en sla de huidige achtergrond, het effect, beeld en privacy op. Kies een profiel hierboven of boven in het venster om alles in één keer te wisselen.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>Je kunt maximaal {0} profielen bewaren.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>Profiel ‘{0}’ opgeslagen.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>Profiel ‘{0}’ verwijderd.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>Profiel ‘{0}’ staat aan.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>Diagnose</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>Controleert wat het beeld vertraagt en vertelt wat je eraan kunt doen.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>Nu controleren</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>Verbergen</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>Alles ziet er goed uit.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>De virtuele camera werkt niet</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>De virtuele camera is klaar</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>Een app gebruikt hem nu.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>Geen beeld van telefoon of camera</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>Verbind de telefoon in het paneel Telefoon of kies boven in het venster een camera.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{0} beelden/s in plaats van {1}</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>Vloeiend beeld: {0} beelden/s</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>De camera levert weinig beelden, meestal omdat de kamer te donker is. Zorg voor meer licht of zet ophelderen bij weinig licht aan.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>De computer kan het niet bijhouden ({0} ms per beeld)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>Zet huid verzachten of het kleurfilter uit, kies in Instellingen de videokaart voor achtergrondverwijdering, of gebruik 720p met 30 beelden/s.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>De computer kan het bijhouden ({0} ms per beeld)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>Verbonden via USB-kabel</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Verbonden via wifi</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>Hardware-H.264-video</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>De telefoon stuurt JPEG in plaats van H.264</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>De H.264-decoder (FFmpeg) ontbreekt op deze computer. Installeer Vision opnieuw.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>De telefoon heeft geen H.264-hardware-encoder of een oudere Vision. Werk de app op de telefoon bij.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>Er traden H.264-fouten op, dus Vision schakelde over op JPEG. Verbreek de verbinding met de telefoon en maak opnieuw verbinding.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>Sluit de telefoon aan met een USB-kabel, of ga dichter bij de router zitten en gebruik 5 GHz-wifi.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>Probeer een andere USB-kabel of -poort en sluit andere apps op de telefoon.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>Lage vertraging: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>Hoge vertraging: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>De telefoon is heet ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>De telefoon is warm ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>Haal het hoesje eraf, houd de telefoon uit de zon of verlaag de kwaliteit. Een hete telefoon vertraagt vanzelf.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>Batterij van de telefoon bijna leeg ({0}%)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>Sluit de oplader aan; Android vertraagt de camera om batterij te sparen.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>Terug naar instellingen</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>Profielen</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>Opgeslagen sets van achtergrond, effect en beeld</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>Algemeen</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>Opstarten, systeemvak, taal en updates</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>Camera en beeld</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>Spiegelen, resolutie en beelden per seconde</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>Privacygordijn en scherm ‘Ben zo terug’</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>Sneltoetsen</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>Teleport en privacygordijn</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS en Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2-uitvoer en lokale API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>Overzetten en hulp</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Exporteren, importeren en introductiegids</value></data>
 </root>

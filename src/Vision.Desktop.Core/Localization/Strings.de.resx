@@ -319,4 +319,86 @@ Details stehen im Protokoll: {1}</value></data>
   <data name="Setup.Finish" xml:space="preserve"><value>Fertig</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>Jetzt neu starten</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision konnte sich nicht selbst neu starten. Schließen Sie es und öffnen Sie es erneut.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>Kein Filter</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>Warm</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>Kühl</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>Schwarzweiß</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>Sepia</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>Vintage</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>Lebendig</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>Kino</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>Aussehen</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>Hautglättung</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>Bei wenig Licht aufhellen</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>Wenn der Raum dunkel ist, hellt Vision das Bild auf und verringert das Rauschen.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>Farbfilter</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>Filterstärke</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>„Bin gleich zurück“-Bild zeigen</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>nach {0} s</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>Bin gleich zurück</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>„Bin gleich zurück“ ist an</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>Sie sind aus dem Bild gegangen, das Bild wird gezeigt</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>Sie haben das Bild verlassen – „Bin gleich zurück“ ist an.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>Willkommen zurück – das Bild ist wieder sichtbar.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>Text auf dem Bild</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>Leer lassen für „Bin gleich zurück“.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>„Bin gleich zurück“ zeigen, wenn ich das Bild verlasse</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>Vision verbirgt das Bild von selbst, wenn niemand im Bild ist, und zeigt es wieder, wenn Sie zurückkommen.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>Bin zurück</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Profile</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>Profil löschen</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>Profilname</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Geben Sie einen Namen ein (z. B. Arbeit oder Stream) und speichern Sie Hintergrund, Effekt, Bild und Privatsphäre. Wählen Sie oben oder hier ein Profil, um alles auf einmal umzuschalten.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>Sie können bis zu {0} Profile behalten.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>Profil „{0}“ gespeichert.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>Profil „{0}“ gelöscht.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>Profil „{0}“ ist aktiv.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>Diagnose</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>Prüft, was das Bild bremst, und sagt Ihnen, was Sie tun können.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>Jetzt prüfen</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>Ausblenden</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>Alles sieht gut aus.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>Die virtuelle Kamera funktioniert nicht</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>Die virtuelle Kamera ist bereit</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>Eine App verwendet sie gerade.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>Kein Bild von Telefon oder Kamera</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>Verbinden Sie das Telefon im Bereich Telefon oder wählen Sie oben im Fenster eine Kamera.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{0} Bilder/s statt {1}</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>Flüssiges Bild: {0} Bilder/s</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>Die Kamera liefert wenige Bilder, meist weil der Raum zu dunkel ist. Sorgen Sie für mehr Licht oder schalten Sie das Aufhellen bei wenig Licht ein.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>Der Computer kommt nicht hinterher ({0} ms pro Bild)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>Schalten Sie Hautglättung oder Farbfilter aus, wählen Sie in den Einstellungen die Grafikkarte für die Hintergrundentfernung oder nutzen Sie 720p mit 30 Bildern/s.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>Der Computer kommt mit ({0} ms pro Bild)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>Über USB-Kabel verbunden</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Über WLAN verbunden</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>Hardware-H.264-Video</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>Das Telefon sendet JPEG statt H.264</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>Auf diesem Computer fehlt der H.264-Decoder (FFmpeg). Installieren Sie Vision erneut.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>Das Telefon hat keinen H.264-Hardware-Encoder oder eine ältere Vision-Version. Aktualisieren Sie die App auf dem Telefon.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>Es gab H.264-Fehler, daher hat Vision auf JPEG umgeschaltet. Trennen und verbinden Sie das Telefon erneut.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>Schließen Sie das Telefon per USB an oder gehen Sie näher an den Router und nutzen Sie 5-GHz-WLAN.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>Versuchen Sie ein anderes USB-Kabel oder einen anderen Anschluss und schließen Sie andere Apps auf dem Telefon.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>Geringe Verzögerung: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>Hohe Verzögerung: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>Das Telefon ist heiß ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>Das Telefon ist warm ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>Nehmen Sie die Hülle ab, halten Sie das Telefon aus der Sonne oder senken Sie die Qualität. Ein heißes Telefon drosselt sich selbst.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>Telefonakku schwach ({0} %)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>Schließen Sie das Ladegerät an; Android bremst die Kamera, um Akku zu sparen.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>Zurück zu den Einstellungen</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>Profile</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>Gespeicherte Sets aus Hintergrund, Effekt und Bild</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>Allgemein</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>Start, Infobereich, Sprache und Updates</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>Kamera und Bild</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>Spiegeln, Auflösung und Bilder pro Sekunde</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>Privatsphäre</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>Privatsphäre-Vorhang und „Bin gleich zurück“</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>Tastenkürzel</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>Teleport und Privatsphäre-Vorhang</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS und Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2-Ausgabe und lokale API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>Übertragen und Hilfe</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, Import und Einführung</value></data>
 </root>

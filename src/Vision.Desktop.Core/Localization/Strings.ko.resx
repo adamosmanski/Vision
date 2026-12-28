@@ -319,4 +319,86 @@
   <data name="Setup.Finish" xml:space="preserve"><value>완료</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>지금 다시 시작</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision을 다시 시작하지 못했습니다. 닫았다가 다시 여세요.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>필터 없음</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>따뜻하게</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>차갑게</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>흑백</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>세피아</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>빈티지</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>선명하게</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>시네마틱</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>외모</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>피부 보정</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>어두울 때 밝게</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>방이 어두우면 Vision이 화면을 밝게 하고 노이즈를 줄입니다.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>색상 필터</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>필터 강도</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>‘곧 돌아올게요’ 화면 표시</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>{0}초 후</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>곧 돌아올게요</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>‘곧 돌아올게요’ 표시 중</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>화면에서 벗어나 안내 화면을 표시 중</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>화면에서 벗어나 ‘곧 돌아올게요’ 화면을 켰습니다.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>다시 오셨네요. 화면이 다시 보입니다.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>화면 문구</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>비워 두면 ‘곧 돌아올게요’가 표시됩니다.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>화면에서 벗어나면 ‘곧 돌아올게요’ 표시</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>화면에 아무도 없으면 Vision이 자동으로 화면을 가리고, 돌아오면 다시 보여 줍니다.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>돌아왔어요</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>프로필</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>프로필 삭제</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>저장</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>프로필 이름</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>이름(예: 업무, 방송)을 입력하고 현재 배경, 효과, 화면, 개인정보 설정을 저장하세요. 위쪽이나 창 상단에서 프로필을 고르면 한 번에 모두 바뀝니다.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>프로필은 최대 {0}개까지 저장할 수 있습니다.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>‘{0}’ 프로필을 저장했습니다.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>‘{0}’ 프로필을 삭제했습니다.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>‘{0}’ 프로필로 전환했습니다.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>진단</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>화면이 느려지는 원인을 확인하고 해결 방법을 알려 줍니다.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>지금 확인</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>숨기기</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>모두 정상입니다.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>가상 카메라가 작동하지 않습니다</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>가상 카메라가 준비되었습니다</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>지금 앱에서 사용 중입니다.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>휴대폰이나 카메라 화면이 없습니다</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>휴대폰 패널에서 휴대폰을 연결하거나 창 위쪽에서 카메라를 선택하세요.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{1} 대신 초당 {0}프레임</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>부드러운 화면: 초당 {0}프레임</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>카메라에서 프레임이 적게 들어오며, 보통 방이 너무 어둡기 때문입니다. 조명을 켜거나 ‘어두울 때 밝게’를 켜세요.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>컴퓨터가 처리 속도를 따라가지 못합니다(프레임당 {0}ms)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>피부 보정이나 색상 필터를 끄거나, 설정에서 배경 제거에 그래픽 카드를 선택하거나, 720p와 초당 30프레임을 사용하세요.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>컴퓨터 처리가 원활합니다(프레임당 {0}ms)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>USB 케이블로 연결됨</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Wi-Fi로 연결됨</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>하드웨어 H.264 영상</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>휴대폰이 H.264 대신 JPEG를 보냅니다</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>이 컴퓨터에 H.264 디코더(FFmpeg)가 없습니다. Vision을 다시 설치하세요.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>휴대폰에 하드웨어 H.264 인코더가 없거나 이전 버전의 Vision입니다. 휴대폰 앱을 업데이트하세요.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>H.264 오류가 발생해 Vision이 JPEG로 전환했습니다. 휴대폰 연결을 끊었다가 다시 연결하세요.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>휴대폰을 USB 케이블로 연결하거나 공유기 가까이에서 5GHz Wi-Fi를 사용하세요.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>다른 USB 케이블이나 포트를 사용하고 휴대폰의 다른 앱을 닫아 보세요.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>지연이 적습니다: {0}ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>지연이 큽니다: {0}ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>휴대폰이 뜨겁습니다({0}°C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>휴대폰이 따뜻합니다({0}°C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>케이스를 벗기거나 햇빛을 피하거나 화질을 낮추세요. 뜨거워진 휴대폰은 스스로 느려집니다.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>휴대폰 배터리 부족({0}%)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>충전기를 연결하세요. Android는 배터리를 아끼려고 카메라를 느리게 합니다.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>설정으로 돌아가기</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>프로필</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>저장된 배경·효과·화면 조합</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>일반</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>시작, 트레이, 언어, 업데이트</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>카메라와 화면</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>좌우 반전, 해상도, 초당 프레임</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>개인정보</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>개인정보 커튼과 ‘곧 돌아올게요’ 화면</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>키보드 단축키</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>순간이동과 개인정보 커튼</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS와 Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 출력과 로컬 API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>옮기기와 도움말</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>내보내기, 가져오기, 시작 가이드</value></data>
 </root>

@@ -84,7 +84,7 @@ public sealed partial class BackgroundsViewModel(
             value = Math.Clamp(value, 0, 100);
             if (settings.MaskFill == value) return;
             settings.MaskFill = value;
-            settings.Save();
+            settings.SaveSoon();
             if (_compositor is not null)
                 _compositor.MaskFill = value;
             OnPropertyChanged();
@@ -99,7 +99,7 @@ public sealed partial class BackgroundsViewModel(
             value = Math.Clamp(value, 0, 100);
             if (settings.EdgeSmoothing == value) return;
             settings.EdgeSmoothing = value;
-            settings.Save();
+            settings.SaveSoon();
             if (_compositor is not null)
                 _compositor.EdgeSmoothing = value;
             OnPropertyChanged();
@@ -114,7 +114,7 @@ public sealed partial class BackgroundsViewModel(
             value = Math.Clamp(value, 1, 100);
             if (settings.BlurStrength == value) return;
             settings.BlurStrength = value;
-            settings.Save();
+            settings.SaveSoon();
             if (_compositor is not null && IsBlurSelected)
                 _compositor.BlurStrength = value;
             OnPropertyChanged();
@@ -135,6 +135,30 @@ public sealed partial class BackgroundsViewModel(
             SelectedItem = last;
         else
             SelectWithoutApplying(BackgroundItem.None);
+    }
+
+    public void ApplyFromSettings()
+    {
+        OnPropertyChanged(nameof(SelectedKeyColor));
+        OnPropertyChanged(nameof(MaskFill));
+        OnPropertyChanged(nameof(EdgeSmoothing));
+        OnPropertyChanged(nameof(BlurStrength));
+        if (_compositor is not null)
+        {
+            _compositor.MaskFill = settings.MaskFill;
+            _compositor.EdgeSmoothing = settings.EdgeSmoothing;
+        }
+
+        var target = settings.LastBackground == BlurKey ? BackgroundItem.Blur
+            : settings.LastBackground == ColorKey ? BackgroundItem.Color
+            : Items.FirstOrDefault(i => i.IsImage &&
+                string.Equals(i.FilePath, settings.LastBackground, StringComparison.OrdinalIgnoreCase))
+            ?? BackgroundItem.None;
+
+        if (!ReferenceEquals(target, SelectedItem))
+            SelectedItem = target;
+        else if (!target.IsNone)
+            _ = ApplyAsync(target);
     }
 
     public void Reset()
