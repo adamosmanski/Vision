@@ -19,6 +19,12 @@ public partial class MainViewModel
     [
         nameof(AppSettings.LastBackground),
         nameof(AppSettings.BlurStrength),
+        nameof(AppSettings.PortraitBlur),
+        nameof(AppSettings.WatermarkEnabled),
+        nameof(AppSettings.WatermarkCorner),
+        nameof(AppSettings.WatermarkSize),
+        nameof(AppSettings.WatermarkOpacity),
+        nameof(AppSettings.WatermarkImage),
         nameof(AppSettings.KeyColor),
         nameof(AppSettings.EdgeSmoothing),
         nameof(AppSettings.MaskFill),

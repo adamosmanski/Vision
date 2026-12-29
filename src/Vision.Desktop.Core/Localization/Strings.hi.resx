@@ -417,4 +417,22 @@
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} से</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>अज्ञात ऐप</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>पोर्ट्रेट ब्लर (बोकेह)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>पृष्ठभूमि आपसे जितनी दूर होती है उतनी धुंधली होती है और चमकीले बिंदु कैमरे की फ़ोटो जैसी गोल रोशनी बन जाते हैं.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>वॉटरमार्क</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>वॉटरमार्क दिखाएं</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>स्थान</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>ऊपर बाएं</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>ऊपर दाएं</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>नीचे बाएं</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>नीचे दाएं</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>आकार</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>अपारदर्शिता</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>छवि: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision लोगो</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>अपनी छवि...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision लोगो</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>वॉटरमार्क की छवि चुनें</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>दूसरे इसे आपके कैमरे के कोने में देखते हैं. पारदर्शी पृष्ठभूमि वाली PNG सबसे अच्छी दिखती है.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>वॉटरमार्क की छवि लोड नहीं हो सकी: {0}</value></data>
 </root>

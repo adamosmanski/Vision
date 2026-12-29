@@ -417,4 +417,22 @@ Os detalhes estão no log: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – desde {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>App desconhecido</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Desfoque de retrato (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>O fundo fica mais desfocado quanto mais longe de você e os pontos claros viram luzes redondas, como numa foto de câmera.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Marca d'água</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Mostrar marca d'água</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Posição</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Superior esquerdo</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Superior direito</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Inferior esquerdo</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Inferior direito</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Tamanho</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Opacidade</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Imagem: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logo do Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Imagem própria...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo do Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Escolha uma imagem para a marca d'água</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Os outros a veem no canto da sua câmera. Um PNG com fundo transparente fica melhor.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Não foi possível carregar a imagem da marca d'água: {0}</value></data>
 </root>

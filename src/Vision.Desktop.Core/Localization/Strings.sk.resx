@@ -417,4 +417,22 @@ Podrobnosti sú v protokole: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – od {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Neznáma aplikácia</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portrétne rozmazanie (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Pozadie sa rozmazáva tým viac, čím je ďalej od teba, a svetlé body sa menia na okrúhle svetlá ako na fotke z fotoaparátu.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Vodoznak</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Zobraziť vodoznak</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Umiestnenie</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Vľavo hore</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Vpravo hore</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Vľavo dole</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Vpravo dole</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Veľkosť</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Krytie</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Obrázok: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logo Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Vlastný obrázok...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Vyber obrázok vodoznaku</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Ostatní ho vidia v rohu tvojej kamery. Najlepšie vyzerá PNG s priehľadným pozadím.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Obrázok vodoznaku sa nepodarilo načítať: {0}</value></data>
 </root>

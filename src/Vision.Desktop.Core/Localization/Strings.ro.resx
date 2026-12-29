@@ -417,4 +417,22 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – din {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Aplicație necunoscută</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Estompare portret (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Fundalul devine mai estompat cu cât e mai departe de tine, iar punctele luminoase devin lumini rotunde, ca într-o fotografie.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Filigran</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Afișează filigranul</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Poziție</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Stânga sus</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Dreapta sus</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Stânga jos</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Dreapta jos</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Dimensiune</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Opacitate</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Imagine: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logoul Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Imagine proprie...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Alege o imagine pentru filigran</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Ceilalți îl văd în colțul camerei tale. Un PNG cu fundal transparent arată cel mai bine.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Imaginea filigranului nu a putut fi încărcată: {0}</value></data>
 </root>

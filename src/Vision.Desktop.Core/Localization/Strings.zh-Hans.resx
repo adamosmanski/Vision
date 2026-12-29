@@ -417,4 +417,22 @@
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – 自 {1} 起</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>未知应用</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>人像虚化（散景）</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>背景离你越远越模糊，亮点会变成圆形光斑，就像相机拍的照片。</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>水印</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>显示水印</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>位置</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>左上</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>右上</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>左下</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>右下</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>大小</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>不透明度</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>图片：{0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision 标志</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>自定义图片...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision 标志</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>选择水印图片</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>其他人会在你的摄像头画面角落看到它。透明背景的 PNG 效果最好。</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>无法加载水印图片：{0}</value></data>
 </root>

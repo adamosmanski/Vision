@@ -417,4 +417,22 @@ Details staan in het logboek: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – sinds {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Onbekende app</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portretvervaging (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>De achtergrond wordt zachter verder van je af en heldere punten worden ronde lichtjes, zoals op een camerafoto.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Watermerk</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Watermerk tonen</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Positie</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Linksboven</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Rechtsboven</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Linksonder</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Rechtsonder</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Grootte</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Dekking</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Afbeelding: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision-logo</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Eigen afbeelding...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision-logo</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Kies een afbeelding voor het watermerk</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Anderen zien het in de hoek van je camera. Een PNG met transparante achtergrond ziet er het best uit.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>De afbeelding voor het watermerk kon niet worden geladen: {0}</value></data>
 </root>

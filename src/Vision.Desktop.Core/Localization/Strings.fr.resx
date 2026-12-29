@@ -417,4 +417,22 @@ Les détails sont dans le journal : {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – depuis {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>App inconnue</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Flou portrait (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>L'arrière-plan devient plus flou loin de vous et les points lumineux deviennent des lumières rondes, comme sur une photo d'appareil.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Filigrane</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Afficher un filigrane</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Position</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>En haut à gauche</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>En haut à droite</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>En bas à gauche</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>En bas à droite</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Taille</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Opacité</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Image : {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logo Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Image personnelle...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Choisir une image de filigrane</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Les autres le voient dans le coin de votre caméra. Un PNG à fond transparent rend le mieux.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Impossible de charger l'image du filigrane : {0}</value></data>
 </root>

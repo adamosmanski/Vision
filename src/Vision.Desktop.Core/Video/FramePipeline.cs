@@ -26,6 +26,8 @@ public sealed class FramePipeline : IDisposable
 
     public ColorFilter Filter { get; } = new();
 
+    public Watermark Watermark { get; } = new();
+
     public long DroppedFrames => Interlocked.Read(ref _dropped);
     private volatile BackgroundCompositor? _compositor;
     private volatile bool _resetTeleport;
@@ -147,6 +149,7 @@ public sealed class FramePipeline : IDisposable
                     ApplyImageStages();
                     PreBackgroundFrame?.Invoke(_output);
                     ApplyBackground();
+                    ApplyWatermark();
                     ProcessingMs = ProcessingMs * 0.9 + Stopwatch.GetElapsedTime(started).TotalMilliseconds * 0.1;
                     FrameReady?.Invoke(_output);
                 }
@@ -166,6 +169,19 @@ public sealed class FramePipeline : IDisposable
             Adjuster.Apply(frame);
             Enhancer.Apply(frame);
             Filter.Apply(frame);
+        }
+        catch (OpenCVException ex)
+        {
+            StageFailed?.Invoke(Loc.T("Pipeline.ImageFailed", ex.Message));
+        }
+    }
+
+    private void ApplyWatermark()
+    {
+        try
+        {
+            using var frame = Mat.FromPixelData(OutputFormat.Height, OutputFormat.Width, MatType.CV_8UC3, _output);
+            Watermark.Apply(frame);
         }
         catch (OpenCVException ex)
         {
@@ -224,5 +240,6 @@ public sealed class FramePipeline : IDisposable
         Adjuster.Dispose();
         Enhancer.Dispose();
         Filter.Dispose();
+        Watermark.Dispose();
     }
 }

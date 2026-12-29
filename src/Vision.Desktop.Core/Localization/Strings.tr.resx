@@ -417,4 +417,22 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} itibarıyla</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Bilinmeyen uygulama</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portre bulanıklığı (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Arka plan sizden uzaklaştıkça daha çok bulanıklaşır ve parlak noktalar fotoğraf makinesindeki gibi yuvarlak ışıklara dönüşür.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Filigran</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Filigran göster</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Konum</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Sol üst</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Sağ üst</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Sol alt</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Sağ alt</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Boyut</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Opaklık</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Görsel: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision logosu</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Kendi görselim...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision logosu</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Filigran görseli seçin</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Diğerleri onu kameranızın köşesinde görür. Saydam arka planlı PNG en iyi görünür.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Filigran görseli yüklenemedi: {0}</value></data>
 </root>

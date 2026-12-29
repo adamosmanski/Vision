@@ -116,6 +116,20 @@ public sealed partial class BackgroundsViewModel(
         }
     }
 
+    public bool PortraitBlur
+    {
+        get => settings.PortraitBlur;
+        set
+        {
+            if (settings.PortraitBlur == value) return;
+            settings.PortraitBlur = value;
+            settings.Save();
+            if (_compositor is not null)
+                _compositor.PortraitBlur = value;
+            OnPropertyChanged();
+        }
+    }
+
     public int BlurStrength
     {
         get => settings.BlurStrength;
@@ -176,8 +190,10 @@ public sealed partial class BackgroundsViewModel(
         OnPropertyChanged(nameof(MaskFill));
         OnPropertyChanged(nameof(EdgeSmoothing));
         OnPropertyChanged(nameof(BlurStrength));
+        OnPropertyChanged(nameof(PortraitBlur));
         if (_compositor is not null)
         {
+            _compositor.PortraitBlur = settings.PortraitBlur;
             _compositor.MaskFill = settings.MaskFill;
             _compositor.EdgeSmoothing = settings.EdgeSmoothing;
         }
@@ -394,6 +410,11 @@ public sealed partial class BackgroundsViewModel(
             settings.Save();
         }
 
-        return new BackgroundCompositor(matter) { EdgeSmoothing = settings.EdgeSmoothing, MaskFill = settings.MaskFill };
+        return new BackgroundCompositor(matter)
+        {
+            EdgeSmoothing = settings.EdgeSmoothing,
+            MaskFill = settings.MaskFill,
+            PortraitBlur = settings.PortraitBlur,
+        };
     }
 }

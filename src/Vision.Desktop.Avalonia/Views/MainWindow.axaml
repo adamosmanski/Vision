@@ -307,6 +307,10 @@
                                     </DockPanel>
                                     <Slider Margin="4,0,4,0" Minimum="1" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
                                             Value="{Binding Backgrounds.BlurStrength, Mode=TwoWay}" />
+                                    <CheckBox Classes="panel" Content="{loc:T Backgrounds.Portrait}" Margin="4,8,4,0"
+                                              IsChecked="{Binding Backgrounds.PortraitBlur, Mode=TwoWay}" />
+                                    <TextBlock Text="{loc:T Backgrounds.PortraitHint}" Classes="panelText"
+                                               Foreground="{DynamicResource MutedTextBrush}" />
                                 </StackPanel>
                                 <StackPanel Grid.Row="3" Margin="0,8,0,0" IsVisible="{Binding Backgrounds.IsColorSelected}">
                                     <TextBlock Text="{loc:T Backgrounds.KeyColor}" Classes="sectionTitle" Margin="4,0,0,4" />
@@ -438,6 +442,41 @@
                                         <Button Content="{loc:T Image.Reset}" Classes="secondary"
                                                 Margin="4,8,4,0" HorizontalAlignment="Left"
                                                 Command="{Binding ResetLookCommand}" />
+
+                                        <TextBlock Text="{loc:T Image.Watermark}" Classes="sectionTitle" />
+                                        <CheckBox Classes="panel" Content="{loc:T Watermark.Show}" Margin="4,4,4,0"
+                                                  IsChecked="{Binding WatermarkEnabled, Mode=TwoWay}" />
+                                        <StackPanel IsEnabled="{Binding WatermarkEnabled}">
+                                            <TextBlock Text="{loc:T Watermark.Corner}" Margin="4,8,4,0" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                            <ComboBox Classes="dark" Margin="4,2,4,4" HorizontalAlignment="Stretch"
+                                                      ItemsSource="{Binding WatermarkCorners}" SelectedIndex="{Binding WatermarkCornerIndex, Mode=TwoWay}"
+                                                      AutomationProperties.Name="{loc:T Watermark.Corner}" />
+                                            <DockPanel Margin="4,6,4,0">
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding WatermarkSize, StringFormat='{}{0}%'}" Width="40" TextAlignment="Right"
+                                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                                <TextBlock Text="{loc:T Watermark.Size}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                            </DockPanel>
+                                            <Slider Margin="4,0,4,0" Minimum="5" Maximum="40" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                    Value="{Binding WatermarkSize, Mode=TwoWay}" AutomationProperties.Name="{loc:T Watermark.Size}" />
+                                            <DockPanel Margin="4,6,4,0">
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding WatermarkOpacity, StringFormat='{}{0}%'}" Width="40" TextAlignment="Right"
+                                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                                <TextBlock Text="{loc:T Watermark.Opacity}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                            </DockPanel>
+                                            <Slider Margin="4,0,4,0" Minimum="10" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                    Value="{Binding WatermarkOpacity, Mode=TwoWay}" AutomationProperties.Name="{loc:T Watermark.Opacity}" />
+                                            <TextBlock Classes="panelText" Margin="4,8,4,0" Text="{Binding WatermarkImageText}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <WrapPanel Margin="0,4,0,0">
+                                                <Button Content="{loc:T Watermark.Choose}" Classes="secondary"
+                                                        Margin="4,4,4,0" Command="{Binding ChooseWatermarkCommand}" />
+                                                <Button Content="{loc:T Watermark.UseVision}" Classes="secondary"
+                                                        Margin="4,4,4,0" Command="{Binding UseVisionWatermarkCommand}"
+                                                        IsEnabled="{Binding HasCustomWatermark}" />
+                                            </WrapPanel>
+                                        </StackPanel>
+                                        <TextBlock Text="{loc:T Watermark.Hint}" Classes="panelText"
+                                                   Foreground="{DynamicResource MutedTextBrush}" />
                                     </StackPanel>
                                 </ScrollViewer>
                             </Grid>
