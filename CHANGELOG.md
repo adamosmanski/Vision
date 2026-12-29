@@ -2,6 +2,8 @@
 
 ## 5.0.0
 
+Works with any 3.1 to 5.0 app on the other side.
+
 ### Vision Virtual Camera
 
 - **Our own virtual camera** - Softcam is replaced by **Vision Virtual Camera**, made for Vision. It is a DirectShow camera for OBS, Zoom, Discord and other apps, as before, and on Windows 11 also a Media Foundation camera, so it now works in the new Teams, the Windows Camera app and other apps that did not see Softcam. It offers 720p and 1080p at 30 and 60 fps in every app.
@@ -9,9 +11,10 @@
 - **Camera settings in other apps** - brightness, contrast, white balance, zoom and pan set in OBS, Zoom, Windows camera settings and other apps now change the same sliders in Vision, and the other way round.
 - **Notification when an app starts using the camera** - Windows shows a notification such as “Discord started using the camera”, so you notice an app you did not expect. Settings → Privacy.
 - **Recent camera use** - Settings → Privacy lists which apps used the camera and when since Vision started, for example “OBS Studio – 14:02–15:30”.
-- **Who uses the camera** - the status at the top shows which app uses Vision Virtual Camera, for example “Virtual camera in use: OBS Studio” (OBS, Zoom, Discord and other DirectShow apps; for the new Teams and browsers it says only that the camera is in use).
+- **Who uses the camera** - the status at the top shows which apps use Vision Virtual Camera, for example “Virtual camera in use: Discord, Google Chrome”. It works for DirectShow apps (OBS, Zoom) and for Media Foundation apps (the new Teams, browsers, Discord).
 - **Clear message when Vision is closed** - instead of a black picture, the camera shows “Vision is not running” in your language, so others in the call know what is going on.
 - The installer removes Softcam and registers Vision Virtual Camera.
+- **For developers** - the camera is a C++ project, `src/Vision.Camera.Windows` (needs the *Desktop development with C++* workload). Visual Studio builds it with the app, GitHub Actions builds it with `msbuild`, and the build replaces `VisionCamera.dll` even while the Windows camera service holds it. See *Building Vision Virtual Camera* in the README.
 
 ### Privacy
 

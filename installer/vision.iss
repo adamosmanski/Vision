@@ -1,5 +1,5 @@
 ﻿#ifndef AppVersion
-  #define AppVersion "3.1.0"
+  #define AppVersion "5.0.0"
 #endif
 
 #define AppName "Vision"
@@ -97,6 +97,7 @@ Type: files; Name: "{app}\licenses\softcam-LICENSE.txt"
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{commonappdata}\Vision\VisionCamera"
+Type: dirifempty; Name: "{commonappdata}\Vision"
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"
@@ -130,6 +131,18 @@ begin
   Result := WizardSilent and (ExpandConstant('{param:RELAUNCH|0}') = '1');
 end;
 
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  OldCamera: String;
+begin
+  if CurStep = ssPostInstall then
+  begin
+    OldCamera := ExpandConstant('{app}\softcam.dll');
+    if FileExists(OldCamera) and not DeleteFile(OldCamera) then
+      RestartReplace(OldCamera, '');
+  end;
+end;
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Adb: String;
@@ -139,6 +152,7 @@ begin
   Adb := ExpandConstant('{app}\adb\adb.exe');
   if FileExists(Adb) then
     Exec(Adb, 'kill-server', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec(ExpandConstant('{sys}\net.exe'), 'stop FrameServer /y', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   OldCamera := ExpandConstant('{app}\softcam.dll');
   if FileExists(OldCamera) then
     Exec(ExpandConstant('{sys}\regsvr32.exe'), '/u /s "' + OldCamera + '"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
