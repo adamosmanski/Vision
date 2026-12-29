@@ -419,4 +419,20 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Ismeretlen alkalmazás</value></data>
   <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portré elmosás (bokeh)</value></data>
   <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>A háttér annál jobban elmosódik, minél messzebb van tőled, a fényes pontok pedig kerek fényekké válnak, mint egy fényképen.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Vízjel</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Vízjel megjelenítése</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Pozíció</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Bal felső</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Jobb felső</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Bal alsó</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Jobb alsó</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Méret</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Átlátszatlanság</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Kép: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision-logó</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Saját kép...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision-logó</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Válassz képet a vízjelhez</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Mások a kamerád sarkában látják. Az átlátszó hátterű PNG mutat a legjobban.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Nem sikerült betölteni a vízjel képét: {0}</value></data>
 </root>

@@ -97,6 +97,16 @@ public sealed class AppSettings
 
     public bool PortraitBlur { get; set; } = true;
 
+    public bool WatermarkEnabled { get; set; }
+
+    public int WatermarkCorner { get; set; } = 3;
+
+    public int WatermarkSize { get; set; } = 14;
+
+    public int WatermarkOpacity { get; set; } = 70;
+
+    public string? WatermarkImage { get; set; }
+
     public string KeyColor { get; set; } = "green";
 
     public int EdgeSmoothing { get; set; }

@@ -419,4 +419,20 @@ Detailnya ada di log: {1}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Aplikasi tidak dikenal</value></data>
   <data name="Backgrounds.Portrait" xml:space="preserve"><value>Blur potret (bokeh)</value></data>
   <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Latar makin buram semakin jauh dari Anda dan titik terang menjadi cahaya bulat, seperti foto kamera.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Tanda air</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Tampilkan tanda air</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Posisi</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Kiri atas</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Kanan atas</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Kiri bawah</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Kanan bawah</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Ukuran</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Opasitas</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Gambar: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logo Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Gambar sendiri...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Pilih gambar tanda air</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Orang lain melihatnya di sudut kamera Anda. PNG dengan latar transparan terlihat paling bagus.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Gambar tanda air tidak dapat dimuat: {0}</value></data>
 </root>

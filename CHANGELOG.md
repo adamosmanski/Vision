@@ -20,6 +20,10 @@ Works with any 3.1 to 5.0 app on the other side.
 
 - **Portrait blur (bokeh)** - the Blur background now looks like a photo from a camera: the background gets softer further away from you and bright spots turn into round lights. Turn it off under the blur slider to get the old even blur.
 
+### Image
+
+- **Watermark** - Image → Watermark puts the Vision logo, or your own image (for example your company logo), in a corner of the camera. You choose the corner, size and opacity; a PNG with a transparent background looks best. Off by default and saved in profiles.
+
 ### Privacy
 
 - **Curtain when you lock the computer** - on Windows the privacy curtain turns on when you lock the computer (Win+L) and turns off again when you unlock, if it was off before. On by default, Settings → Privacy.

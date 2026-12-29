@@ -32,7 +32,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Phone remote** - with Vision 3.2 on both sides, the phone shows a slim remote while a custom background is on: pick the teleport effect, switch the random effect and vanish or appear right from the phone.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it. The phone app checks for new versions too and downloads them for the Android installer.
 - **Privacy curtain** - one click or a keyboard shortcut blurs or freezes the picture that others see, for example when someone walks into the room, or shows a “Be right back” screen. It can turn on by itself when you leave the frame and off when you come back, when you lock the computer (Windows), and right at start.
-- **Look and color filters** - skin smoothing, brightening in low light and color filters (warm, cool, black and white, sepia, vintage, vivid, cinematic).
+- **Look and color filters** - skin smoothing, brightening in low light and color filters (warm, cool, black and white, sepia, vintage, vivid, cinematic), plus a watermark: the Vision logo or your own image in a corner of the camera.
 - **Profiles** - save backgrounds, effects and image settings as Work, Stream or anything else and switch everything with one click.
 - **Diagnostics** - one button tells you what slows the picture down (Wi-Fi, H.264, the computer, a hot phone) and what to do.
 - **Your own shortcuts** - choose the global shortcuts for teleport and the privacy curtain (Windows and Linux).

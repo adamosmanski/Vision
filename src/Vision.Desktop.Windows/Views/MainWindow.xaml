@@ -453,6 +453,41 @@
                                         Value="{Binding ColorFilterStrength}" AutomationProperties.Name="{loc:T Image.FilterStrength}" />
                                 <Button Content="{loc:T Image.Reset}" Style="{StaticResource SecondaryButton}"
                                         Margin="4,8,4,0" HorizontalAlignment="Left" Command="{Binding ResetLookCommand}" />
+
+                                <TextBlock Text="{loc:T Image.Watermark}" Style="{StaticResource SectionTitle}" />
+                                <CheckBox Content="{loc:T Watermark.Show}" Style="{StaticResource PanelCheckBox}" Margin="4,4,4,0"
+                                          IsChecked="{Binding WatermarkEnabled}" />
+                                <StackPanel IsEnabled="{Binding WatermarkEnabled}">
+                                    <TextBlock Text="{loc:T Watermark.Corner}" Margin="4,8,4,0" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,4"
+                                              ItemsSource="{Binding WatermarkCorners}" SelectedIndex="{Binding WatermarkCornerIndex}"
+                                              AutomationProperties.Name="{loc:T Watermark.Corner}" />
+                                    <DockPanel Margin="4,6,4,0">
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding WatermarkSize, StringFormat={}{0}%}" Width="40" TextAlignment="Right"
+                                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                        <TextBlock Text="{loc:T Watermark.Size}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    </DockPanel>
+                                    <Slider Margin="4,2,4,0" Minimum="5" Maximum="40" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            Value="{Binding WatermarkSize}" AutomationProperties.Name="{loc:T Watermark.Size}" />
+                                    <DockPanel Margin="4,6,4,0">
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding WatermarkOpacity, StringFormat={}{0}%}" Width="40" TextAlignment="Right"
+                                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                        <TextBlock Text="{loc:T Watermark.Opacity}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    </DockPanel>
+                                    <Slider Margin="4,2,4,0" Minimum="10" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            Value="{Binding WatermarkOpacity}" AutomationProperties.Name="{loc:T Watermark.Opacity}" />
+                                    <TextBlock Style="{StaticResource PanelText}" Margin="4,8,4,0" Text="{Binding WatermarkImageText}"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <WrapPanel Margin="0,4,0,0">
+                                        <Button Content="{loc:T Watermark.Choose}" Style="{StaticResource SecondaryButton}"
+                                                Margin="4,4,4,0" Command="{Binding ChooseWatermarkCommand}" />
+                                        <Button Content="{loc:T Watermark.UseVision}" Style="{StaticResource SecondaryButton}"
+                                                Margin="4,4,4,0" Command="{Binding UseVisionWatermarkCommand}"
+                                                IsEnabled="{Binding HasCustomWatermark}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
+                                           Text="{loc:T Watermark.Hint}" />
                             </StackPanel>
                         </ScrollViewer>
                     </DockPanel>

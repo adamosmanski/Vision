@@ -419,4 +419,20 @@
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>不明なアプリ</value></data>
   <data name="Backgrounds.Portrait" xml:space="preserve"><value>ポートレートぼかし（ボケ）</value></data>
   <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>背景はあなたから離れるほどぼけ、明るい点はカメラの写真のような丸い光になります。</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>透かし</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>透かしを表示</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>位置</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>左上</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>右上</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>左下</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>右下</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>サイズ</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>不透明度</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>画像: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision のロゴ</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>自分の画像...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision のロゴ</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>透かしの画像を選択</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>相手にはカメラの隅に表示されます。背景が透明な PNG が最もきれいです。</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>透かしの画像を読み込めませんでした: {0}</value></data>
 </root>

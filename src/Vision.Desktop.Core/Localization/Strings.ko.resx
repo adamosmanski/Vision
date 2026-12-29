@@ -419,4 +419,20 @@
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>알 수 없는 앱</value></data>
   <data name="Backgrounds.Portrait" xml:space="preserve"><value>인물 사진 흐림(보케)</value></data>
   <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>배경은 멀어질수록 더 흐려지고 밝은 점은 카메라 사진처럼 둥근 빛이 됩니다.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>워터마크</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>워터마크 표시</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>위치</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>왼쪽 위</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>오른쪽 위</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>왼쪽 아래</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>오른쪽 아래</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>크기</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>불투명도</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>이미지: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision 로고</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>내 이미지...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision 로고</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>워터마크 이미지 선택</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>다른 사람에게 카메라 모서리에 보입니다. 배경이 투명한 PNG가 가장 잘 어울립니다.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>워터마크 이미지를 불러올 수 없습니다: {0}</value></data>
 </root>

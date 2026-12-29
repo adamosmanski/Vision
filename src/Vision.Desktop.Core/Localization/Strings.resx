@@ -419,4 +419,20 @@ Details are in the log: {1}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Unknown app</value></data>
   <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portrait blur (bokeh)</value></data>
   <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>The background gets softer further away from you and bright spots turn into round lights, like a photo from a camera.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Watermark</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Show a watermark</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Position</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Top left</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Top right</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Bottom left</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Bottom right</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Image: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision logo</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Own image...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision logo</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Choose a watermark image</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Others see it in the corner of your camera. A PNG with a transparent background looks best.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Could not load the watermark image: {0}</value></data>
 </root>

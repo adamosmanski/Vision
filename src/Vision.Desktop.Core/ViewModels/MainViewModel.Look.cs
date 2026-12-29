@@ -57,6 +57,7 @@ public partial class MainViewModel
         _pipeline.Enhancer.LowLight = _settings.LowLight;
         _pipeline.Filter.Kind = (ColorFilterKind)Math.Clamp(_settings.ColorFilter, 0, ColorFilter.All.Length - 1);
         _pipeline.Filter.Strength = _settings.ColorFilterStrength;
+        ApplyWatermarkSettings();
     }
 
     private void OnLookChanged()
@@ -66,5 +67,6 @@ public partial class MainViewModel
         OnPropertyChanged(nameof(ColorFilterIndex));
         OnPropertyChanged(nameof(HasColorFilter));
         OnPropertyChanged(nameof(ColorFilterStrength));
+        OnWatermarkChanged();
     }
 }

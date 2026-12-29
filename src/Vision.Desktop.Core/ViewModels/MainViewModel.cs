@@ -1000,6 +1000,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private void OnLanguageChanged()
     {
         RefreshCameraHistory();
+        OnWatermarkChanged();
         VirtualCameraStatus = _virtualCameraText();
         OnPropertyChanged(nameof(TeleportHint));
         OnPropertyChanged(nameof(GlobalTeleportHotkeyLabel));
@@ -1434,6 +1435,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _gestures.Dispose();
         Backgrounds.Dispose();
         _pipeline.Dispose();
+        DisposeWatermark();
         ResetDecoder();
         _decoded.Dispose();
         _curtain.Dispose();

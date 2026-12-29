@@ -22,4 +22,8 @@
     <InternalsVisibleTo Include="Vision.Desktop.Core.Tests" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\watermark.png" LogicalName="Vision.Watermark.png" />
+  </ItemGroup>
+
 </Project>

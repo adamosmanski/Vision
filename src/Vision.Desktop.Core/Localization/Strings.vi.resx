@@ -419,4 +419,20 @@ Chi tiết có trong nhật ký: {1}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Ứng dụng không xác định</value></data>
   <data name="Backgrounds.Portrait" xml:space="preserve"><value>Làm mờ chân dung (bokeh)</value></data>
   <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Nền càng xa bạn càng mờ và các điểm sáng biến thành đốm sáng tròn, như ảnh chụp từ máy ảnh.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Hình mờ</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Hiện hình mờ</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Vị trí</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Trên bên trái</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Trên bên phải</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Dưới bên trái</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Dưới bên phải</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Kích thước</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Độ mờ</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Ảnh: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logo Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Ảnh của bạn...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Chọn ảnh hình mờ</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Người khác thấy nó ở góc camera của bạn. PNG nền trong suốt trông đẹp nhất.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Không tải được ảnh hình mờ: {0}</value></data>
 </root>

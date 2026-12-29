@@ -32,7 +32,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Pilot w telefonie** - gdy obie strony mają Vision 3.2, a na komputerze jest włączone własne tło, telefon pokazuje wąski pilot: wybierzesz efekt teleportacji, włączysz losowy efekt i znikniesz albo pojawisz się prosto z telefonu.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu. Aplikacja na telefon też sama sprawdza nowe wersje i pobiera je do instalatora Androida.
 - **Kurtyna prywatności** - jednym kliknięciem albo skrótem rozmyjesz lub zamrozisz obraz, który widzą inni, np. gdy ktoś wejdzie do pokoju, albo pokażesz planszę „Zaraz wracam”. Może włączać się sama, gdy wyjdziesz z kadru, i wyłączać, gdy wrócisz, a także po zablokowaniu komputera (Windows) i od razu przy starcie.
-- **Wygląd i filtry kolorów** - wygładzanie skóry, rozjaśnianie przy słabym świetle i filtry kolorów (ciepły, chłodny, czarno-biały, sepia, retro, żywe kolory, filmowy).
+- **Wygląd i filtry kolorów** - wygładzanie skóry, rozjaśnianie przy słabym świetle i filtry kolorów (ciepły, chłodny, czarno-biały, sepia, retro, żywe kolory, filmowy), a do tego znak wodny: logo Vision albo Twój własny obraz w rogu kamery.
 - **Profile** - zapisz tła, efekty i ustawienia obrazu jako Praca, Stream albo cokolwiek innego i przełączaj wszystko jednym kliknięciem.
 - **Diagnostyka** - jeden przycisk powie, co spowalnia obraz (Wi-Fi, H.264, komputer, gorący telefon) i co z tym zrobić.
 - **Własne skróty** - wybierasz globalne skróty do teleportacji i kurtyny prywatności (Windows i Linux).

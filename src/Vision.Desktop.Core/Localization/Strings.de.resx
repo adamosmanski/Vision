@@ -419,4 +419,20 @@ Details stehen im Protokoll: {1}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Unbekannte App</value></data>
   <data name="Backgrounds.Portrait" xml:space="preserve"><value>Porträt-Unschärfe (Bokeh)</value></data>
   <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Der Hintergrund wird mit Abstand zu dir weicher und helle Punkte werden zu runden Lichtern, wie bei einem Kamerafoto.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Wasserzeichen</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Wasserzeichen anzeigen</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Position</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Oben links</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Oben rechts</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Unten links</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Unten rechts</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Größe</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Deckkraft</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Bild: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision-Logo</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Eigenes Bild...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision-Logo</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Bild für das Wasserzeichen wählen</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Andere sehen es in der Ecke deiner Kamera. Ein PNG mit transparentem Hintergrund sieht am besten aus.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Das Bild für das Wasserzeichen konnte nicht geladen werden: {0}</value></data>
 </root>
