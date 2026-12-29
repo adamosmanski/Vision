@@ -72,12 +72,12 @@
   <Delete Files="@(OldVisionCamera)" ContinueOnError="true" />
   <Copy SourceFiles="$(VisionCameraDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Retries="0" ContinueOnError="true" />
   <PropertyGroup>
-    <VisionCameraStale Condition="Exists('$(VisionCameraTarget)') And $([System.IO.File]::GetLastWriteTimeUtc('$(VisionCameraTarget)').Ticks) &lt; $([System.IO.File]::GetLastWriteTimeUtc('$(VisionCameraDll)').Ticks)">true</VisionCameraStale>
+    <VisionCameraStale Condition="Exists('$(VisionCameraTarget)') And $([System.IO.File]::GetLastWriteTime('$(VisionCameraTarget)').Ticks) &lt; $([System.IO.File]::GetLastWriteTime('$(VisionCameraDll)').Ticks)">true</VisionCameraStale>
   </PropertyGroup>
   <Move Condition="'$(VisionCameraStale)' == 'true'" SourceFiles="$(VisionCameraTarget)" DestinationFiles="$(VisionCameraTarget).$([System.DateTime]::UtcNow.Ticks).old" ContinueOnError="true" />
   <Copy Condition="'$(VisionCameraStale)' == 'true'" SourceFiles="$(VisionCameraDll)" DestinationFolder="$(OutDir)" Retries="0" ContinueOnError="true" />
   <Message Importance="high" Condition="'$(VisionCameraStale)' == 'true'" Text="VisionCamera.dll updated. The Windows Camera Frame Server still uses the old copy until it restarts: close apps that use the camera and run 'net stop FrameServer' as administrator (or restart the computer)." />
-  <Warning Condition="Exists('$(VisionCameraTarget)') And $([System.IO.File]::GetLastWriteTimeUtc('$(VisionCameraTarget)').Ticks) &lt; $([System.IO.File]::GetLastWriteTimeUtc('$(VisionCameraDll)').Ticks)" Text="VisionCamera.dll could not be updated in $(OutDir)." />
+  <Warning Condition="Exists('$(VisionCameraTarget)') And $([System.IO.File]::GetLastWriteTime('$(VisionCameraTarget)').Ticks) &lt; $([System.IO.File]::GetLastWriteTime('$(VisionCameraDll)').Ticks)" Text="VisionCamera.dll could not be updated in $(OutDir)." />
 </Target>
 
 <Target Name="PublishVisionCamera" AfterTargets="Publish">
