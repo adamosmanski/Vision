@@ -8,7 +8,7 @@
         MinWidth="860" MinHeight="460"
         Icon="avares://Vision/Assets/appicon.png"
         Background="{DynamicResource WindowBrush}"
-        SystemDecorations="None"
+        WindowDecorations="None"
         WindowStartupLocation="CenterScreen"
         FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter">
 
