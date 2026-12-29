@@ -8,7 +8,7 @@
         MinWidth="860" MinHeight="460"
         Icon="avares://Vision/Assets/appicon.png"
         Background="{DynamicResource WindowBrush}"
-        SystemDecorations="None"
+        WindowDecorations="None"
         WindowStartupLocation="CenterScreen"
         FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter">
 
@@ -852,6 +852,14 @@
                                                       SelectedIndex="{Binding AutoAwayIndex, Mode=TwoWay}"
                                                       AutomationProperties.Name="{loc:T Break.AutoAway}" IsVisible="{Binding AutoAway}" />
                                             <TextBlock Text="{loc:T Break.AutoAwayHint}" Classes="panelText"
+                                                       Foreground="{DynamicResource MutedTextBrush}" />
+                                            <CheckBox Classes="panel" Content="{loc:T Privacy.OnLock}" Margin="4,8,4,0"
+                                                      IsChecked="{Binding CurtainOnLock, Mode=TwoWay}" IsVisible="{Binding SupportsCurtainOnLock}" />
+                                            <TextBlock Text="{loc:T Privacy.OnLockHint}" Classes="panelText"
+                                                       Foreground="{DynamicResource MutedTextBrush}" IsVisible="{Binding SupportsCurtainOnLock}" />
+                                            <CheckBox Classes="panel" Content="{loc:T Privacy.StartOn}" Margin="4,8,4,0"
+                                                      IsChecked="{Binding StartWithCurtain, Mode=TwoWay}" />
+                                            <TextBlock Text="{loc:T Privacy.StartOnHint}" Classes="panelText"
                                                        Foreground="{DynamicResource MutedTextBrush}" />
                                         </StackPanel>
 

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 i/s ne fonctionne que sur les téléphones compatibles et sollicite davantage le téléphone.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Assombrir l’écran</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision continue d’envoyer la vidéo. Touchez pour réveiller l’écran.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>Dans Teams, Zoom ou le navigateur, choisissez la caméra Vision – sous Windows, elle s’appelle « DirectShow Softcam ».</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Dans Teams, Zoom ou le navigateur, choisissez la caméra Vision – sous Windows, elle s’appelle « Vision Virtual Camera ».</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>Câble USB</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Activez les options pour les développeurs : dans Paramètres → À propos du téléphone, touchez 7 fois « Numéro de build ».
 2. Dans les options pour les développeurs, activez « Débogage USB ».

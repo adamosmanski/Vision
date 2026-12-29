@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps 只適用於支援的手機，且會增加手機負擔。</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>關閉螢幕亮度</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision 仍在傳送影像。點一下即可喚醒螢幕。</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>在 Teams、Zoom 或瀏覽器中選擇 Vision 攝影機 – 在 Windows 上名稱為「DirectShow Softcam」。</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>在 Teams、Zoom 或瀏覽器中選擇 Vision 攝影機 – 在 Windows 上名稱為「Vision Virtual Camera」。</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>USB 傳輸線</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. 開啟開發人員選項：在 設定 → 關於手機 中點選「版本號碼」7 次。
 2. 在開發人員選項中開啟「USB 偵錯」。

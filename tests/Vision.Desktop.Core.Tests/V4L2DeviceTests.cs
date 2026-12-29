@@ -90,6 +90,7 @@ public class V4L2DeviceTests : IDisposable
     [Fact]
     public void Locator_RecognizesVirtualCardLabels()
     {
+        Assert.True(V4L2DeviceLocator.IsVirtualCardLabel("Vision Virtual Camera"));
         Assert.True(V4L2DeviceLocator.IsVirtualCardLabel("Vision"));
         Assert.True(V4L2DeviceLocator.IsVirtualCardLabel("vision"));
         Assert.True(V4L2DeviceLocator.IsVirtualCardLabel("v4l2loopback"));

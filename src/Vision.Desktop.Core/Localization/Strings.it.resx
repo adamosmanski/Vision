@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Processore (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Fotocamera virtuale pronta</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Fotocamera virtuale in uso</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Fotocamera virtuale mancante (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Fotocamera virtuale mancante (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Fotocamera virtuale: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam non è riuscito a creare la fotocamera. È già usata da un'altra app?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Impossibile avviare Vision Virtual Camera. Reinstalla Vision per registrare di nuovo la videocamera.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>In attesa del telefono</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>In attesa del telefono (porta {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Connesso a {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>la fotocamera non fornisce un'immagine a colori</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>impossibile avviare la fotocamera ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>nessun accesso alla fotocamera – controlla Impostazioni → Privacy → Fotocamera</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>un'altra app (ad es. Teams) sta usando la fotocamera – disattivala lì e scegli la fotocamera “DirectShow Softcam” in quell'app</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>un'altra app (ad es. Teams) sta usando la fotocamera – disattivala lì e scegli la fotocamera “Vision Virtual Camera” in quell'app</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>la fotocamera è stata scollegata</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · elaborazione {2:F0} ms · sfondo {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefono (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Offrimi un caffè</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision è gratuito. Se ti è utile, puoi sostenere il progetto.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Fotocamera virtuale</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>In Teams, Zoom o Discord scegli la fotocamera “DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>In Teams, Zoom o Discord scegli la fotocamera “Vision Virtual Camera”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Avvia prima Vision, poi l'app per le chiamate.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Fotocamera del computer</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Una fotocamera può essere usata da una sola app alla volta – non sceglierla anche in Teams.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Non cercare aggiornamenti</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Aggiornamenti</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Controlla ora</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Telecamera virtuale assente — carica v4l2loopback con card_label="Vision" (vedi README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Telecamera virtuale assente — carica v4l2loopback con card_label="Vision Virtual Camera" (vedi README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Avvia con il sistema</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>In Teams, Zoom, Discord o OBS, scegli la telecamera virtuale “Vision” (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>In Teams, Zoom, Discord o OBS, scegli la telecamera virtuale “Vision Virtual Camera” (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Nessuna immagine? Verifica che il tuo utente sia nel gruppo video e che un’altra app non stia usando la telecamera.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Attiva con gesto della mano (tieni ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Segno di pace (✌️)</value></data>
@@ -402,4 +402,19 @@ I dettagli sono nel log: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Trasferimento e aiuto</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Esporta, importa e guida introduttiva</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Preparazione dello sfondo...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Avvia con la tenda attiva</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Non viene mostrato nulla finché non disattivi tu la tenda.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Attiva la tenda quando il computer è bloccato</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Allo sblocco la tenda si disattiva, se prima era disattivata.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision non è in esecuzione</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Avvia Vision su questo computer per mostrare la videocamera.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Fotocamera virtuale in uso: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Avvisami quando un'app inizia a usare la fotocamera</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} ha iniziato a usare la fotocamera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Un'app ha iniziato a usare la fotocamera</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Uso recente della fotocamera</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Nessuna app ha usato la fotocamera dall'avvio di Vision.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – dalle {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>App sconosciuta</value></data>
 </root>

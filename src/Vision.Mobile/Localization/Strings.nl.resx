@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps werkt alleen op telefoons die het ondersteunen en belast de telefoon meer.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Scherm donker maken</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision verstuurt nog steeds video. Tik om het scherm te wekken.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>Kies in Teams, Zoom of je browser de camera van Vision – op Windows heet die “DirectShow Softcam”.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Kies in Teams, Zoom of je browser de camera van Vision – op Windows heet die “Vision Virtual Camera”.</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>USB-kabel</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Zet de ontwikkelaarsopties aan: tik in Instellingen → Over de telefoon 7 keer op “Buildnummer”.
 2. Zet in de ontwikkelaarsopties “USB-foutopsporing” aan.

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>プロセッサ (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>仮想カメラ準備完了</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>仮想カメラ使用中</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>仮想カメラが見つかりません (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>仮想カメラが見つかりません (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>仮想カメラ: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam がカメラを作成できませんでした。別のアプリが使用中ではありませんか?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera を開始できませんでした。カメラを再登録するには Vision を再インストールしてください。</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>スマートフォンを待機中</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>スマートフォンを待機中 (ポート {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>{0} に接続しました</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>カメラがカラー映像を提供していません</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>カメラを起動できませんでした ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>カメラへのアクセスがありません – 設定 → プライバシー → カメラ を確認してください</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>別のアプリ (Teams など) がカメラを使用中です – そちらでオフにし、そのアプリでは「DirectShow Softcam」カメラを選択してください</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>別のアプリ (Teams など) がカメラを使用中です – そちらでオフにし、そのアプリでは「Vision Virtual Camera」カメラを選択してください</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>カメラが切断されました</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · 処理 {2:F0} ms · 背景 {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>スマートフォン (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ コーヒーをおごる</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision は無料です。役に立ったら、プロジェクトを応援してください。</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>仮想カメラ</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams、Zoom、Discord で「DirectShow Softcam」カメラを選択してください。</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams、Zoom、Discord で「Vision Virtual Camera」カメラを選択してください。</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>先に Vision を起動し、その後で通話アプリを起動してください。</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>コンピューターのカメラ</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>カメラは一度に 1 つのアプリしか使用できません – Teams では選択しないでください。</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>更新を確認しない</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>更新</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>今すぐ確認</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>仮想カメラが見つかりません — card_label="Vision" で v4l2loopback を読み込んでください（README 参照）</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>仮想カメラが見つかりません — card_label="Vision Virtual Camera" で v4l2loopback を読み込んでください（README 参照）</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>システムとともに起動</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams、Zoom、Discord、OBS で「Vision」仮想カメラ（v4l2loopback）を選択してください。</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams、Zoom、Discord、OBS で「Vision Virtual Camera」仮想カメラ（v4l2loopback）を選択してください。</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>映像が出ない場合は、ユーザーが video グループに属し、他のアプリがカメラを使用していないか確認してください。</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>ハンドジェスチャーで発動（約0.5秒保持）</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>ピースサイン (✌️)</value></data>
@@ -402,4 +402,19 @@
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>移行とヘルプ</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>エクスポート、インポート、はじめにガイド</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>背景を準備しています...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>カーテンをオンにして起動</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>自分でカーテンをオフにするまで何も表示されません。</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>PC のロック時にカーテンをオン</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>ロック解除時、元々オフだった場合はカーテンが自動でオフになります。</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision が起動していません</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>カメラを表示するには、このコンピューターで Vision を起動してください。</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>仮想カメラを使用中: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>アプリがカメラの使用を始めたら通知する</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} がカメラの使用を開始しました</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>アプリがカメラの使用を開始しました</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>最近のカメラ使用</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Vision の起動以降、カメラを使用したアプリはありません。</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} から</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}～{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>不明なアプリ</value></data>
 </root>

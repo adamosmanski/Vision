@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps केवल उन फ़ोन पर काम करता है जो इसे सपोर्ट करते हैं और फ़ोन पर ज़्यादा भार डालता है.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>स्क्रीन अंधेरी करें</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision अब भी वीडियो भेज रहा है। स्क्रीन जगाने के लिए टैप करें.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>Teams, Zoom या ब्राउज़र में Vision कैमरा चुनें – Windows पर इसका नाम “DirectShow Softcam” है.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Teams, Zoom या ब्राउज़र में Vision कैमरा चुनें – Windows पर इसका नाम “Vision Virtual Camera” है.</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>USB केबल</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. डेवलपर विकल्प चालू करें: सेटिंग्स → फ़ोन के बारे में में “बिल्ड नंबर” पर 7 बार टैप करें।
 2. डेवलपर विकल्पों में “USB डीबगिंग” चालू करें।

@@ -6,7 +6,6 @@ Vision korzysta z poniższych bibliotek i modeli. Każdy z nich podlega własnej
 
 | Komponent | Zastosowanie | Licencja | Źródło |
 |---|---|---|---|
-| Softcam | kamera wirtualna (filtr DirectShow) | MIT | https://github.com/tshino/softcam |
 | Robust Video Matting (model `rvm_mobilenetv3_fp32.onnx`) | wycinanie osoby z tła | GPL-3.0 | https://github.com/PeterL1n/RobustVideoMatting |
 | MediaPipe Hands ONNX (`palm_detection_full_inf_post_192x192.onnx`, `hand_landmark_sparse_Nx3x224x224.onnx`) | rozpoznawanie gestów dłoni | Apache-2.0 | https://github.com/PINTO0309/hand-gesture-recognition-using-onnx |
 | ONNX Runtime (DirectML) | uruchamianie modeli AI | MIT | https://github.com/microsoft/onnxruntime |
@@ -53,6 +52,5 @@ OBS Virtual Camera (OBS Studio, GPL-2.0, https://obsproject.com) jest instalowan
 ## Uwagi
 
 - `adb` nie jest przechowywany w repozytorium. Skrypty `scripts/windows/get-adb.ps1` i `scripts/linux/build-appimage.sh` pobierają Android SDK Platform-Tools od Google; plik `NOTICE.txt` z tej paczki jest dołączany obok `adb`.
-- Softcam zawiera bibliotekę DirectShow Base Classes z Microsoft Windows Samples (licencja MIT).
 - Model Robust Video Matting jest udostępniany na licencji GPL-3.0; z tego powodu cały projekt Vision jest udostępniany na tej samej licencji.
 - Ikony Material Design Icons są używane jako wbudowane ścieżki wektorowe w `src/Vision.Desktop.Avalonia/Themes/Icons.axaml`.

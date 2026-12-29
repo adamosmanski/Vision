@@ -1,5 +1,8 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Vision.Camera.Windows/Vision.Camera.Windows.vcxproj" Id="5b2e7c41-8d3f-4a69-b1e0-6c9d2f4a8e13">
+      <Platform Solution="*|Any CPU" Project="x64" />
+    </Project>
     <Project Path="src/Vision.Desktop.Windows/Vision.Desktop.Windows.csproj" />
     <Project Path="src/Vision.Desktop.Core/Vision.Desktop.Core.csproj" />
     <Project Path="src/Vision.Desktop.Avalonia/Vision.Desktop.Avalonia.csproj" />

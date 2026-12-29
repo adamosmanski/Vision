@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps funktioniert nur auf Telefonen, die es unterstützen, und belastet das Telefon stärker.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Bildschirm abdunkeln</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision sendet weiterhin Video. Tippen Sie, um den Bildschirm zu wecken.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>Wählen Sie in Teams, Zoom oder im Browser die Vision-Kamera – unter Windows heißt sie „DirectShow Softcam“.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Wählen Sie in Teams, Zoom oder im Browser die Vision-Kamera – unter Windows heißt sie „Vision Virtual Camera“.</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>USB-Kabel</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Entwickleroptionen aktivieren: Tippen Sie unter Einstellungen → Über das Telefon 7-mal auf „Build-Nummer“.
 2. Aktivieren Sie in den Entwickleroptionen „USB-Debugging“.

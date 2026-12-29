@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps 仅适用于支持该功能的手机，且会增加手机负担。</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>熄灭屏幕</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision 仍在发送视频。轻触以唤醒屏幕。</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>在 Teams、Zoom 或浏览器中选择 Vision 摄像头，在 Windows 上它的名称是“DirectShow Softcam”。</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>在 Teams、Zoom 或浏览器中选择 Vision 摄像头，在 Windows 上它的名称是“Vision Virtual Camera”。</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>USB 数据线</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. 开启开发者选项：在“设置 → 关于手机”中点按“版本号”7 次。
 2. 在开发者选项中开启“USB 调试”。

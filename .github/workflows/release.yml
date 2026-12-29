@@ -87,6 +87,9 @@ jobs:
           path: third_party/ffmpeg
       - name: Download adb
         run: powershell -ExecutionPolicy Bypass -File scripts\windows\get-adb.ps1
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build Vision Camera
+        run: msbuild src/Vision.Camera.Windows/Vision.Camera.Windows.vcxproj /p:Configuration=Release /p:Platform=x64 /m
       - name: Publish
         run: dotnet publish src/Vision.Desktop.Windows -c Release -r win-x64 --self-contained true -o artifacts/pc
       - name: Build the installer

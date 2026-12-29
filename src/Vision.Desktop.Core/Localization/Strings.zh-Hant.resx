@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>處理器 (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>虛擬攝影機已就緒</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>虛擬攝影機使用中</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>缺少虛擬攝影機 (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>缺少虛擬攝影機 (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>虛擬攝影機：{0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam 無法建立攝影機。是否有其他應用程式正在使用？</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>無法啟動 Vision Virtual Camera。請重新安裝 Vision 以重新註冊攝影機。</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>正在等待手機</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>正在等待手機（連接埠 {0}）</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>已連線到 {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>攝影機未提供彩色影像</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>無法啟動攝影機 ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>沒有攝影機存取權 – 請檢查 設定 → 隱私權 → 相機</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>其他應用程式（例如 Teams）正在使用攝影機 – 請在該應用程式中關閉它，並選擇「DirectShow Softcam」攝影機</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>其他應用程式（例如 Teams）正在使用攝影機 – 請在該應用程式中關閉它，並選擇「Vision Virtual Camera」攝影機</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>攝影機已中斷連線</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · 處理 {2:F0} ms · 背景 {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>手機 (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ 請我喝杯咖啡</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision 是免費的。如果覺得有用，歡迎支持這個專案。</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>虛擬攝影機</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中選擇「DirectShow Softcam」攝影機。</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中選擇「Vision Virtual Camera」攝影機。</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>請先啟動 Vision，再啟動通話應用程式。</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>電腦攝影機</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>同一時間只能有一個應用程式使用攝影機 – 不要在 Teams 中也選擇它。</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>不要檢查更新</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>更新</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>立即檢查</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>缺少虛擬攝影機 — 請以 card_label="Vision" 載入 v4l2loopback（見 README）</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>缺少虛擬攝影機 — 請以 card_label="Vision Virtual Camera" 載入 v4l2loopback（見 README）</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>隨系統啟動</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中選擇「Vision」虛擬攝影機 (v4l2loopback)。</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中選擇「Vision Virtual Camera」虛擬攝影機 (v4l2loopback)。</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>沒有畫面？請確認你的使用者在 video 群組中，且沒有其他應用程式正在使用攝影機。</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>以手勢觸發（維持約 0.5 秒）</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>和平手勢 (✌️)</value></data>
@@ -402,4 +402,19 @@
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>移轉和說明</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>匯出、匯入和入門精靈</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>正在準備背景...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>啟動時開啟隱私簾</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>在你自己關閉隱私簾之前不會顯示任何畫面。</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>鎖定電腦時開啟隱私簾</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>解除鎖定後，如果隱私簾原本是關閉的，就會自動關閉。</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision 未執行</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>在這台電腦上啟動 Vision 即可顯示攝影機畫面。</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>虛擬攝影機使用中：{0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>有應用程式開始使用攝影機時通知我</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} 開始使用攝影機</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>有應用程式開始使用攝影機</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>最近的攝影機使用</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>自 Vision 啟動以來，沒有應用程式使用過攝影機。</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – 自 {1} 起</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>不明的應用程式</value></data>
 </root>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps yalnızca destekleyen telefonlarda çalışır ve telefonu daha çok yorar.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Ekranı karart</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision görüntü göndermeye devam ediyor. Ekranı uyandırmak için dokunun.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>Teams, Zoom veya tarayıcıda Vision kamerasını seçin – Windows’ta adı “DirectShow Softcam”.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Teams, Zoom veya tarayıcıda Vision kamerasını seçin – Windows’ta adı “Vision Virtual Camera”.</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>USB kablosu</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Geliştirici seçeneklerini açın: Ayarlar → Telefon hakkında bölümünde “Yapım numarası”na 7 kez dokunun.
 2. Geliştirici seçeneklerinde “USB hata ayıklama”yı açın.

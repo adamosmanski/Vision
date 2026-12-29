@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Prosesor (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Kamera virtual siap</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Kamera virtual sedang dipakai</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Kamera virtual tidak ada (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Kamera virtual tidak ada (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Kamera virtual: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam tidak dapat membuat kamera. Apakah aplikasi lain sudah memakainya?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera tidak dapat dimulai. Instal ulang Vision untuk mendaftarkan kamera lagi.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Menunggu ponsel</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Menunggu ponsel (port {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Terhubung ke {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>kamera tidak memberikan gambar berwarna</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>tidak dapat memulai kamera ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>tidak ada akses ke kamera – periksa Pengaturan → Privasi → Kamera</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>aplikasi lain (mis. Teams) sedang memakai kamera – matikan di sana dan pilih kamera “DirectShow Softcam” di aplikasi itu</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>aplikasi lain (mis. Teams) sedang memakai kamera – matikan di sana dan pilih kamera “Vision Virtual Camera” di aplikasi itu</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>kamera terputus</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · pemrosesan {2:F0} ms · latar {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Ponsel (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Traktir saya kopi</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision gratis. Jika bermanfaat, Anda bisa mendukung proyek ini.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Kamera virtual</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Di Teams, Zoom, atau Discord, pilih kamera “DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Di Teams, Zoom, atau Discord, pilih kamera “Vision Virtual Camera”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Jalankan Vision dulu, lalu aplikasi panggilan.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Kamera komputer</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Hanya satu aplikasi yang bisa memakai kamera pada satu waktu – jangan pilih juga di Teams.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Jangan periksa pembaruan</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Pembaruan</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Periksa sekarang</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Kamera virtual tidak ada — muat v4l2loopback dengan card_label="Vision" (lihat README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Kamera virtual tidak ada — muat v4l2loopback dengan card_label="Vision Virtual Camera" (lihat README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Mulai bersama sistem</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Di Teams, Zoom, Discord, atau OBS, pilih kamera virtual “Vision” (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Di Teams, Zoom, Discord, atau OBS, pilih kamera virtual “Vision Virtual Camera” (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Tidak ada gambar? Pastikan pengguna Anda ada di grup video dan aplikasi lain tidak memakai kamera.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Picu dengan gerakan tangan (tahan ~0,5 dtk)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Tanda damai (✌️)</value></data>
@@ -402,4 +402,19 @@ Detailnya ada di log: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Pindah dan bantuan</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Ekspor, impor, dan panduan memulai</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Menyiapkan latar belakang...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Mulai dengan tirai aktif</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Tidak ada yang ditampilkan sampai Anda mematikan tirai sendiri.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Aktifkan tirai saat komputer dikunci</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Saat dibuka, tirai mati lagi jika sebelumnya mati.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision tidak berjalan</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Jalankan Vision di komputer ini untuk menampilkan kamera Anda.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Kamera virtual sedang dipakai: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Beri tahu saat aplikasi mulai memakai kamera</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} mulai memakai kamera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Sebuah aplikasi mulai memakai kamera</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Pemakaian kamera terbaru</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Belum ada aplikasi yang memakai kamera sejak Vision dimulai.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – sejak {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Aplikasi tidak dikenal</value></data>
 </root>

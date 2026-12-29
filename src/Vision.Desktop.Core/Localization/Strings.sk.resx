@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Virtuálna kamera je pripravená</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Virtuálna kamera sa používa</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Chýba virtuálna kamera (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Chýba virtuálna kamera (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Virtuálna kamera: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nedokázal vytvoriť kameru. Nepoužíva ju už iná aplikácia?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera sa nepodarilo spustiť. Preinštaluj Vision, aby sa kamera znova zaregistrovala.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Čaká sa na telefón</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Čaká sa na telefón (port {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Pripojené k {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>kamera neposkytuje farebný obraz</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>kameru sa nepodarilo spustiť ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>chýba prístup ku kamere – skontroluj Nastavenia → Ochrana súkromia → Kamera</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>kameru používa iná aplikácia (napr. Teams) – vypni ju tam a v tej aplikácii vyber kameru „DirectShow Softcam“</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>kameru používa iná aplikácia (napr. Teams) – vypni ju tam a v tej aplikácii vyber kameru „Vision Virtual Camera“</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>kamera bola odpojená</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · spracovanie {2:F0} ms · pozadie {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefón (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Kúp mi kávu</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision je zadarmo. Ak ti pomáha, môžeš projekt podporiť.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Virtuálna kamera</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>V Teams, Zoome alebo Discorde vyber kameru „DirectShow Softcam“.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>V Teams, Zoome alebo Discorde vyber kameru „Vision Virtual Camera“.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Najprv spusti Vision, potom aplikáciu na hovory.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Kamera počítača</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Kameru môže naraz používať iba jedna aplikácia – nevyberaj ju aj v Teams.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Nekontrolovať aktualizácie</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Aktualizácie</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Skontrolovať teraz</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Chýba virtuálna kamera — načítaj v4l2loopback s card_label="Vision" (pozri README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Chýba virtuálna kamera — načítaj v4l2loopback s card_label="Vision Virtual Camera" (pozri README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Spúšťať so systémom</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>V Teams, Zoome, Discorde alebo OBS vyber virtuálnu kameru „Vision“ (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>V Teams, Zoome, Discorde alebo OBS vyber virtuálnu kameru „Vision Virtual Camera“ (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Žiadny obraz? Skontroluj, či je tvoj používateľ v skupine video a či kameru nepoužíva iná aplikácia.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Spustiť gestom ruky (podržať ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Znak mieru (✌️)</value></data>
@@ -402,4 +402,19 @@ Podrobnosti sú v protokole: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Prenos a pomoc</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, import a sprievodca začiatkom</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Pripravujem pozadie...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Spúšťať so zapnutou clonou</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nič sa nezobrazí, kým clonu sám nevypneš.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Zapnúť clonu pri zamknutí počítača</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Po odomknutí sa clona vypne, ak bola predtým vypnutá.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision nie je spustený</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Spusti Vision na tomto počítači, aby sa zobrazil obraz z kamery.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtuálna kamera sa používa: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Upozorniť, keď aplikácia začne používať kameru</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} začal používať kameru</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Aplikácia začala používať kameru</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Nedávne použitie kamery</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Od spustenia Vision žiadna aplikácia kameru nepoužila.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – od {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Neznáma aplikácia</value></data>
 </root>

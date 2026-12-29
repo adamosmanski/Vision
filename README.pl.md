@@ -1,4 +1,4 @@
-# Vision
+﻿# Vision
 [![Downloads](https://img.shields.io/github/downloads/adamosmanski/Vision/total)](https://github.com/adamosmanski/Vision/releases)
 [![Release](https://img.shields.io/github/v/release/adamosmanski/Vision)](https://github.com/adamosmanski/Vision/releases)
 [![Build](https://github.com/adamosmanski/Vision/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/adamosmanski/Vision/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows, Linuksem lub Makiem (Linux i macOS eksperymentalnie), z własnym tłem i 20 efektami teleportacji.
 
-Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („DirectShow Softcam” na Windows, kamera „Vision” z `v4l2loopback` na Linuksie, „OBS Virtual Camera” na macOS) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
+Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („Vision Virtual Camera” na Windows, kamera „Vision Virtual Camera” z `v4l2loopback` na Linuksie, „OBS Virtual Camera” na macOS) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
 
 ## Funkcje
 
@@ -24,14 +24,14 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Stream Deck i lokalne API** - teleport, zmiana efektu, tła albo kurtyny prywatności ze Stream Decka lub dowolnego narzędzia na komputerze (zobacz [Stream Deck i lokalne API](#stream-deck-i-lokalne-api)).
 - **Łatwy start i przeprowadzka** - krótki przewodnik przy pierwszym uruchomieniu (język, telefon, test obrazu) i jeden plik do przeniesienia ustawień i teł na inny komputer.
 - **Stan telefonu** - poziom baterii i temperatura telefonu widoczne na komputerze.
-- **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow (Windows) albo `v4l2loopback` (Linux). Na Windows aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa; na Linuksie status pokazuje, czy urządzenie kamery wirtualnej jest gotowe, brakuje go albo wystąpił błąd.
+- **Kamera wirtualna** - obraz jest dostępny jako **Vision Virtual Camera**, własna kamera Vision: na Windows w aplikacjach korzystających z kamer DirectShow (OBS, Zoom, Discord), na Windows 11 także w aplikacjach Media Foundation (nowy Teams, Aparat, przeglądarki), a na Linuksie przez `v4l2loopback`. Na Windows aplikacja pokazuje, która aplikacja jej używa (np. OBS Studio), może powiadomić, gdy jakaś aplikacja zacznie jej używać, i pokazuje ostatnie użycie; jasność, kontrast, balans bieli, zoom i przesunięcie ustawione w innych aplikacjach zmieniają te same suwaki w Vision. Gdy Vision jest zamknięty, kamera pokazuje „Vision nie jest uruchomiony” zamiast czarnego obrazu; na Linuksie status pokazuje, czy urządzenie kamery wirtualnej jest gotowe, brakuje go albo wystąpił błąd.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła. Wycinanie osoby działa na karcie graficznej (DirectML na Windows, opcjonalnie CUDA na Linuksie) albo na procesorze.
 - **Tylko Ty na streamie** - tło „Kolor jednolity” zostawia w obrazie tylko Ciebie, gotowego do filtra Chroma Key w OBS. Na Windows wyjście Spout2 wysyła Cię z naprawdę przezroczystym tłem (zobacz [Vision w OBS](#vision-w-obs)).
 - **Teleportacja** - znikanie i pojawianie się z jednym z 20 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Pilot w telefonie** - gdy obie strony mają Vision 3.2, a na komputerze jest włączone własne tło, telefon pokazuje wąski pilot: wybierzesz efekt teleportacji, włączysz losowy efekt i znikniesz albo pojawisz się prosto z telefonu.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu. Aplikacja na telefon też sama sprawdza nowe wersje i pobiera je do instalatora Androida.
-- **Kurtyna prywatności** - jednym kliknięciem albo skrótem rozmyjesz lub zamrozisz obraz, który widzą inni, np. gdy ktoś wejdzie do pokoju, albo pokażesz planszę „Zaraz wracam”. Może włączać się sama, gdy wyjdziesz z kadru, i wyłączać, gdy wrócisz.
+- **Kurtyna prywatności** - jednym kliknięciem albo skrótem rozmyjesz lub zamrozisz obraz, który widzą inni, np. gdy ktoś wejdzie do pokoju, albo pokażesz planszę „Zaraz wracam”. Może włączać się sama, gdy wyjdziesz z kadru, i wyłączać, gdy wrócisz, a także po zablokowaniu komputera (Windows) i od razu przy starcie.
 - **Wygląd i filtry kolorów** - wygładzanie skóry, rozjaśnianie przy słabym świetle i filtry kolorów (ciepły, chłodny, czarno-biały, sepia, retro, żywe kolory, filmowy).
 - **Profile** - zapisz tła, efekty i ustawienia obrazu jako Praca, Stream albo cokolwiek innego i przełączaj wszystko jednym kliknięciem.
 - **Diagnostyka** - jeden przycisk powie, co spowalnia obraz (Wi-Fi, H.264, komputer, gorący telefon) i co z tym zrobić.
@@ -134,7 +134,7 @@ Vision 3.1 na telefonie działa tylko z Vision 3.1 lub nowszym na komputerze (i 
 3. Dla telefonu: uruchom **Vision** na telefonie i dotknij **Połącz z komputerem**. Przy pierwszym połączeniu zezwól na dostęp do aparatu.
    - **Za pierwszym razem** sparuj telefon: na komputerze otwórz panel **Telefon** (ikona telefonu po lewej) i kliknij **Sparuj nowy telefon**. Na telefonie zeskanuj kod QR albo wybierz komputer z listy i wpisz PIN. Od tej pory telefon łączy się z tym komputerem sam.
    - **Przez USB**: raz włącz debugowanie USB (aplikacja na telefonie pokazuje jak w *Ustawienia → Kabel USB*), podłącz kabel i zezwól na debugowanie na telefonie. Vision połączy się sam.
-4. W Teams, Zoomie, Discordzie lub innej aplikacji wybierz kamerę **DirectShow Softcam** (Windows), **Vision** (Linux) albo **OBS Virtual Camera** (macOS).
+4. W Teams, Zoomie, Discordzie lub innej aplikacji wybierz kamerę **Vision Virtual Camera** (Windows i Linux) albo **OBS Virtual Camera** (macOS).
 
 Po stronie komputera:
 
@@ -157,7 +157,7 @@ Vision zapamiętuje ustawienia, rozmiar i położenie okna oraz ostatnio otwarty
 Żeby pojawić się na tle gry albo sceny bez swojego pokoju:
 
 1. W Vision otwórz **Tło** i wybierz **Kolor jednolity**. Wybierz kolor, którego nie ma na Twoim ubraniu (domyślnie zielony).
-2. W OBS dodaj źródło **Urządzenie przechwytywania wideo** z kamerą Vision (**DirectShow Softcam** na Windows, **Vision** na Linuksie).
+2. W OBS dodaj źródło **Urządzenie przechwytywania wideo** z kamerą Vision (**Vision Virtual Camera**).
 3. Kliknij źródło prawym przyciskiem → **Filtry** → dodaj **Chroma Key** z tym samym kolorem (*Typ koloru klucza*: zielony, niebieski albo magenta). Jeśli zostaje cienka obwódka, popraw *Podobieństwo*.
 
 **Spout2 (Windows) – przezroczyste tło bez filtra:**
@@ -199,8 +199,8 @@ Czym różni się od Windows:
 
 - **Interfejs**: Avalonia 11 (`src/Vision.Desktop.Avalonia`) zamiast WPF; własny pasek tytułu zamiast `WindowChrome`; dołączona czcionka Inter z Noto Color Emoji jako zapasową oraz wektorowe ikony SVG zamiast Segoe Fluent Icons/MDL2 i Segoe UI Emoji; okno wyboru plików Avalonii (`StorageProvider`) zamiast `OpenFileDialog`. Działa na X11 oraz na pulpitach Wayland przez XWayland.
 - **Wspólny rdzeń**: `src/Vision.Desktop.Core` (`net10.0`) zawiera odbiór i wykrywanie, potok klatek JPEG/ORB, tła, wszystkie 20 efektów teleportacji, gesty dłoni, wycinanie osoby, lokalizację, ustawienia i wspólny model widoku. Projekt WPF (`src/Vision.Desktop.Windows`) buduje aplikację na Windows z DirectShow i DirectML.
-- **Kamera wirtualna**: urządzenie `v4l2loopback` `/dev/videoN` z `card_label="Vision"`, do którego obraz trafia jako YUYV (1280x720 albo 1920x1080, 30 albo 60 kl./s, zgodnie z Ustawieniami) z klatek BGR24 przez V4L2 `S_FMT` + `write(2)`. Brak urządzenia albo urządzenie, które nie jest loopbackiem lub ma złe uprawnienia, jest wyraźnie zgłaszane w pigułce statusu w prawym górnym rogu. `VISION_V4L2_DEVICE=/dev/videoN` zastępuje automatyczne wyszukiwanie. Wskaźnik użycia kamery z Windows (`scIsConnected`) na Linuksie nie występuje, bo `v4l2loopback` nie podaje wiarygodnej liczby odbiorców.
-- **Kamery lokalne**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` z listą urządzeń z `/sys/class/video4linux`, z pominięciem wirtualnego urządzenia „Vision”, węzłów Softcama i węzłów metadanych (`index != 0`). OpenCV zwraca BGR24, które potok przyjmuje przez `FramePipeline.SubmitBgr`.
+- **Kamera wirtualna**: urządzenie `v4l2loopback` `/dev/videoN` z `card_label="Vision Virtual Camera"`, do którego obraz trafia jako YUYV (1280x720 albo 1920x1080, 30 albo 60 kl./s, zgodnie z Ustawieniami) z klatek BGR24 przez V4L2 `S_FMT` + `write(2)`. Brak urządzenia albo urządzenie, które nie jest loopbackiem lub ma złe uprawnienia, jest wyraźnie zgłaszane w pigułce statusu w prawym górnym rogu. `VISION_V4L2_DEVICE=/dev/videoN` zastępuje automatyczne wyszukiwanie. Wskaźnik użycia kamery z Windows (`vcIsConnected`) na Linuksie nie występuje, bo `v4l2loopback` nie podaje wiarygodnej liczby odbiorców.
+- **Kamery lokalne**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` z listą urządzeń z `/sys/class/video4linux`, z pominięciem wirtualnego urządzenia „Vision Virtual Camera” (oraz starszych „Vision” i Softcama) i węzłów metadanych (`index != 0`). OpenCV zwraca BGR24, które potok przyjmuje przez `FramePipeline.SubmitBgr`.
 - **Wycinanie osoby GPU/CPU**: domyślny pakiet na Linuksa to ONNX Runtime na procesor. Ustawienie **Karta graficzna** próbuje użyć CUDA (build z `Microsoft.ML.OnnxRuntime.Gpu` przez `-p:UseOnnxCuda=true`) i przechodzi na procesor, gdy CUDA jest niedostępna; pasek stanu pokazuje aktywnego dostawcę (`CUDA` albo `CPU`, na Windows `DirectML`).
 - **Uruchamianie z systemem**: zapisuje `~/.config/autostart/vision.desktop` (XDG autostart) z `Exec` wskazującym na uruchomioną aplikację, zamiast klucza rejestru Windows `HKCU\...\Run`.
 - **Ustawienia i tła**: `~/.config/Vision/settings.json` i `~/.config/Vision/Backgrounds` (przez `SpecialFolder.ApplicationData`).
@@ -291,7 +291,7 @@ Albo wykonaj kroki ręcznie (przykład dla Ubuntu/Debiana):
 
 ```bash
 sudo apt install v4l2loopback-dkms v4l2loopback-utils v4l-utils
-echo 'options v4l2loopback video_nr=10 card_label="Vision" exclusive_caps=0' | \
+echo 'options v4l2loopback video_nr=10 card_label="Vision Virtual Camera" exclusive_caps=0' | \
   sudo tee /etc/modprobe.d/vision-v4l2loopback.conf
 sudo modprobe v4l2loopback
 v4l2-ctl --list-devices
@@ -300,7 +300,7 @@ v4l2-ctl --list-devices
 Żeby załadować moduł tylko do następnego restartu, bez pliku konfiguracyjnego:
 
 ```bash
-sudo modprobe v4l2loopback video_nr=10 card_label="Vision" exclusive_caps=0
+sudo modprobe v4l2loopback video_nr=10 card_label="Vision Virtual Camera" exclusive_caps=0
 ```
 
 **Secure Boot**: moduł `v4l2loopback` zbudowany przez DKMS musi być podpisany, żeby jądro go załadowało. Na Ubuntu/Mincie zarejestruj klucz MOK, gdy poprosi o to `v4l2loopback-dkms` (albo uruchom `sudo update-secureboot-policy --enroll-key` / `sudo mokutil --import /var/lib/shim-signed/mok/MOK.der`, potem zrestartuj komputer i potwierdź w niebieskim menedżerze MOK). Sprawdź załadowanie przez `lsmod | grep v4l2loopback` i `modinfo v4l2loopback | grep -E 'signer|vermagic'`. Jeśli `modprobe` kończy się błędem „Key was rejected by service”, moduł nie jest podpisany ani zarejestrowany dla Secure Boot.
@@ -371,10 +371,10 @@ sudo firewall-cmd --list-ports
 - „Nieprawidłowy PIN lub kod”: PIN zmienia się po 5 błędnych próbach i wygasa po 5 minutach – użyj aktualnego.
 
 **Kamera komputera: „używa jej inna aplikacja”**
-- Kamera może być używana tylko przez jedną aplikację naraz. Wyłącz ją w Teams/Zoomie i wybierz tam **DirectShow Softcam**.
+- Kamera może być używana tylko przez jedną aplikację naraz. Wyłącz ją w Teams/Zoomie i wybierz tam **Vision Virtual Camera**.
 - Jeśli nie ma obrazu wcale, zezwól aplikacjom klasycznym na dostęp do kamery w *Ustawienia → Prywatność i zabezpieczenia → Kamera*.
 
-**Aplikacja nie widzi kamery „DirectShow Softcam”**
+**Aplikacja nie widzi kamery „Vision Virtual Camera”**
 - Zamknij aplikację (np. Discorda także z zasobnika systemowego) i uruchom ją ponownie - lista kamer jest odczytywana przy starcie.
 - Aplikacje 32-bitowe nie widzą 64-bitowej kamery wirtualnej.
 
@@ -390,7 +390,7 @@ sudo firewall-cmd --list-ports
 ### Linux
 
 **Pigułka kamery wirtualnej pokazuje „Brak kamery wirtualnej”**
-- Załaduj `v4l2loopback` z `card_label="Vision"`: `sudo scripts/linux/setup-v4l2loopback.sh` albo ręcznymi poleceniami powyżej.
+- Załaduj `v4l2loopback` z `card_label="Vision Virtual Camera"`: `sudo scripts/linux/setup-v4l2loopback.sh` albo ręcznymi poleceniami powyżej.
 - Sprawdź `v4l2-ctl --list-devices` i `cat /sys/class/video4linux/video*/name`. Jeśli inny proces zmienił etykietę, użyj `VISION_V4L2_DEVICE=/dev/videoN`.
 - Sprawdź `ls -l /dev/videoN` i `groups "$USER"`; dodaj użytkownika do grupy `video` poleceniem `sudo usermod -aG video "$USER"` i zaloguj się ponownie.
 - Przy włączonym Secure Boot podpisz i zarejestruj moduł DKMS (zobacz [Kamera wirtualna na Linuksie](#kamera-wirtualna-na-linuksie)).
@@ -406,7 +406,7 @@ sudo firewall-cmd --list-ports
   Z innego komputera podaj port i PIN pokazany po kliknięciu **Sparuj nowy telefon**: `-- <ip-komputera> test.jpg 5000 <PIN>`. Pasek stanu powinien zmienić się na „Połączono z ...”, a podgląd powinien się odświeżyć. Protokół jest taki sam jak na Windows.
 
 **Kamera lokalna się nie pojawia albo pokazuje „nie udało się otworzyć kamery”**
-- Aplikacja wyszukuje kamery w `/sys/class/video4linux/video*/name` i pomija wirtualne urządzenie „Vision”, węzły Softcama i węzły metadanych (`index != 0`). Sprawdź listę przez `v4l2-ctl --list-devices`.
+- Aplikacja wyszukuje kamery w `/sys/class/video4linux/video*/name` i pomija wirtualne urządzenie „Vision Virtual Camera” (oraz starsze „Vision” i Softcama) i węzły metadanych (`index != 0`). Sprawdź listę przez `v4l2-ctl --list-devices`.
 - Upewnij się, że Twój użytkownik może odczytać urządzenie kamery (grupa `video`) i że nie używa go inna aplikacja.
 - Jeśli po podłączeniu kamerki lista jest nieaktualna, kliknij przycisk odświeżania na górnym pasku.
 
@@ -446,11 +446,13 @@ dotnet test
 
 Na Linuksie użyj `Vision.Avalonia.slnx` jak w sekcji [Budowanie i uruchamianie na Linuksie](#budowanie-i-uruchamianie-na-linuksie), a na macOS jak w sekcji [Budowanie i uruchamianie na macOS](#budowanie-i-uruchamianie-na-macos).
 
-Kamera wirtualna na Windows wymaga jednorazowej rejestracji Softcama (jako administrator):
+Kamera wirtualna na Windows to `src/Vision.Camera.Windows` (C++, wymaga zestawu *Programowanie aplikacji klasycznych w C++*). Visual Studio buduje ją razem z aplikacją; z wiersza poleceń zbuduj ją najpierw przez `msbuild src/Vision.Camera.Windows/Vision.Camera.Windows.vcxproj /p:Configuration=Debug /p:Platform=x64`. Zarejestruj ją raz (jako administrator; ponownie po przeniesieniu folderu z buildem):
 
 ```bash
-regsvr32 third_party\softcam\softcam.dll
+regsvr32 src\Vision.Desktop.Windows\bin\Debug\net10.0-windows10.0.19041.0\VisionCamera.dll
 ```
+
+To filtr DirectShow dla aplikacji takich jak OBS, Zoom i Discord, a na Windows 11 także kamera wirtualna Media Foundation (nowy Teams, Aparat, przeglądarki), która pojawia się, gdy Vision działa.
 
 ### Budowanie wydania
 
@@ -525,7 +527,8 @@ Remove-Item Env:VISION_KEY_PASS
 src/
   Vision.Protocol/        protokół wspólny dla telefonu i komputera (parowanie, szyfrowana sesja, wykrywanie, porty)
   Vision.Desktop.Core/    przenośny potok dla aplikacji na komputery (sieć, obraz, efekty, tła, wycinanie osoby, lokalizacja, ustawienia, obsługa V4L2/v4l2loopback na Linuksie)
-  Vision.Desktop.Windows/ aplikacja Windows (WPF, MVVM): kamery WinRT, kamera wirtualna DirectShow, wycinanie osoby przez DirectML
+  Vision.Desktop.Windows/ aplikacja Windows (WPF, MVVM): kamery WinRT, Vision Virtual Camera, wycinanie osoby przez DirectML
+  Vision.Camera.Windows/  Vision Virtual Camera (C++): filtr DirectShow i kamera wirtualna Media Foundation (Windows 11)
   Vision.Desktop.Avalonia/ aplikacja Linux i macOS (Avalonia, MVVM): kamery V4L2 / AVFoundation, kamera wirtualna v4l2loopback / OBS, autostart
   Vision.Mobile/          aplikacja Android (.NET MAUI, CameraX): przechwytywanie i wysyłanie obrazu
 tests/                    testy jednostkowe (protokół oraz rdzeń i potok bez interfejsu)
@@ -539,7 +542,7 @@ scripts/windows/          skrypty pomocnicze dla Windows (pobieranie adb do poł
 ### Jak to działa
 
 ```
-Telefon (CameraX) → JPEG → szyfrowany TCP :5000 (Wi-Fi lub USB przez adb) → FrameReceiver → FramePipeline → Softcam / v4l2loopback → Teams / Zoom / Discord
+Telefon (CameraX) → JPEG → szyfrowany TCP :5000 (Wi-Fi lub USB przez adb) → FrameReceiver → FramePipeline → Vision Virtual Camera / v4l2loopback → Teams / Zoom / Discord
                                                          │
                                                          ├ FrameComposer: obrót, odbicie, kadr 720p/1080p
                                                          └ BackgroundCompositor: maska osoby (RVM), tło, teleportacja

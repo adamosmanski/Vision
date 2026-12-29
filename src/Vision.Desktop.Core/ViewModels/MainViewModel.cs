@@ -67,6 +67,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _pairing = new PairingService(_settings, platform.Secrets);
         _receiver = new FrameReceiver(platform.FramePorts, _pairing.Identity, _pairing);
         platform.ThemeChanged += () => _platform.Post(() => OnPropertyChanged(nameof(IsDarkTheme)));
+        platform.SessionLockChanged += locked => _platform.Post(() => OnSessionLockChanged(locked));
         _usb = new AdbBridge(() => _receiver.Port);
         Phone = new PhoneViewModel(_pairing, () => _receiver.Port, _settings, _usb);
         _usb.Changed += () => _platform.Post(Phone.RefreshUsb);
@@ -478,6 +479,49 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     public bool IsCardMode => PrivacyModeIndex == (int)PrivacyMode.Card;
 
+    private bool _curtainFromLock;
+
+    public bool SupportsCurtainOnLock => _platform.SupportsSessionLock;
+
+    public bool CurtainOnLock
+    {
+        get => _settings.CurtainOnLock;
+        set
+        {
+            if (_settings.CurtainOnLock == value) return;
+            _settings.CurtainOnLock = value;
+            _settings.Save();
+            OnPropertyChanged();
+        }
+    }
+
+    private void OnSessionLockChanged(bool locked)
+    {
+        if (locked)
+        {
+            if (!_settings.CurtainOnLock || IsPrivacyOn) return;
+            _curtainFromLock = true;
+            IsPrivacyOn = true;
+        }
+        else if (_curtainFromLock)
+        {
+            _curtainFromLock = false;
+            IsPrivacyOn = false;
+        }
+    }
+
+    public bool StartWithCurtain
+    {
+        get => _settings.StartWithCurtain;
+        set
+        {
+            if (_settings.StartWithCurtain == value) return;
+            _settings.StartWithCurtain = value;
+            _settings.Save();
+            OnPropertyChanged();
+        }
+    }
+
     public bool ShowBreakMessage => IsCardMode || AutoAway;
 
     public bool SupportsSpout => _platform.SupportsSpout;
@@ -713,6 +757,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
             _settings.LastSource = null;
         }
 
+        if (_settings.StartWithCurtain)
+            IsPrivacyOn = true;
         ShowSetupOnFirstRun();
         CheckUpdated();
         StartVirtualCamera();
@@ -896,6 +942,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         cropper.PanX = _settings.PanX;
         cropper.PanY = _settings.PanY;
         cropper.TrackPresence = _settings.AutoAway;
+        PublishCameraControls(_virtualCamera);
 
         ApplyLookSettings();
     }
@@ -952,6 +999,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private void OnLanguageChanged()
     {
+        RefreshCameraHistory();
         VirtualCameraStatus = _virtualCameraText();
         OnPropertyChanged(nameof(TeleportHint));
         OnPropertyChanged(nameof(GlobalTeleportHotkeyLabel));
@@ -1019,7 +1067,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
         try
         {
             _virtualCamera = _platform.CreateVirtualCamera();
-            _virtualCameraText = () => Loc.T(IsVirtualCameraInUse ? "VirtualCam.InUse" : "VirtualCam.Active");
+            _virtualCameraText = () => !IsVirtualCameraInUse ? Loc.T("VirtualCam.Active")
+                : _virtualCameraClient is { } client ? Loc.T("VirtualCam.InUseBy", client)
+                : Loc.T("VirtualCam.InUse");
             IsVirtualCameraActive = true;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -1027,6 +1077,45 @@ public partial class MainViewModel : ObservableObject, IDisposable
             _virtualCameraText = () => _platform.DescribeVirtualCameraError(ex);
         }
         VirtualCameraStatus = _virtualCameraText();
+    }
+
+    private const int CameraControlCount = 6;
+    private const int CameraFramingControls = 0b111000;
+    private static readonly TimeSpan CameraControlPoll = TimeSpan.FromMilliseconds(100);
+    private long _lastCameraControlPoll;
+
+    private void PollCameraControls(IVirtualCamera camera)
+    {
+        long now = Environment.TickCount64;
+        if (now - Interlocked.Read(ref _lastCameraControlPoll) < CameraControlPoll.TotalMilliseconds) return;
+        Interlocked.Exchange(ref _lastCameraControlPoll, now);
+
+        Span<int> requested = stackalloc int[CameraControlCount];
+        int mask = camera.TakeControlRequests(requested);
+        if (mask != 0)
+        {
+            int[] values = requested.ToArray();
+            _platform.Post(() => ApplyCameraControls(mask, values));
+            return;
+        }
+        PublishCameraControls(camera);
+    }
+
+    private void PublishCameraControls(IVirtualCamera? camera)
+    {
+        camera?.SetControls([_settings.Brightness, _settings.Contrast, _settings.WhiteBalance, _settings.Zoom, _settings.PanX, _settings.PanY]);
+    }
+
+    private void ApplyCameraControls(int mask, int[] values)
+    {
+        if ((mask & CameraFramingControls) != 0 && AutoFrame)
+            AutoFrame = false;
+        if ((mask & 1) != 0) Brightness = values[0];
+        if ((mask & 2) != 0) Contrast = values[1];
+        if ((mask & 4) != 0) WhiteBalance = values[2];
+        if ((mask & 8) != 0) Zoom = values[3];
+        if ((mask & 16) != 0) PanX = values[4];
+        if ((mask & 32) != 0) PanY = values[5];
     }
 
     private void SendVirtualCamera(byte[] frame)
@@ -1037,6 +1126,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         try
         {
             camera.Send(frame);
+            PollCameraControls(camera);
         }
         catch (VirtualCameraException ex)
         {
@@ -1055,6 +1145,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    private string? _virtualCameraClient;
+
     private void UpdateVirtualCameraUsage()
     {
         if (_virtualCamera is null)
@@ -1067,8 +1159,12 @@ public partial class MainViewModel : ObservableObject, IDisposable
         if (_virtualCamera is not { } camera) return;
 
         bool inUse = camera.IsInUse;
-        if (inUse == IsVirtualCameraInUse) return;
+        IReadOnlyList<string> clients = inUse ? camera.Clients : [];
+        string? client = clients.Count > 0 ? string.Join(", ", clients) : null;
+        _platform.Post(() => TrackCameraUse(inUse, clients));
+        if (inUse == IsVirtualCameraInUse && client == _virtualCameraClient) return;
 
+        _virtualCameraClient = client;
         IsVirtualCameraInUse = inUse;
         VirtualCameraStatus = _virtualCameraText();
     }

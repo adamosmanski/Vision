@@ -429,3 +429,4 @@ artifacts/
 third_party/adb/
 third_party/ffmpeg/
 docs/Vision-dokumentacja.pdf
+*.dll.*.old

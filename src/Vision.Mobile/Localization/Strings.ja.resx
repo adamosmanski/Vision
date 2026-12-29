@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps は対応しているスマートフォンでのみ動作し、端末への負荷が大きくなります。</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>画面を暗くする</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision は映像を送信し続けています。タップすると画面が戻ります。</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>Teams、Zoom、またはブラウザーで Vision のカメラを選択します。Windows では「DirectShow Softcam」という名前です。</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Teams、Zoom、またはブラウザーで Vision のカメラを選択します。Windows では「Vision Virtual Camera」という名前です。</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>USB ケーブル</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. 開発者向けオプションを有効にします。設定 → デバイス情報で「ビルド番号」を 7 回タップします。
 2. 開発者向けオプションで「USB デバッグ」をオンにします。

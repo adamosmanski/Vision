@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Processor (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Virtuele camera gereed</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Virtuele camera in gebruik</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Virtuele camera ontbreekt (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Virtuele camera ontbreekt (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Virtuele camera: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam kon de camera niet maken. Gebruikt een andere app hem al?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera kon niet starten. Installeer Vision opnieuw om de camera opnieuw te registreren.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Wachten op de telefoon</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Wachten op de telefoon (poort {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Verbonden met {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>de camera levert geen kleurenbeeld</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>kan de camera niet starten ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>geen toegang tot de camera – controleer Instellingen → Privacy → Camera</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>een andere app (bijv. Teams) gebruikt de camera – zet hem daar uit en kies in die app de camera “DirectShow Softcam”</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>een andere app (bijv. Teams) gebruikt de camera – zet hem daar uit en kies in die app de camera “Vision Virtual Camera”</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>de camera is losgekoppeld</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · verwerking {2:F0} ms · achtergrond {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefoon (wifi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Trakteer me op koffie</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision is gratis. Vind je het nuttig, dan kun je het project steunen.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Virtuele camera</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Kies in Teams, Zoom of Discord de camera “DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Kies in Teams, Zoom of Discord de camera “Vision Virtual Camera”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Start eerst Vision en daarna je belapp.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Computercamera</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Een camera kan maar door één app tegelijk worden gebruikt – kies hem dus niet ook in Teams.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Niet controleren op updates</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Nu controleren</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Virtuele camera ontbreekt — laad v4l2loopback met card_label="Vision" (zie README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Virtuele camera ontbreekt — laad v4l2loopback met card_label="Vision Virtual Camera" (zie README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Starten met het systeem</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Kies in Teams, Zoom, Discord of OBS de virtuele camera “Vision” (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Kies in Teams, Zoom, Discord of OBS de virtuele camera “Vision Virtual Camera” (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Geen beeld? Controleer of je gebruiker in de groep video zit en of geen andere app de camera gebruikt.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Activeren met een handgebaar (~0,5 s vasthouden)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Vredesteken (✌️)</value></data>
@@ -402,4 +402,19 @@ Details staan in het logboek: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Overzetten en hulp</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Exporteren, importeren en introductiegids</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Achtergrond voorbereiden...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Starten met het gordijn aan</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Er wordt niets getoond tot je het gordijn zelf uitzet.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Gordijn aanzetten als de computer vergrendeld wordt</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Bij ontgrendelen gaat het gordijn weer uit als het eerst uit stond.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision is niet gestart</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Start Vision op deze computer om je camera te tonen.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtuele camera in gebruik: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Melden als een app de camera gaat gebruiken</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} gebruikt nu de camera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Een app gebruikt nu de camera</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Recent cameragebruik</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Sinds de start van Vision heeft geen app de camera gebruikt.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – sinds {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Onbekende app</value></data>
 </root>
