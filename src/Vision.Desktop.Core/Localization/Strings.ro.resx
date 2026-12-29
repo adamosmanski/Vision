@@ -401,4 +401,5 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Ieșire Spout2 și API local</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Transfer și ajutor</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, import și ghidul de început</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Se pregătește fundalul...</value></data>
 </root>

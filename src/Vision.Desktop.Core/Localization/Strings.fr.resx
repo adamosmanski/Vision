@@ -401,4 +401,5 @@ Les détails sont dans le journal : {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Sortie Spout2 et API locale</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Transfert et aide</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Exporter, importer et guide de démarrage</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Préparation de l'arrière-plan...</value></data>
 </root>

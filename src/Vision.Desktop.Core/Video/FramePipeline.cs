@@ -27,7 +27,8 @@ public sealed class FramePipeline : IDisposable
     public ColorFilter Filter { get; } = new();
 
     public long DroppedFrames => Interlocked.Read(ref _dropped);
-    private BackgroundCompositor? _compositor;
+    private volatile BackgroundCompositor? _compositor;
+    private volatile bool _resetTeleport;
     private readonly byte[] _output = new byte[OutputFormat.BufferSize];
     private readonly Mat _raw = new();
     private int _busy;
@@ -178,14 +179,20 @@ public sealed class FramePipeline : IDisposable
         {
             CurrentAlpha = null;
             CurrentAlphaColor = null;
-            if (_compositor is null) return;
+            if (_resetTeleport)
+            {
+                _resetTeleport = false;
+                Teleport.Reset();
+            }
+            var compositor = _compositor;
+            if (compositor is null) return;
             try
             {
-                _compositor.Apply(_output, Teleport);
-                if (_compositor.HasAlpha)
+                compositor.Apply(_output, Teleport);
+                if (compositor.HasAlpha)
                 {
-                    CurrentAlpha = _compositor.Alpha;
-                    CurrentAlphaColor = _compositor.AlphaColor;
+                    CurrentAlpha = compositor.Alpha;
+                    CurrentAlphaColor = compositor.AlphaColor;
                 }
             }
             catch (Exception ex) when (ex is OnnxRuntimeException or OpenCVException)
@@ -197,11 +204,15 @@ public sealed class FramePipeline : IDisposable
     }
     public void SetBackgroundCompositor(BackgroundCompositor? compositor)
     {
+        _compositor = compositor;
+        if (compositor is null)
+            _resetTeleport = true;
+    }
+
+    public void WaitForCurrentFrame()
+    {
         lock (_stageLock)
         {
-            _compositor = compositor;
-            if (compositor is null)
-                Teleport.Reset();
         }
     }
     public void Dispose()

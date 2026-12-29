@@ -401,4 +401,5 @@ Detailnya ada di log: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Keluaran Spout2 dan API lokal</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Pindah dan bantuan</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Ekspor, impor, dan panduan memulai</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Menyiapkan latar belakang...</value></data>
 </root>

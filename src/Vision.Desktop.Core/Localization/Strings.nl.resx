@@ -401,4 +401,5 @@ Details staan in het logboek: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2-uitvoer en lokale API</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Overzetten en hulp</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Exporteren, importeren en introductiegids</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Achtergrond voorbereiden...</value></data>
 </root>

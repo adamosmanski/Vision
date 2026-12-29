@@ -401,4 +401,5 @@ Szczegóły są w logu: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Wyjście Spout2 i lokalne API</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Przenoszenie i pomoc</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Eksport, import i przewodnik pierwszych kroków</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Przygotowuję tło...</value></data>
 </root>

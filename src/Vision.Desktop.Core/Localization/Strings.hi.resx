@@ -401,4 +401,5 @@
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 आउटपुट और लोकल API</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>स्थानांतरण और मदद</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>निर्यात, आयात और शुरुआती गाइड</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>बैकग्राउंड तैयार हो रहा है...</value></data>
 </root>

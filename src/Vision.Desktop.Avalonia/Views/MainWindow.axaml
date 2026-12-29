@@ -254,7 +254,14 @@
                             IsVisible="{Binding IsPanelOpen}">
                         <Grid Margin="10">
                             <Grid RowDefinitions="Auto,*,Auto,Auto,Auto,Auto" IsVisible="{Binding IsBackgroundsPanel}">
-                                <TextBlock Grid.Row="0" Text="{loc:T Ui.Background}" Classes="panelTitle" />
+                                <StackPanel Grid.Row="0">
+                                    <TextBlock Text="{loc:T Ui.Background}" Classes="panelTitle" />
+                                    <StackPanel Margin="4,0,4,8" IsVisible="{Binding Backgrounds.IsPreparing}">
+                                        <TextBlock Text="{loc:T Backgrounds.Preparing}" Classes="panelText" Margin="0,0,0,4"
+                                                   Foreground="{DynamicResource MutedTextBrush}" />
+                                        <ProgressBar Height="4" MinHeight="4" IsIndeterminate="True" />
+                                    </StackPanel>
+                                </StackPanel>
                                 <ListBox Grid.Row="1" Classes="tiles"
                                          ItemsSource="{Binding Backgrounds.Items}"
                                          SelectedItem="{Binding Backgrounds.SelectedItem, Mode=TwoWay}"

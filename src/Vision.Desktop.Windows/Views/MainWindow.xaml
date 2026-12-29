@@ -258,6 +258,13 @@
 
                     <DockPanel Visibility="{Binding IsBackgroundsPanel, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock DockPanel.Dock="Top" Text="{loc:T Ui.Background}" Style="{StaticResource PanelTitle}" />
+                        <StackPanel DockPanel.Dock="Top" Margin="4,0,4,8"
+                                    Visibility="{Binding Backgrounds.IsPreparing, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{loc:T Backgrounds.Preparing}" Style="{StaticResource PanelText}" Margin="0,0,0,4"
+                                       Foreground="{DynamicResource MutedTextBrush}" AutomationProperties.LiveSetting="Polite" />
+                            <ProgressBar Height="4" IsIndeterminate="True" BorderThickness="0"
+                                         Foreground="{StaticResource AccentBrush}" Background="{DynamicResource ProgressTrackBrush}" />
+                        </StackPanel>
 
                         <Button DockPanel.Dock="Bottom" Content="{loc:T Ui.AddBackground}"
                                 Style="{StaticResource AccentButton}" Margin="4,8,4,0"

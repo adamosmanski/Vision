@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3.0
+
+### Faster backgrounds
+
+- **No more freezing when you pick a background** - the window and the preview keep running while the background is being prepared. Panel Background shows “Preparing the background...” in the meantime.
+- **Ready sooner** - the background removal model warms up in the background right after loading, so the first frames with a background are no longer slow. If you have used backgrounds before, Vision loads the model a few seconds after start, so the first click works at once.
+- **Quick clicking** - clicking several backgrounds in a row prepares only the last one.
+
 ## 4.2.0
 
 Works with any 3.1 to 4.2 app on the other side.

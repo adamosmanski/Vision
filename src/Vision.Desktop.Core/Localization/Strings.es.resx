@@ -401,4 +401,5 @@ Los detalles están en el registro: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Salida Spout2 y API local</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Traslado y ayuda</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Exportar, importar y guía de inicio</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Preparando el fondo...</value></data>
 </root>
