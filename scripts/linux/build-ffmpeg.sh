@@ -45,9 +45,19 @@ COMMON=(
 )
 
 mkdir -p "$WORK"
+download() {
+    curl -fL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 -o "$TARBALL.part" "$1"
+}
+
 if [[ ! -f "$TARBALL" ]]; then
-    curl -fL -o "$TARBALL.part" "https://ffmpeg.org/releases/ffmpeg-$VERSION.tar.xz"
-    mv "$TARBALL.part" "$TARBALL"
+    if download "https://ffmpeg.org/releases/ffmpeg-$VERSION.tar.xz" \
+        || download "https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n$VERSION.tar.gz"; then
+        mv "$TARBALL.part" "$TARBALL"
+    else
+        rm -f "$TARBALL.part"
+        echo "Could not download FFmpeg $VERSION from ffmpeg.org or GitHub." >&2
+        exit 1
+    fi
 fi
 
 build() {

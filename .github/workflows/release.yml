@@ -166,7 +166,10 @@ jobs:
             echo "::error::The ANDROID_KEYSTORE_BASE64 secret is missing (Settings -> Secrets and variables -> Actions)."
             exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/vision.keystore"
+          if ! printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 --decode > "$RUNNER_TEMP/vision.keystore"; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 is not valid Base64. Encode the keystore file again and replace the secret."
+            exit 1
+          fi
       - name: Build the signed APK
         env:
           VISION_KEYSTORE: ${{ runner.temp }}/vision.keystore
