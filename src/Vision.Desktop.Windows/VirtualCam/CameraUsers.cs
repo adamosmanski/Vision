@@ -14,10 +14,17 @@ internal static class CameraUsers
     public static List<string> Active()
     {
         var result = new List<string>();
+        Read(Registry.CurrentUser, result);
+        Read(Registry.LocalMachine, result);
+        return result;
+    }
+
+    private static void Read(RegistryKey root, List<string> result)
+    {
         try
         {
-            using var store = Registry.CurrentUser.OpenSubKey(Store);
-            if (store is null) return result;
+            using var store = root.OpenSubKey(Store);
+            if (store is null) return;
 
             using (var desktop = store.OpenSubKey("NonPackaged"))
             {
@@ -41,17 +48,24 @@ internal static class CameraUsers
         catch (Exception ex) when (ex is System.Security.SecurityException or IOException or UnauthorizedAccessException)
         {
         }
-        return result;
     }
 
     private static bool InUse(RegistryKey parent, string name)
     {
         using var key = parent.OpenSubKey(name);
         if (key is null) return false;
-        long start = key.GetValue("LastUsedTimeStart") is long s ? s : 0;
-        long stop = key.GetValue("LastUsedTimeStop") is long e ? e : -1;
+        long start = Number(key.GetValue("LastUsedTimeStart"));
+        long stop = key.GetValue("LastUsedTimeStop") is { } value ? Number(value) : -1;
         return start > 0 && stop == 0;
     }
+
+    private static long Number(object? value) => value switch
+    {
+        long number => number,
+        int number => number,
+        byte[] { Length: 8 } bytes => BitConverter.ToInt64(bytes),
+        _ => 0,
+    };
 
     private static void Add(List<string> result, string name)
     {
