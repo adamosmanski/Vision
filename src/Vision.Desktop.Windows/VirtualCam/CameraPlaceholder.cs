@@ -8,8 +8,8 @@ namespace Vision.Desktop.Windows.VirtualCam;
 
 internal static class CameraPlaceholder
 {
-    private const int Width = 1920;
-    private const int Height = 1080;
+    private const int Width = 1280;
+    private const int Height = 720;
     private const uint Magic = 0x48504356;
     private const byte Red = 0x16, Green = 0x18, Blue = 0x1D;
 
@@ -56,6 +56,10 @@ internal static class CameraPlaceholder
 
         try
         {
+            if (File.Exists(FilePath) && new FileInfo(FilePath).Length == data.Length
+                && File.ReadAllBytes(FilePath).AsSpan().SequenceEqual(data))
+                return;
+
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
             string temporary = FilePath + ".tmp";
             File.WriteAllBytes(temporary, data);
