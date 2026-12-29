@@ -408,4 +408,5 @@ Details staan in het logboek: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Bij ontgrendelen gaat het gordijn weer uit als het eerst uit stond.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision is niet gestart</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Start Vision op deze computer om je camera te tonen.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtuele camera in gebruik: {0}</value></data>
 </root>

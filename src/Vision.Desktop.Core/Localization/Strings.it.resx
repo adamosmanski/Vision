@@ -408,4 +408,5 @@ I dettagli sono nel log: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Allo sblocco la tenda si disattiva, se prima era disattivata.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision non è in esecuzione</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Avvia Vision su questo computer per mostrare la videocamera.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Fotocamera virtuale in uso: {0}</value></data>
 </root>

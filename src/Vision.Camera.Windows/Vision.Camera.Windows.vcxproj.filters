@@ -14,6 +14,7 @@
   <ItemGroup>
     <ClInclude Include="Frames\FrameSource.h"><Filter>Frames</Filter></ClInclude>
     <ClInclude Include="Frames\PixelFormats.h"><Filter>Frames</Filter></ClInclude>
+    <ClInclude Include="Frames\ProcessName.h"><Filter>Frames</Filter></ClInclude>
     <ClInclude Include="Frames\SharedFrame.h"><Filter>Frames</Filter></ClInclude>
     <ClInclude Include="Module.h" />
   </ItemGroup>
@@ -21,6 +22,7 @@
     <ClCompile Include="DirectShow\Filter.cpp"><Filter>DirectShow</Filter></ClCompile>
     <ClCompile Include="Frames\FrameSource.cpp"><Filter>Frames</Filter></ClCompile>
     <ClCompile Include="Frames\PixelFormats.cpp"><Filter>Frames</Filter></ClCompile>
+    <ClCompile Include="Frames\ProcessName.cpp"><Filter>Frames</Filter></ClCompile>
     <ClCompile Include="MediaFoundation\MediaSource.cpp"><Filter>MediaFoundation</Filter></ClCompile>
     <ClCompile Include="Module.cpp" />
     <ClCompile Include="Sender.cpp" />

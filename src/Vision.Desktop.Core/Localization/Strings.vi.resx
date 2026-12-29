@@ -408,4 +408,5 @@ Chi tiết có trong nhật ký: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Khi mở khóa, rèm tự tắt nếu trước đó đang tắt.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision chưa chạy</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Hãy mở Vision trên máy tính này để hiển thị camera.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Camera ảo đang được dùng: {0}</value></data>
 </root>

@@ -408,4 +408,5 @@
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>解锁后，如果隐私帘原本是关闭的，就会自动关闭。</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision 未运行</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>在这台电脑上启动 Vision 即可显示摄像头画面。</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>虚拟摄像头正在使用：{0}</value></data>
 </root>

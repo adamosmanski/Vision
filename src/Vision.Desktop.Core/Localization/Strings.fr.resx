@@ -408,4 +408,5 @@ Les détails sont dans le journal : {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Au déverrouillage, le rideau se désactive s'il l'était avant.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision n'est pas lancé</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Lancez Vision sur cet ordinateur pour afficher votre caméra.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Caméra virtuelle utilisée par : {0}</value></data>
 </root>

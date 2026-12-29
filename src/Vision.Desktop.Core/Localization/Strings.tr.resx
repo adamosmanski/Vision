@@ -408,4 +408,5 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Kilidi açınca perde önceden kapalıysa yeniden kapanır.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision çalışmıyor</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Kameranızı göstermek için bu bilgisayarda Vision'ı başlatın.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Sanal kamera kullanımda: {0}</value></data>
 </root>

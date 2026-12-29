@@ -408,4 +408,5 @@ Details are in the log: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>When you unlock, the curtain turns off again if it was off before.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision is not running</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Start Vision on this computer to show your camera.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtual camera in use: {0}</value></data>
 </root>

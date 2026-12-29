@@ -408,4 +408,5 @@
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>ロック解除時、元々オフだった場合はカーテンが自動でオフになります。</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision が起動していません</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>カメラを表示するには、このコンピューターで Vision を起動してください。</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>仮想カメラを使用中: {0}</value></data>
 </root>

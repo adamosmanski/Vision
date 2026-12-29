@@ -44,6 +44,22 @@ public sealed class VisionCamera : IVirtualCamera
         }
     }
 
+    public unsafe string? ClientName
+    {
+        get
+        {
+            Span<char> buffer = stackalloc char[64];
+            lock (_lock)
+            {
+                if (_disposed) return null;
+                int length;
+                fixed (char* pointer = buffer)
+                    length = VisionCameraNative.vcGetClientName(_handle, pointer, buffer.Length);
+                return length > 0 ? new string(buffer[..Math.Min(length, buffer.Length)]) : null;
+            }
+        }
+    }
+
     public void Dispose()
     {
         lock (_lock)

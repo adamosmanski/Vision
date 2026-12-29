@@ -408,4 +408,5 @@
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>解除鎖定後，如果隱私簾原本是關閉的，就會自動關閉。</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision 未執行</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>在這台電腦上啟動 Vision 即可顯示攝影機畫面。</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>虛擬攝影機使用中：{0}</value></data>
 </root>

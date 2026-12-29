@@ -408,4 +408,5 @@
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>अनलॉक करने पर, अगर पर्दा पहले बंद था तो वह फिर से बंद हो जाता है.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision चल नहीं रहा है</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>अपना कैमरा दिखाने के लिए इस कंप्यूटर पर Vision शुरू करें.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>वर्चुअल कैमरा उपयोग में: {0}</value></data>
 </root>

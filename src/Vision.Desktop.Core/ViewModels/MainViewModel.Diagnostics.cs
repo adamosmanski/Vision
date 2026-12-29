@@ -76,7 +76,7 @@ public partial class MainViewModel
         if (_virtualCamera is null)
             items.Add(Problem(Loc.T("Diag.NoVirtualCamera"), VirtualCameraStatus));
         else
-            items.Add(Good(Loc.T("Diag.VirtualCameraOk"), IsVirtualCameraInUse ? Loc.T("Diag.VirtualCameraInUse") : string.Empty));
+            items.Add(Good(Loc.T("Diag.VirtualCameraOk"), IsVirtualCameraInUse ? _virtualCameraClient ?? Loc.T("Diag.VirtualCameraInUse") : string.Empty));
 
         if (!IsSourceConnected)
         {

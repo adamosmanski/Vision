@@ -408,4 +408,5 @@ Detailnya ada di log: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Saat dibuka, tirai mati lagi jika sebelumnya mati.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision tidak berjalan</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Jalankan Vision di komputer ini untuk menampilkan kamera Anda.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Kamera virtual sedang dipakai: {0}</value></data>
 </root>

@@ -408,4 +408,5 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Feloldáskor a függöny kikapcsol, ha előtte ki volt kapcsolva.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>A Vision nem fut</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Indítsd el a Visiont ezen a számítógépen a kamera megjelenítéséhez.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>A virtuális kamera használatban: {0}</value></data>
 </root>

@@ -408,4 +408,5 @@
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>잠금을 해제하면 원래 꺼져 있던 커튼이 다시 꺼집니다.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision이 실행 중이 아닙니다</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>카메라를 표시하려면 이 컴퓨터에서 Vision을 실행하세요.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>가상 카메라 사용 중: {0}</value></data>
 </root>

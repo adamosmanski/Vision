@@ -408,4 +408,5 @@ Szczegóły są w logu: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Po odblokowaniu kurtyna sama się wyłącza, jeśli wcześniej była wyłączona.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision nie jest uruchomiony</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Uruchom Vision na tym komputerze, aby pokazać obraz z kamery.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Kamera wirtualna w użyciu: {0}</value></data>
 </root>

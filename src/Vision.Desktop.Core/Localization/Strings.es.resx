@@ -408,4 +408,5 @@ Los detalles están en el registro: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Al desbloquear, la cortina se desactiva si antes estaba desactivada.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision no se está ejecutando</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Inicia Vision en este equipo para mostrar tu cámara.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Cámara virtual en uso: {0}</value></data>
 </root>

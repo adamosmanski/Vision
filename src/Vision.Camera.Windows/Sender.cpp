@@ -74,6 +74,13 @@ namespace
 
         bool IsConnected() const { return _local.HasReader() || _global.HasReader(); }
 
+        int ClientName(wchar_t* buffer, int length) const
+        {
+            if (!buffer || length <= 0) return 0;
+            buffer[0] = L'\0';
+            return static_cast<int>(_local.ReaderName(buffer, static_cast<size_t>(length)));
+        }
+
         Kind GetKind() const { return _kind; }
 
     private:
@@ -169,6 +176,11 @@ extern "C"
     __declspec(dllexport) bool __cdecl vcIsConnected(void* camera)
     {
         return camera && static_cast<Sender*>(camera)->IsConnected();
+    }
+
+    __declspec(dllexport) int __cdecl vcGetClientName(void* camera, wchar_t* buffer, int length)
+    {
+        return camera ? static_cast<Sender*>(camera)->ClientName(buffer, length) : 0;
     }
 
     __declspec(dllexport) int __cdecl vcGetKind(void* camera)

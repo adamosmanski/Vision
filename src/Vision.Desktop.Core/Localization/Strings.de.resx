@@ -408,4 +408,5 @@ Details stehen im Protokoll: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Beim Entsperren schaltet sich der Vorhang wieder aus, wenn er vorher aus war.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision läuft nicht</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Starte Vision auf diesem Computer, um deine Kamera zu zeigen.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtuelle Kamera wird verwendet: {0}</value></data>
 </root>

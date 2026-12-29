@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <cstdint>
 #include <cstring>
+#include <cwchar>
 #include <iterator>
 
 namespace vc
@@ -12,7 +13,8 @@ namespace vc
     inline constexpr wchar_t GlobalMapping[] = L"Global\\VisionCamera";
 
     inline constexpr uint32_t Magic = 0x4D435356;
-    inline constexpr uint32_t Version = 1;
+    inline constexpr uint32_t Version = 2;
+    inline constexpr uint32_t ReaderNameLength = 64;
     inline constexpr uint32_t MaxWidth = 1920;
     inline constexpr uint32_t MaxHeight = 1080;
     inline constexpr uint32_t MaxFrameBytes = MaxWidth * MaxHeight * 3;
@@ -33,6 +35,7 @@ namespace vc
         volatile LONG sequence;
         volatile LONG64 frameTick;
         volatile LONG64 readerTick;
+        wchar_t readerName[ReaderNameLength];
     };
 
     static_assert(sizeof(Header) <= HeaderBytes);
@@ -77,6 +80,7 @@ namespace vc
                 _header->sequence = 0;
                 _header->frameTick = 0;
                 _header->readerTick = 0;
+                _header->readerName[0] = L'\0';
                 _header->version = Version;
                 MemoryBarrier();
                 _header->magic = Magic;
@@ -150,6 +154,24 @@ namespace vc
                 }
             }
             return false;
+        }
+
+        void SetReaderName(const wchar_t* name)
+        {
+            if (!_header || !name) return;
+            wchar_t copy[ReaderNameLength] = {};
+            wcsncpy_s(copy, name, _TRUNCATE);
+            std::memcpy(_header->readerName, copy, sizeof(copy));
+        }
+
+        size_t ReaderName(wchar_t* target, size_t length) const
+        {
+            if (!_header || !target || length == 0 || !HasReader()) return 0;
+            wchar_t copy[ReaderNameLength] = {};
+            std::memcpy(copy, _header->readerName, sizeof(copy));
+            copy[ReaderNameLength - 1] = L'\0';
+            if (wcsncpy_s(target, length, copy, _TRUNCATE) == EINVAL) return 0;
+            return wcslen(target);
         }
 
         bool HasReader() const

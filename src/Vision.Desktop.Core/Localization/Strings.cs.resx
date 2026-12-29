@@ -408,4 +408,5 @@ Podrobnosti jsou v protokolu: {1}</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Po odemknutí se clona vypne, pokud byla předtím vypnutá.</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision není spuštěný</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Spusťte Vision na tomto počítači, aby se zobrazil obraz z kamery.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtuální kamera se používá: {0}</value></data>
 </root>

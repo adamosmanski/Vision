@@ -1,6 +1,7 @@
 #include "Module.h"
 #include "Frames/FrameSource.h"
 #include "Frames/PixelFormats.h"
+#include "Frames/ProcessName.h"
 #include "Frames/SharedFrame.h"
 
 #include <dshow.h>
@@ -841,6 +842,8 @@ namespace
         QueryPerformanceCounter(&origin);
         uint64_t frame = 0;
         uint64_t lastOpen = 0;
+        uint64_t lastName = 0;
+        const std::wstring client = vc::CurrentProcessName();
 
         while (!_stop)
         {
@@ -868,6 +871,11 @@ namespace
             {
                 lastOpen = GetTickCount64();
                 _shared.Open(vc::LocalMapping);
+            }
+            if (_shared.IsOpen() && GetTickCount64() - lastName > 2000)
+            {
+                lastName = GetTickCount64();
+                _shared.SetReaderName(client.c_str());
             }
 
             IMediaSample* sample = nullptr;

@@ -1065,7 +1065,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
         try
         {
             _virtualCamera = _platform.CreateVirtualCamera();
-            _virtualCameraText = () => Loc.T(IsVirtualCameraInUse ? "VirtualCam.InUse" : "VirtualCam.Active");
+            _virtualCameraText = () => !IsVirtualCameraInUse ? Loc.T("VirtualCam.Active")
+                : _virtualCameraClient is { } client ? Loc.T("VirtualCam.InUseBy", client)
+                : Loc.T("VirtualCam.InUse");
             IsVirtualCameraActive = true;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -1101,6 +1103,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    private string? _virtualCameraClient;
+
     private void UpdateVirtualCameraUsage()
     {
         if (_virtualCamera is null)
@@ -1113,8 +1117,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
         if (_virtualCamera is not { } camera) return;
 
         bool inUse = camera.IsInUse;
-        if (inUse == IsVirtualCameraInUse) return;
+        string? client = inUse ? camera.ClientName : null;
+        if (inUse == IsVirtualCameraInUse && client == _virtualCameraClient) return;
 
+        _virtualCameraClient = client;
         IsVirtualCameraInUse = inUse;
         VirtualCameraStatus = _virtualCameraText();
     }

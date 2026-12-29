@@ -74,6 +74,7 @@
   <ItemGroup>
     <ClInclude Include="Frames\FrameSource.h" />
     <ClInclude Include="Frames\PixelFormats.h" />
+    <ClInclude Include="Frames\ProcessName.h" />
     <ClInclude Include="Frames\SharedFrame.h" />
     <ClInclude Include="Module.h" />
   </ItemGroup>
@@ -81,6 +82,7 @@
     <ClCompile Include="DirectShow\Filter.cpp" />
     <ClCompile Include="Frames\FrameSource.cpp" />
     <ClCompile Include="Frames\PixelFormats.cpp" />
+    <ClCompile Include="Frames\ProcessName.cpp" />
     <ClCompile Include="MediaFoundation\MediaSource.cpp" />
     <ClCompile Include="Module.cpp" />
     <ClCompile Include="Sender.cpp" />
