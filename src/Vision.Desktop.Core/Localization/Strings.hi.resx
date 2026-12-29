@@ -417,4 +417,6 @@
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} से</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>अज्ञात ऐप</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>पोर्ट्रेट ब्लर (बोकेह)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>पृष्ठभूमि आपसे जितनी दूर होती है उतनी धुंधली होती है और चमकीले बिंदु कैमरे की फ़ोटो जैसी गोल रोशनी बन जाते हैं.</value></data>
 </root>

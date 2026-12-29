@@ -417,4 +417,6 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} itibarıyla</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Bilinmeyen uygulama</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portre bulanıklığı (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Arka plan sizden uzaklaştıkça daha çok bulanıklaşır ve parlak noktalar fotoğraf makinesindeki gibi yuvarlak ışıklara dönüşür.</value></data>
 </root>

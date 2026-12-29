@@ -417,4 +417,6 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – din {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Aplicație necunoscută</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Estompare portret (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Fundalul devine mai estompat cu cât e mai departe de tine, iar punctele luminoase devin lumini rotunde, ca într-o fotografie.</value></data>
 </root>

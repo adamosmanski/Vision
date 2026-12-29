@@ -417,4 +417,6 @@ Os detalhes estão no log: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – desde {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>App desconhecido</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Desfoque de retrato (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>O fundo fica mais desfocado quanto mais longe de você e os pontos claros viram luzes redondas, como numa foto de câmera.</value></data>
 </root>

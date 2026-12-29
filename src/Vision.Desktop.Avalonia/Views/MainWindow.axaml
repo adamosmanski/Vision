@@ -307,6 +307,10 @@
                                     </DockPanel>
                                     <Slider Margin="4,0,4,0" Minimum="1" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
                                             Value="{Binding Backgrounds.BlurStrength, Mode=TwoWay}" />
+                                    <CheckBox Classes="panel" Content="{loc:T Backgrounds.Portrait}" Margin="4,8,4,0"
+                                              IsChecked="{Binding Backgrounds.PortraitBlur, Mode=TwoWay}" />
+                                    <TextBlock Text="{loc:T Backgrounds.PortraitHint}" Classes="panelText"
+                                               Foreground="{DynamicResource MutedTextBrush}" />
                                 </StackPanel>
                                 <StackPanel Grid.Row="3" Margin="0,8,0,0" IsVisible="{Binding Backgrounds.IsColorSelected}">
                                     <TextBlock Text="{loc:T Backgrounds.KeyColor}" Classes="sectionTitle" Margin="4,0,0,4" />

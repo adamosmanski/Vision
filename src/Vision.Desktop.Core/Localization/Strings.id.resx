@@ -417,4 +417,6 @@ Detailnya ada di log: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – sejak {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Aplikasi tidak dikenal</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Blur potret (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Latar makin buram semakin jauh dari Anda dan titik terang menjadi cahaya bulat, seperti foto kamera.</value></data>
 </root>

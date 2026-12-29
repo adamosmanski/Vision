@@ -417,4 +417,6 @@ Les détails sont dans le journal : {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – depuis {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>App inconnue</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Flou portrait (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>L'arrière-plan devient plus flou loin de vous et les points lumineux deviennent des lumières rondes, comme sur une photo d'appareil.</value></data>
 </root>

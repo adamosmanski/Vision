@@ -95,6 +95,8 @@ public sealed class AppSettings
 
     public int BlurStrength { get; set; } = 60;
 
+    public bool PortraitBlur { get; set; } = true;
+
     public string KeyColor { get; set; } = "green";
 
     public int EdgeSmoothing { get; set; }

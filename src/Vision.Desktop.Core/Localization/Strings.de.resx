@@ -417,4 +417,6 @@ Details stehen im Protokoll: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – seit {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Unbekannte App</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Porträt-Unschärfe (Bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Der Hintergrund wird mit Abstand zu dir weicher und helle Punkte werden zu runden Lichtern, wie bei einem Kamerafoto.</value></data>
 </root>

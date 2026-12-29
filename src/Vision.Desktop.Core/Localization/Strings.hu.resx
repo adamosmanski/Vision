@@ -417,4 +417,6 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} óta</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Ismeretlen alkalmazás</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portré elmosás (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>A háttér annál jobban elmosódik, minél messzebb van tőled, a fényes pontok pedig kerek fényekké válnak, mint egy fényképen.</value></data>
 </root>

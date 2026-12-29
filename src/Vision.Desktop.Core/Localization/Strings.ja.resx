@@ -417,4 +417,6 @@
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} から</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}～{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>不明なアプリ</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>ポートレートぼかし（ボケ）</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>背景はあなたから離れるほどぼけ、明るい点はカメラの写真のような丸い光になります。</value></data>
 </root>

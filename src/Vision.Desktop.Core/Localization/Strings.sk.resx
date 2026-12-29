@@ -417,4 +417,6 @@ Podrobnosti sú v protokole: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – od {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Neznáma aplikácia</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portrétne rozmazanie (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Pozadie sa rozmazáva tým viac, čím je ďalej od teba, a svetlé body sa menia na okrúhle svetlá ako na fotke z fotoaparátu.</value></data>
 </root>

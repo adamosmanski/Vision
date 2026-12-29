@@ -19,6 +19,7 @@ public partial class MainViewModel
     [
         nameof(AppSettings.LastBackground),
         nameof(AppSettings.BlurStrength),
+        nameof(AppSettings.PortraitBlur),
         nameof(AppSettings.KeyColor),
         nameof(AppSettings.EdgeSmoothing),
         nameof(AppSettings.MaskFill),

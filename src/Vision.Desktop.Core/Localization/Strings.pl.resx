@@ -417,4 +417,6 @@ Szczegóły są w logu: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – od {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Nieznana aplikacja</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Rozmycie jak w portrecie (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Tło rozmywa się tym mocniej, im dalej jest od Ciebie, a jasne punkty zmieniają się w okrągłe światła, jak na zdjęciu z aparatu.</value></data>
 </root>

@@ -417,4 +417,6 @@ Los detalles están en el registro: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – desde las {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>App desconocida</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Desenfoque de retrato (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>El fondo se difumina más cuanto más lejos está de ti y los puntos brillantes se vuelven luces redondas, como en una foto de cámara.</value></data>
 </root>

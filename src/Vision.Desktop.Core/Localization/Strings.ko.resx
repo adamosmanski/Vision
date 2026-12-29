@@ -417,4 +417,6 @@
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1}부터</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}~{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>알 수 없는 앱</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>인물 사진 흐림(보케)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>배경은 멀어질수록 더 흐려지고 밝은 점은 카메라 사진처럼 둥근 빛이 됩니다.</value></data>
 </root>

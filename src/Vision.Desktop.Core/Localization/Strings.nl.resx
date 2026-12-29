@@ -417,4 +417,6 @@ Details staan in het logboek: {1}</value></data>
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – sinds {1}</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>Onbekende app</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portretvervaging (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>De achtergrond wordt zachter verder van je af en heldere punten worden ronde lichtjes, zoals op een camerafoto.</value></data>
 </root>

@@ -417,4 +417,6 @@
   <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – 自 {1} 起</value></data>
   <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
   <data name="Privacy.UnknownApp" xml:space="preserve"><value>未知应用</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>人像虚化（散景）</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>背景离你越远越模糊，亮点会变成圆形光斑，就像相机拍的照片。</value></data>
 </root>
