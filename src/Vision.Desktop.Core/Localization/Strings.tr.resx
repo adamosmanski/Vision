@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>İşlemci (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Sanal kamera hazır</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Sanal kamera kullanımda</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Sanal kamera bulunamadı (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Sanal kamera bulunamadı (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Sanal kamera: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam kamerayı oluşturamadı. Başka bir uygulama zaten kullanıyor olabilir mi?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera başlatılamadı. Kamerayı yeniden kaydetmek için Vision'ı yeniden yükleyin.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Telefon bekleniyor</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Telefon bekleniyor (port {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>{0} ile bağlantı kuruldu</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>kamera renkli görüntü vermiyor</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>kamera başlatılamadı ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>kameraya erişim yok – Ayarlar → Gizlilik → Kamera bölümünü kontrol edin</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>kamerayı başka bir uygulama (ör. Teams) kullanıyor – orada kapatın ve o uygulamada “DirectShow Softcam” kamerasını seçin</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>kamerayı başka bir uygulama (ör. Teams) kullanıyor – orada kapatın ve o uygulamada “Vision Virtual Camera” kamerasını seçin</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>kameranın bağlantısı kesildi</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · işleme {2:F0} ms · arka plan {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefon (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Bana bir kahve ısmarla</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision ücretsizdir. İşinize yarıyorsa projeyi destekleyebilirsiniz.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Sanal kamera</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom veya Discord'da “DirectShow Softcam” kamerasını seçin.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom veya Discord'da “Vision Virtual Camera” kamerasını seçin.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Önce Vision'ı, ardından görüşme uygulamanızı açın.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Bilgisayar kamerası</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Bir kamerayı aynı anda yalnızca bir uygulama kullanabilir – Teams'te ayrıca seçmeyin.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Güncellemeleri denetleme</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Güncellemeler</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Şimdi denetle</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Sanal kamera eksik — v4l2loopback modülünü card_label="Vision" ile yükleyin (README dosyasına bakın)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Sanal kamera eksik — v4l2loopback modülünü card_label="Vision Virtual Camera" ile yükleyin (README dosyasına bakın)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Sistem ile başlat</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord veya OBS içinde “Vision” sanal kamerasını (v4l2loopback) seçin.</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord veya OBS içinde “Vision Virtual Camera” sanal kamerasını (v4l2loopback) seçin.</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Görüntü yok mu? Kullanıcınızın video grubunda olduğundan ve başka bir uygulamanın kamerayı kullanmadığından emin olun.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>El hareketiyle tetikle (~0,5 sn tut)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Zafer işareti (✌️)</value></data>
@@ -319,4 +319,120 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="Setup.Finish" xml:space="preserve"><value>Bitti</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>Şimdi yeniden başlat</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision kendini yeniden başlatamadı. Kapatıp yeniden açın.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>Filtre yok</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>Sıcak</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>Soğuk</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>Siyah beyaz</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>Sepya</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>Vintage</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>Canlı</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>Sinematik</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>Cilt yumuşatma</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>Düşük ışıkta aydınlat</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>Oda karanlık olduğunda Vision görüntüyü aydınlatır ve kumlanmayı azaltır.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>Renk filtresi</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>Filtre gücü</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>“Hemen dönüyorum” ekranı göster</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>{0} sn sonra</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>Hemen dönüyorum</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>“Hemen dönüyorum” açık</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>Kadrajdan çıktınız, ekran gösteriliyor</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>Kadrajdan çıktınız – “Hemen dönüyorum” ekranı açıldı.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>Tekrar hoş geldiniz – görüntü yeniden görünüyor.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>Ekrandaki metin</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>“Hemen dönüyorum” için boş bırakın.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>Kadrajdan çıktığımda “Hemen dönüyorum” göster</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>Kadrajda kimse olmadığında Vision görüntüyü kendiliğinden gizler, döndüğünüzde yeniden gösterir.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>Döndüm</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Profiller</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>Profili sil</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>Profil adı</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Bir ad yazın (ör. İş veya Yayın) ve mevcut arka planı, efekti, görüntüyü ve gizliliği kaydedin. Hepsini bir kerede değiştirmek için yukarıdan veya pencerenin üstünden bir profil seçin.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>En fazla {0} profil tutabilirsiniz.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>“{0}” profili kaydedildi.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>“{0}” profili silindi.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>“{0}” profili açıldı.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>Tanılama</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>Görüntüyü neyin yavaşlattığını kontrol eder ve ne yapmanız gerektiğini söyler.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>Şimdi kontrol et</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>Gizle</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>Her şey yolunda görünüyor.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>Sanal kamera çalışmıyor</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>Sanal kamera hazır</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>Şu anda bir uygulama kullanıyor.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>Telefondan veya kameradan görüntü yok</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>Telefonu Telefon panelinden bağlayın veya pencerenin üstünden bir kamera seçin.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{1} yerine saniyede {0} kare</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>Akıcı görüntü: saniyede {0} kare</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>Kamera az kare gönderiyor; genellikle oda çok karanlık olduğu için. Işık ekleyin veya düşük ışıkta aydınlatmayı açın.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>Bilgisayar yetişemiyor (kare başına {0} ms)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>Cilt yumuşatmayı veya renk filtresini kapatın, Ayarlar'da arka plan kaldırma için ekran kartını seçin ya da 720p ve saniyede 30 kare kullanın.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>Bilgisayar yetişiyor (kare başına {0} ms)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>USB kablosuyla bağlı</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Wi-Fi ile bağlı</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>Donanım H.264 görüntüsü</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>Telefon H.264 yerine JPEG gönderiyor</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>Bu bilgisayarda H.264 kod çözücüsü (FFmpeg) yok. Geri getirmek için Vision'ı yeniden kurun.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>Telefonda donanım H.264 kodlayıcısı yok veya eski bir Vision var. Telefondaki uygulamayı güncelleyin.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>H.264 hataları oluştu, bu yüzden Vision JPEG'e geçti. Telefonun bağlantısını kesip yeniden bağlayın.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>Telefonu USB kablosuyla bağlayın veya yönlendiriciye yaklaşıp 5 GHz Wi-Fi kullanın.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>Başka bir USB kablosu veya bağlantı noktası deneyin ve telefondaki diğer uygulamaları kapatın.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>Düşük gecikme: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>Yüksek gecikme: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>Telefon sıcak ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>Telefon ılık ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>Kılıfı çıkarın, telefonu güneşten uzak tutun veya kaliteyi düşürün. Sıcak telefon kendiliğinden yavaşlar.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>Telefon pili zayıf (%{0})</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>Şarj cihazını takın; Android pil tasarrufu için kamerayı yavaşlatır.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>Ayarlara dön</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>Profiller</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>Kayıtlı arka plan, efekt ve görüntü setleri</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>Genel</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>Başlangıç, sistem tepsisi, dil ve güncellemeler</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>Kamera ve görüntü</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>Ayna, çözünürlük ve saniyedeki kare</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>Gizlilik</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>Gizlilik perdesi ve “Hemen dönüyorum” ekranı</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>Klavye kısayolları</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>Işınlanma ve gizlilik perdesi</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS ve Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 çıkışı ve yerel API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>Taşıma ve yardım</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Dışa aktarma, içe aktarma ve başlangıç rehberi</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Arka plan hazırlanıyor...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Perde açık olarak başlat</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Perdeyi kendiniz kapatana kadar hiçbir şey gösterilmez.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Bilgisayar kilitlenince perdeyi aç</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Kilidi açınca perde önceden kapalıysa yeniden kapanır.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision çalışmıyor</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Kameranızı göstermek için bu bilgisayarda Vision'ı başlatın.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Sanal kamera kullanımda: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Bir uygulama kamerayı kullanmaya başlayınca bildir</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} kamerayı kullanmaya başladı</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Bir uygulama kamerayı kullanmaya başladı</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Son kamera kullanımı</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Vision başladığından beri hiçbir uygulama kamerayı kullanmadı.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} itibarıyla</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Bilinmeyen uygulama</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portre bulanıklığı (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Arka plan sizden uzaklaştıkça daha çok bulanıklaşır ve parlak noktalar fotoğraf makinesindeki gibi yuvarlak ışıklara dönüşür.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Filigran</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Filigran göster</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Konum</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Sol üst</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Sağ üst</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Sol alt</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Sağ alt</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Boyut</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Opaklık</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Görsel: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision logosu</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Kendi görselim...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision logosu</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Filigran görseli seçin</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Diğerleri onu kameranızın köşesinde görür. Saydam arka planlı PNG en iyi görünür.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Filigran görseli yüklenemedi: {0}</value></data>
 </root>

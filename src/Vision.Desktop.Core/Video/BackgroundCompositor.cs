@@ -35,6 +35,21 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
     private volatile int _edgeSmoothing;
     private volatile int _maskFill = 50;
     private volatile bool _produceAlpha;
+    private volatile bool _portraitBlur = true;
+    private readonly Mat _linear = new();
+    private readonly Mat _near = new();
+    private readonly Mat _far = new();
+    private readonly Mat _maskQuarter = new();
+    private readonly Mat _personQuarter = new();
+    private readonly Mat _distance = new();
+    private readonly Mat _depth = new();
+    private readonly Mat _depth3 = new();
+    private readonly Mat _depthInverse = new();
+    private readonly Mat _mixed = new();
+    private readonly Mat _mixedFirst = new();
+    private Mat? _nearKernel;
+    private Mat? _farKernel;
+    private int _kernelStrength = -1;
     private bool _hasPrevious;
 
     public string Provider => matter.Provider;
@@ -57,6 +72,12 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
     {
         get => _maskFill;
         set => _maskFill = Math.Clamp(value, 0, 100);
+    }
+
+    public bool PortraitBlur
+    {
+        get => _portraitBlur;
+        set => _portraitBlur = value;
     }
 
     public bool ProduceAlpha
@@ -168,13 +189,67 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
         ComputePersonMask(person);
 
         Cv2.Resize(person, _blurSmall, new Size(W / 4, H / 4), 0, 0, InterpolationFlags.Area);
-        double sigma = 1 + strength * 0.12;
-        Cv2.GaussianBlur(_blurSmall, _blurSmall, new Size(0, 0), sigma);
+        if (_portraitBlur)
+        {
+            ApplyPortraitBlur(strength);
+        }
+        else
+        {
+            double sigma = 1 + strength * 0.12;
+            Cv2.GaussianBlur(_blurSmall, _blurSmall, new Size(0, 0), sigma);
+        }
         Cv2.Resize(_blurSmall, _blurred, new Size(W, H), 0, 0, InterpolationFlags.Linear);
 
         _weights.ConvertTo(_inverse, MatType.CV_32F, -1.0, 1.0);
         Cv2.BlendLinear(person, _blurred, _weights, _inverse, _blended);
         _blended.CopyTo(person);
+    }
+
+    private const double Gamma = 2.2;
+
+    private void ApplyPortraitBlur(int strength)
+    {
+        if (strength != _kernelStrength)
+        {
+            int radius = 2 + strength / 9;
+            _nearKernel?.Dispose();
+            _farKernel?.Dispose();
+            _nearKernel = DiskKernel(Math.Max(1, radius / 2));
+            _farKernel = DiskKernel(radius);
+            _kernelStrength = strength;
+        }
+
+        _blurSmall.ConvertTo(_linear, MatType.CV_32FC3, 1.0 / 255);
+        Cv2.Pow(_linear, Gamma, _linear);
+        Cv2.Filter2D(_linear, _near, MatType.CV_32F, _nearKernel!);
+        Cv2.Filter2D(_linear, _far, MatType.CV_32F, _farKernel!);
+
+        var quarter = _blurSmall.Size();
+        Cv2.Resize(_weightsSmall, _maskQuarter, quarter, 0, 0, InterpolationFlags.Linear);
+        Cv2.Threshold(_maskQuarter, _personQuarter, 0.5, 255, ThresholdTypes.BinaryInv);
+        _personQuarter.ConvertTo(_personQuarter, MatType.CV_8UC1);
+        Cv2.DistanceTransform(_personQuarter, _distance, DistanceTypes.L2, DistanceTransformMasks.Mask3);
+        _distance.ConvertTo(_depth, MatType.CV_32FC1, 1.0 / Math.Max(quarter.Width * 0.18, 1));
+        Cv2.Threshold(_depth, _depth, 1, 1, ThresholdTypes.Trunc);
+        Cv2.CvtColor(_depth, _depth3, ColorConversionCodes.GRAY2BGR);
+        _depth3.ConvertTo(_depthInverse, MatType.CV_32FC3, -1.0, 1.0);
+
+        Cv2.Multiply(_far, _depth3, _mixed);
+        Cv2.Multiply(_near, _depthInverse, _mixedFirst);
+        Cv2.Add(_mixed, _mixedFirst, _mixed);
+        Cv2.Pow(_mixed, 1 / Gamma, _mixed);
+        _mixed.ConvertTo(_blurSmall, MatType.CV_8UC3, 255);
+    }
+
+    private static Mat DiskKernel(int radius)
+    {
+        int size = radius * 2 + 1;
+        using var disk = Cv2.GetStructuringElement(MorphShapes.Ellipse, new Size(size, size));
+        var kernel = new Mat();
+        disk.ConvertTo(kernel, MatType.CV_32F);
+        double sum = Cv2.Sum(kernel).Val0;
+        kernel.ConvertTo(kernel, MatType.CV_32F, 1.0 / Math.Max(sum, 1));
+        return kernel;
     }
 
     private void ComputePersonMask(Mat person)
@@ -242,5 +317,9 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
         _backgroundWarped.Dispose();
         _reference.Dispose();
         _closeKernel.Dispose();
+        _nearKernel?.Dispose();
+        _farKernel?.Dispose();
+        foreach (var mat in new[] { _linear, _near, _far, _maskQuarter, _personQuarter, _distance, _depth, _depth3, _depthInverse, _mixed, _mixedFirst })
+            mat.Dispose();
     }
 }

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Processzor (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>A virtuális kamera kész</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>A virtuális kamera használatban van</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Hiányzik a virtuális kamera (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Hiányzik a virtuális kamera (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Virtuális kamera: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>A Softcam nem tudta létrehozni a kamerát. Egy másik alkalmazás már használja?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>A Vision Virtual Camera nem indult el. Telepítsd újra a Visiont, hogy a kamera újra regisztrálódjon.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Várakozás a telefonra</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Várakozás a telefonra ({0}. port)</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Csatlakozva: {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>a kamera nem ad színes képet</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>nem sikerült elindítani a kamerát ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>nincs hozzáférés a kamerához – ellenőrizd: Beállítások → Adatvédelem → Kamera</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>egy másik alkalmazás (pl. Teams) használja a kamerát – kapcsold ki ott, és abban az alkalmazásban válaszd a „DirectShow Softcam” kamerát</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>egy másik alkalmazás (pl. Teams) használja a kamerát – kapcsold ki ott, és abban az alkalmazásban válaszd a „Vision Virtual Camera” kamerát</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>a kamera le lett választva</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · feldolgozás {2:F0} ms · háttér {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefon (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Hívj meg egy kávéra</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>A Vision ingyenes. Ha hasznosnak találod, támogathatod a projektet.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Virtuális kamera</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>A Teamsben, a Zoomban vagy a Discordban válaszd a „DirectShow Softcam” kamerát.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>A Teamsben, a Zoomban vagy a Discordban válaszd a „Vision Virtual Camera” kamerát.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Először indítsd el a Visiont, aztán a hívóalkalmazást.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>A számítógép kamerája</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Egy kamerát egyszerre csak egy alkalmazás használhat – ne válaszd ki a Teamsben is.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Ne keressen frissítéseket</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Frissítések</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Ellenőrzés most</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Hiányzik a virtuális kamera — töltsd be a v4l2loopback modult card_label="Vision" beállítással (lásd README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Hiányzik a virtuális kamera — töltsd be a v4l2loopback modult card_label="Vision Virtual Camera" beállítással (lásd README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Indítás a rendszerrel</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>A Teamsben, a Zoomban, a Discordban vagy az OBS-ben válaszd a „Vision” virtuális kamerát (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>A Teamsben, a Zoomban, a Discordban vagy az OBS-ben válaszd a „Vision Virtual Camera” virtuális kamerát (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Nincs kép? Ellenőrizd, hogy a felhasználód a video csoport tagja-e, és hogy más alkalmazás nem használja-e a kamerát.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Indítás kézmozdulattal (~0,5 mp-ig tartsd)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Béke jel (✌️)</value></data>
@@ -319,4 +319,120 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="Setup.Finish" xml:space="preserve"><value>Kész</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>Újraindítás most</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>A Vision nem tudta újraindítani magát. Zárja be, majd nyissa meg újra.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>Nincs szűrő</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>Meleg</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>Hideg</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>Fekete-fehér</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>Szépia</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>Retró</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>Élénk</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>Filmes</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>Megjelenés</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>Bőrsimítás</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>Világosítás gyenge fényben</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>Ha sötét van a szobában, a Vision világosítja a képet és csökkenti a zajt.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>Színszűrő</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>Szűrő erőssége</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>„Mindjárt jövök” képernyő</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>{0} mp után</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>Mindjárt jövök</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>„Mindjárt jövök” bekapcsolva</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>Kiléptél a képből, ezért a képernyő látható</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>Kiléptél a képből – bekapcsoltam a „Mindjárt jövök” képernyőt.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>Üdv újra – a kép ismét látható.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>Szöveg a képernyőn</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>Hagyd üresen a „Mindjárt jövök” szöveghez.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>„Mindjárt jövök” megjelenítése, ha kilépek a képből</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>A Vision magától elrejti a képet, ha senki sincs a képen, és újra megmutatja, amikor visszatérsz.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>Visszajöttem</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Profilok</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>Profil törlése</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>Mentés</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>Profil neve</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Írj be egy nevet (például Munka vagy Stream), és mentsd a jelenlegi hátteret, effektust, képet és adatvédelmet. Válassz profilt fent vagy az ablak tetején, és minden egyszerre vált.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>Legfeljebb {0} profil tárolható.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>„{0}” profil mentve.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>„{0}” profil törölve.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>„{0}” profil bekapcsolva.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>Diagnosztika</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>Megnézi, mi lassítja a képet, és megmondja, mit tehetsz.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>Ellenőrzés</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>Elrejtés</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>Minden rendben van.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>A virtuális kamera nem működik</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>A virtuális kamera készen áll</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>Egy alkalmazás éppen használja.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>Nincs kép a telefonról vagy a kamerából</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>Csatlakoztasd a telefont a Telefon panelen, vagy válassz kamerát az ablak tetején.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{0} képkocka/s a(z) {1} helyett</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>Folyamatos kép: {0} képkocka/s</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>A kamera kevés képkockát küld, általában mert túl sötét van. Gyújts több fényt, vagy kapcsold be a világosítást gyenge fényben.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>A számítógép nem bírja ({0} ms képkockánként)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>Kapcsold ki a bőrsimítást vagy a színszűrőt, a Beállításokban válaszd a videokártyát a háttér eltávolításához, vagy használj 720p-t és 30 képkocka/s-ot.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>A számítógép bírja ({0} ms képkockánként)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>USB-kábellel csatlakoztatva</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Wi-Fi-n keresztül csatlakoztatva</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>Hardveres H.264 videó</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>A telefon H.264 helyett JPEG-et küld</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>Ezen a számítógépen hiányzik a H.264 dekóder (FFmpeg). Telepítsd újra a Visiont.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>A telefonon nincs hardveres H.264 kódoló, vagy régebbi Vision fut rajta. Frissítsd a telefonos alkalmazást.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>H.264-hibák történtek, ezért a Vision JPEG-re váltott. Bontsd, majd csatlakoztasd újra a telefont.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>Csatlakoztasd a telefont USB-kábellel, vagy menj közelebb a routerhez és használj 5 GHz-es Wi-Fi-t.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>Próbálj másik USB-kábelt vagy portot, és zárd be a telefon többi alkalmazását.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>Kis késés: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>Nagy késés: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>A telefon forró ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>A telefon meleg ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>Vedd le a tokot, ne tartsd napon a telefont, vagy csökkentsd a minőséget. A forró telefon magától lelassul.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>Alacsony telefonakkumulátor ({0}%)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>Csatlakoztasd a töltőt; az Android lelassítja a kamerát, hogy kímélje az akkumulátort.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>Vissza a beállításokhoz</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>Profilok</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>Mentett háttér-, effektus- és képbeállítások</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>Általános</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>Indítás, tálca, nyelv és frissítések</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>Kamera és kép</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>Tükrözés, felbontás és képkocka/s</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>Adatvédelem</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>Adatvédelmi függöny és „Mindjárt jövök” képernyő</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>Billentyűparancsok</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>Teleportálás és adatvédelmi függöny</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS és Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 kimenet és helyi API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>Áthelyezés és súgó</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Exportálás, importálás és első lépések</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Háttér előkészítése...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Indítás bekapcsolt függönnyel</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Semmi sem látszik, amíg magad ki nem kapcsolod a függönyt.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Függöny bekapcsolása a számítógép zárolásakor</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Feloldáskor a függöny kikapcsol, ha előtte ki volt kapcsolva.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>A Vision nem fut</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Indítsd el a Visiont ezen a számítógépen a kamera megjelenítéséhez.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>A virtuális kamera használatban: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Értesítés, amikor egy alkalmazás használni kezdi a kamerát</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} használni kezdte a kamerát</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Egy alkalmazás használni kezdte a kamerát</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Legutóbbi kamerahasználat</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>A Vision indítása óta egy alkalmazás sem használta a kamerát.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} óta</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Ismeretlen alkalmazás</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portré elmosás (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>A háttér annál jobban elmosódik, minél messzebb van tőled, a fényes pontok pedig kerek fényekké válnak, mint egy fényképen.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Vízjel</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Vízjel megjelenítése</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Pozíció</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Bal felső</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Jobb felső</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Bal alsó</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Jobb alsó</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Méret</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Átlátszatlanság</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Kép: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision-logó</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Saját kép...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision-logó</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Válassz képet a vízjelhez</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Mások a kamerád sarkában látják. Az átlátszó hátterű PNG mutat a legjobban.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Nem sikerült betölteni a vízjel képét: {0}</value></data>
 </root>

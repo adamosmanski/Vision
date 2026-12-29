@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Virtuálna kamera je pripravená</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Virtuálna kamera sa používa</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Chýba virtuálna kamera (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Chýba virtuálna kamera (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Virtuálna kamera: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nedokázal vytvoriť kameru. Nepoužíva ju už iná aplikácia?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera sa nepodarilo spustiť. Preinštaluj Vision, aby sa kamera znova zaregistrovala.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Čaká sa na telefón</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Čaká sa na telefón (port {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Pripojené k {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>kamera neposkytuje farebný obraz</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>kameru sa nepodarilo spustiť ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>chýba prístup ku kamere – skontroluj Nastavenia → Ochrana súkromia → Kamera</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>kameru používa iná aplikácia (napr. Teams) – vypni ju tam a v tej aplikácii vyber kameru „DirectShow Softcam“</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>kameru používa iná aplikácia (napr. Teams) – vypni ju tam a v tej aplikácii vyber kameru „Vision Virtual Camera“</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>kamera bola odpojená</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · spracovanie {2:F0} ms · pozadie {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefón (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Kúp mi kávu</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision je zadarmo. Ak ti pomáha, môžeš projekt podporiť.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Virtuálna kamera</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>V Teams, Zoome alebo Discorde vyber kameru „DirectShow Softcam“.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>V Teams, Zoome alebo Discorde vyber kameru „Vision Virtual Camera“.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Najprv spusti Vision, potom aplikáciu na hovory.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Kamera počítača</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Kameru môže naraz používať iba jedna aplikácia – nevyberaj ju aj v Teams.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Nekontrolovať aktualizácie</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Aktualizácie</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Skontrolovať teraz</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Chýba virtuálna kamera — načítaj v4l2loopback s card_label="Vision" (pozri README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Chýba virtuálna kamera — načítaj v4l2loopback s card_label="Vision Virtual Camera" (pozri README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Spúšťať so systémom</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>V Teams, Zoome, Discorde alebo OBS vyber virtuálnu kameru „Vision“ (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>V Teams, Zoome, Discorde alebo OBS vyber virtuálnu kameru „Vision Virtual Camera“ (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Žiadny obraz? Skontroluj, či je tvoj používateľ v skupine video a či kameru nepoužíva iná aplikácia.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Spustiť gestom ruky (podržať ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Znak mieru (✌️)</value></data>
@@ -319,4 +319,120 @@ Podrobnosti sú v protokole: {1}</value></data>
   <data name="Setup.Finish" xml:space="preserve"><value>Hotovo</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>Reštartovať teraz</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision sa nepodarilo reštartovať. Zatvorte ho a otvorte znova.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>Bez filtra</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>Teplý</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>Studený</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>Čiernobiely</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>Sépia</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>Retro</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>Živé farby</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>Filmový</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>Vzhľad</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>Vyhladenie pleti</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>Zosvetliť pri slabom svetle</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>Keď je v miestnosti tma, Vision obraz zosvetlí a zníži šum.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>Farebný filter</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>Sila filtra</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>Zobraziť obrazovku „Hneď som späť”</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>po {0} s</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>Hneď som späť</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>„Hneď som späť” je zapnuté</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>Odišiel si zo záberu, preto sa zobrazuje obrazovka</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>Odišiel si zo záberu – zapol som „Hneď som späť”.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>Vitaj späť – obraz je opäť vidieť.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>Text na obrazovke</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>Nechaj prázdne pre „Hneď som späť”.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>Zobraziť „Hneď som späť”, keď odídem zo záberu</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>Vision sám skryje obraz, keď nikto nie je v zábere, a znova ho ukáže, keď sa vrátiš.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>Som späť</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Profily</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>Odstrániť profil</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>Uložiť</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>Názov profilu</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Zadaj názov (napr. Práca alebo Stream) a ulož aktuálne pozadie, efekt, obraz a súkromie. Vyber profil vyššie alebo hore v okne a prepneš všetko naraz.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>Môžeš mať najviac {0} profilov.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>Profil „{0}” bol uložený.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>Profil „{0}” bol odstránený.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>Profil „{0}” je zapnutý.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>Diagnostika</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>Zistí, čo spomaľuje obraz, a poradí, čo s tým robiť.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>Skontrolovať</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>Skryť</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>Všetko vyzerá dobre.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>Virtuálna kamera nefunguje</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>Virtuálna kamera je pripravená</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>Práve ju používa nejaká aplikácia.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>Žiadny obraz z telefónu ani kamery</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>Pripoj telefón v paneli Telefón alebo vyber kameru hore v okne.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{0} snímok/s namiesto {1}</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>Plynulý obraz: {0} snímok/s</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>Kamera posiela málo snímok, zvyčajne preto, že je v miestnosti tma. Pridaj svetlo alebo zapni zosvetlenie pri slabom svetle.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>Počítač nestíha ({0} ms na snímku)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>Vypni vyhladenie pleti alebo farebný filter, v Nastaveniach vyber grafickú kartu na odstránenie pozadia, alebo použi 720p a 30 snímok/s.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>Počítač stíha ({0} ms na snímku)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>Pripojené káblom USB</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Pripojené cez Wi-Fi</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>Hardvérové video H.264</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>Telefón posiela JPEG namiesto H.264</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>Na tomto počítači chýba dekodér H.264 (FFmpeg). Nainštaluj Vision znova.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>Telefón nemá hardvérový kodér H.264 alebo má staršiu Vision. Aktualizuj aplikáciu v telefóne.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>Vyskytli sa chyby H.264, preto Vision prešiel na JPEG. Odpoj a znova pripoj telefón.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>Pripoj telefón káblom USB, alebo sa priblíž k routeru a použi Wi-Fi 5 GHz.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>Skús iný kábel alebo port USB a zatvor ostatné aplikácie v telefóne.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>Malé oneskorenie: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>Veľké oneskorenie: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>Telefón je horúci ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>Telefón je teplý ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>Zlož obal, nedávaj telefón na slnko alebo zníž kvalitu. Horúci telefón sám spomaľuje.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>Slabá batéria telefónu ({0} %)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>Pripoj nabíjačku – Android spomaľuje fotoaparát, aby šetril batériu.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>Späť do nastavení</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>Profily</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>Uložené sady pozadia, efektu a obrazu</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>Všeobecné</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>Spúšťanie, oblasť oznámení, jazyk a aktualizácie</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>Kamera a obraz</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>Zrkadlenie, rozlíšenie a snímky za sekundu</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>Súkromie</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>Clona súkromia a obrazovka „Hneď som späť”</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>Klávesové skratky</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>Teleport a clona súkromia</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS a Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Výstup Spout2 a lokálne API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>Prenos a pomoc</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, import a sprievodca začiatkom</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Pripravujem pozadie...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Spúšťať so zapnutou clonou</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nič sa nezobrazí, kým clonu sám nevypneš.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Zapnúť clonu pri zamknutí počítača</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Po odomknutí sa clona vypne, ak bola predtým vypnutá.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision nie je spustený</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Spusti Vision na tomto počítači, aby sa zobrazil obraz z kamery.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtuálna kamera sa používa: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Upozorniť, keď aplikácia začne používať kameru</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} začal používať kameru</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Aplikácia začala používať kameru</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Nedávne použitie kamery</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Od spustenia Vision žiadna aplikácia kameru nepoužila.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – od {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Neznáma aplikácia</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Portrétne rozmazanie (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Pozadie sa rozmazáva tým viac, čím je ďalej od teba, a svetlé body sa menia na okrúhle svetlá ako na fotke z fotoaparátu.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Vodoznak</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Zobraziť vodoznak</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Umiestnenie</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Vľavo hore</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Vpravo hore</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Vľavo dole</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Vpravo dole</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Veľkosť</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Krytie</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Obrázok: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logo Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Vlastný obrázok...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Vyber obrázok vodoznaku</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Ostatní ho vidia v rohu tvojej kamery. Najlepšie vyzerá PNG s priehľadným pozadím.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Obrázok vodoznaku sa nepodarilo načítať: {0}</value></data>
 </root>

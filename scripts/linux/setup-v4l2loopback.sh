@@ -8,7 +8,7 @@ if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
 fi
 
 VIDEO_NR="${VIDEO_NR:-10}"
-CARD_LABEL="${CARD_LABEL:-Vision}"
+CARD_LABEL="${CARD_LABEL:-Vision Virtual Camera}"
 
 if command -v apt-get >/dev/null 2>&1; then
     apt-get update

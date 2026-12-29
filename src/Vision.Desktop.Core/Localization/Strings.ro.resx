@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Camera virtuală e pregătită</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Camera virtuală e în uz</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Lipsește camera virtuală (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Lipsește camera virtuală (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Cameră virtuală: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nu a putut crea camera. O folosește deja altă aplicație?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera nu a putut porni. Reinstalează Vision pentru a înregistra din nou camera.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Se așteaptă telefonul</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Se așteaptă telefonul (portul {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Conectat la {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>camera nu oferă imagine color</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>camera nu a putut porni ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>fără acces la cameră – verifică Setări → Confidențialitate → Cameră</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>altă aplicație (de ex. Teams) folosește camera – oprește-o acolo și alege în acea aplicație camera „DirectShow Softcam”</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>altă aplicație (de ex. Teams) folosește camera – oprește-o acolo și alege în acea aplicație camera „Vision Virtual Camera”</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>camera a fost deconectată</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · procesare {2:F0} ms · fundal {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefon (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Fă-mi cinste cu o cafea</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision este gratuit. Dacă îți e util, poți susține proiectul.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Cameră virtuală</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>În Teams, Zoom sau Discord, alege camera „DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>În Teams, Zoom sau Discord, alege camera „Vision Virtual Camera”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Pornește mai întâi Vision, apoi aplicația de apeluri.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Camera computerului</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>O cameră poate fi folosită de o singură aplicație odată – nu o selecta și în Teams.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Nu căuta actualizări</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Actualizări</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Verifică acum</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Lipsește camera virtuală — încarcă v4l2loopback cu card_label="Vision" (vezi README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Lipsește camera virtuală — încarcă v4l2loopback cu card_label="Vision Virtual Camera" (vezi README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Pornește odată cu sistemul</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>În Teams, Zoom, Discord sau OBS, alege camera virtuală „Vision” (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>În Teams, Zoom, Discord sau OBS, alege camera virtuală „Vision Virtual Camera” (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Nu apare imaginea? Verifică dacă utilizatorul tău e în grupul video și dacă altă aplicație nu folosește camera.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Declanșează cu un gest al mâinii (ține ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Semnul păcii (✌️)</value></data>
@@ -319,4 +319,120 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="Setup.Finish" xml:space="preserve"><value>Gata</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>Repornește acum</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision nu s-a putut reporni singur. Închide-l și deschide-l din nou.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>Fără filtru</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>Cald</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>Rece</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>Alb-negru</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>Sepia</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>Vintage</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>Viu</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>Cinematic</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>Aspect</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>Netezirea pielii</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>Luminează în lumină slabă</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>Când camera este întunecată, Vision luminează imaginea și reduce granulația.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>Filtru de culoare</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>Intensitatea filtrului</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>Afișează ecranul „Revin imediat”</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>după {0} s</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>Revin imediat</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>„Revin imediat” este activ</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>Ai ieșit din cadru, așa că ecranul este afișat</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>Ai ieșit din cadru – am activat ecranul „Revin imediat”.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>Bine ai revenit – imaginea este din nou vizibilă.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>Textul de pe ecran</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>Lasă gol pentru „Revin imediat”.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>Afișează „Revin imediat” când ies din cadru</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>Vision ascunde singur imaginea când nu e nimeni în cadru și o afișează din nou când revii.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>M-am întors</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Profiluri</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>Șterge profilul</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>Salvează</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>Numele profilului</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Scrie un nume (de exemplu Muncă sau Stream) și salvează fundalul, efectul, imaginea și confidențialitatea actuale. Alege un profil mai sus sau în partea de sus a ferestrei pentru a schimba totul deodată.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>Poți păstra cel mult {0} profiluri.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>Profilul „{0}” a fost salvat.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>Profilul „{0}” a fost șters.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>Profilul „{0}” este activ.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>Diagnosticare</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>Verifică ce încetinește imaginea și îți spune ce să faci.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>Verifică acum</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>Ascunde</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>Totul arată bine.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>Camera virtuală nu funcționează</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>Camera virtuală este pregătită</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>O aplicație o folosește acum.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>Nicio imagine de la telefon sau cameră</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>Conectează telefonul în panoul Telefon sau alege o cameră în partea de sus a ferestrei.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{0} cadre/s în loc de {1}</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>Imagine fluidă: {0} cadre/s</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>Camera trimite puține cadre, de obicei pentru că este prea întuneric. Adaugă lumină sau activează luminarea în lumină slabă.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>Computerul nu face față ({0} ms pe cadru)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>Dezactivează netezirea pielii sau filtrul de culoare, alege placa video pentru eliminarea fundalului în Setări sau folosește 720p la 30 cadre/s.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>Computerul face față ({0} ms pe cadru)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>Conectat prin cablu USB</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Conectat prin Wi-Fi</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>Video H.264 hardware</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>Telefonul trimite JPEG în loc de H.264</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>Decodorul H.264 (FFmpeg) lipsește de pe acest computer. Reinstalează Vision.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>Telefonul nu are codor H.264 hardware sau rulează un Vision mai vechi. Actualizează aplicația de pe telefon.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>Au apărut erori H.264, așa că Vision a trecut la JPEG. Deconectează și reconectează telefonul.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>Conectează telefonul prin USB sau apropie-te de router și folosește Wi-Fi de 5 GHz.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>Încearcă alt cablu sau port USB și închide celelalte aplicații de pe telefon.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>Întârziere mică: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>Întârziere mare: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>Telefonul este fierbinte ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>Telefonul este cald ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>Scoate husa, ferește telefonul de soare sau scade calitatea. Un telefon fierbinte încetinește singur.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>Baterie descărcată la telefon ({0}%)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>Conectează încărcătorul; Android încetinește camera ca să economisească bateria.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>Înapoi la setări</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>Profiluri</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>Seturi salvate de fundal, efect și imagine</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>General</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>Pornire, zona de notificare, limbă și actualizări</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>Cameră și imagine</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>Oglindire, rezoluție și cadre pe secundă</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>Confidențialitate</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>Cortina de confidențialitate și ecranul „Revin imediat”</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>Comenzi rapide</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>Teleportare și cortina de confidențialitate</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS și Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Ieșire Spout2 și API local</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>Transfer și ajutor</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, import și ghidul de început</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Se pregătește fundalul...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Pornește cu cortina activată</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nu se afișează nimic până nu dezactivezi tu cortina.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Activează cortina când calculatorul este blocat</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>La deblocare, cortina se dezactivează dacă înainte era dezactivată.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision nu rulează</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Pornește Vision pe acest calculator pentru a afișa camera.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Camera virtuală este folosită: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Anunță-mă când o aplicație începe să folosească camera</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} a început să folosească camera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>O aplicație a început să folosească camera</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Utilizarea recentă a camerei</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Nicio aplicație nu a folosit camera de la pornirea Vision.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – din {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Aplicație necunoscută</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Estompare portret (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Fundalul devine mai estompat cu cât e mai departe de tine, iar punctele luminoase devin lumini rotunde, ca într-o fotografie.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Filigran</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Afișează filigranul</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Poziție</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Stânga sus</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Dreapta sus</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Stânga jos</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Dreapta jos</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Dimensiune</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Opacitate</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Imagine: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logoul Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Imagine proprie...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Alege o imagine pentru filigran</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Ceilalți îl văd în colțul camerei tale. Un PNG cu fundal transparent arată cel mai bine.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Imaginea filigranului nu a putut fi încărcată: {0}</value></data>
 </root>

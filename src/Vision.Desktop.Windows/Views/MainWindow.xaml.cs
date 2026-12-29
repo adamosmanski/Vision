@@ -34,6 +34,7 @@ public partial class MainWindow : Window
         _tray.ExitRequested += Close;
         _viewModel.CloseRequested += Close;
         _viewModel.Updates.NotificationRequested += _tray.ShowNotification;
+        _viewModel.NotificationRequested += _tray.ShowNotification;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         _viewModel.HotkeysChanged += UpdateHotkey;
         PreviewKeyDown += OnPreviewKeyDown;

@@ -1,5 +1,5 @@
 ﻿#ifndef AppVersion
-  #define AppVersion "3.1.0"
+  #define AppVersion "5.0.0"
 #endif
 
 #define AppName "Vision"
@@ -86,18 +86,25 @@ hungarian.ConfigureFirewall=A tűzfal beállítása...
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "..\artifacts\pc\*"; DestDir: "{app}"; Excludes: "softcam.dll"; Flags: recursesubdirs createallsubdirs ignoreversion
-Source: "..\artifacts\pc\softcam.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace uninsrestartdelete
+Source: "..\artifacts\pc\*"; DestDir: "{app}"; Excludes: "VisionCamera.dll"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "..\artifacts\pc\VisionCamera.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace uninsrestartdelete
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\third_party\softcam\LICENSE"; DestDir: "{app}\licenses"; DestName: "softcam-LICENSE.txt"; Flags: ignoreversion
+
+[InstallDelete]
+Type: files; Name: "{app}\softcam.dll"
+Type: files; Name: "{app}\licenses\softcam-LICENSE.txt"
+
+[UninstallDelete]
+Type: filesandordirs; Name: "{commonappdata}\Vision\VisionCamera"
+Type: dirifempty; Name: "{commonappdata}\Vision"
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
-Filename: "{sys}\regsvr32.exe"; Parameters: "/s ""{app}\softcam.dll"""; \
+Filename: "{sys}\regsvr32.exe"; Parameters: "/s ""{app}\VisionCamera.dll"""; \
   StatusMsg: "{cm:RegisterCamera}"; Flags: runhidden waituntilterminated
 
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (obraz)"""; Flags: runhidden waituntilterminated
@@ -114,7 +121,7 @@ Filename: "{app}\{#AppExe}"; Flags: nowait runasoriginaluser; Check: ShouldRelau
 
 [UninstallRun]
 Filename: "{app}\adb\adb.exe"; Parameters: "kill-server"; Flags: runhidden waituntilterminated skipifdoesntexist; RunOnceId: "StopAdb"
-Filename: "{sys}\regsvr32.exe"; Parameters: "/u /s ""{app}\softcam.dll"""; Flags: runhidden waituntilterminated; RunOnceId: "UnregisterSoftcam"
+Filename: "{sys}\regsvr32.exe"; Parameters: "/u /s ""{app}\VisionCamera.dll"""; Flags: runhidden waituntilterminated; RunOnceId: "UnregisterVisionCamera"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (obraz)"""; Flags: runhidden waituntilterminated; RunOnceId: "RemoveFirewallFrames"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (wykrywanie)"""; Flags: runhidden waituntilterminated; RunOnceId: "RemoveFirewallDiscovery"
 
@@ -124,13 +131,30 @@ begin
   Result := WizardSilent and (ExpandConstant('{param:RELAUNCH|0}') = '1');
 end;
 
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  OldCamera: String;
+begin
+  if CurStep = ssPostInstall then
+  begin
+    OldCamera := ExpandConstant('{app}\softcam.dll');
+    if FileExists(OldCamera) and not DeleteFile(OldCamera) then
+      RestartReplace(OldCamera, '');
+  end;
+end;
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Adb: String;
+  OldCamera: String;
   ResultCode: Integer;
 begin
   Adb := ExpandConstant('{app}\adb\adb.exe');
   if FileExists(Adb) then
     Exec(Adb, 'kill-server', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec(ExpandConstant('{sys}\net.exe'), 'stop FrameServer /y', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  OldCamera := ExpandConstant('{app}\softcam.dll');
+  if FileExists(OldCamera) then
+    Exec(ExpandConstant('{sys}\regsvr32.exe'), '/u /s "' + OldCamera + '"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Result := '';
 end;

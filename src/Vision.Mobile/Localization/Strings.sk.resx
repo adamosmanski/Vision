@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps funguje len na telefónoch, ktoré to podporujú, a telefón viac zaťažuje.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Stmaviť obrazovku</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision stále posiela video. Ťuknutím obrazovku prebudíš.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>V Teams, Zoome alebo prehliadači vyber kameru Vision – vo Windows sa volá „DirectShow Softcam“.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>V Teams, Zoome alebo prehliadači vyber kameru Vision – vo Windows sa volá „Vision Virtual Camera“.</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>USB kábel</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Zapni možnosti pre vývojárov: v Nastaveniach → Informácie o telefóne ťukni 7-krát na „Číslo zostavy“.
 2. V možnostiach pre vývojárov zapni „Ladenie cez USB“.

@@ -2,6 +2,11 @@
 
 ## Supported versions
 
+| Version | Security fixes |
+|---|---|
+| 5.0.x | yes |
+| older | no - please update |
+
 Only the latest release of Vision gets security fixes. The Windows app and the phone app update themselves, so please make sure you run the newest version before reporting.
 
 ## Reporting a vulnerability
@@ -17,4 +22,5 @@ Areas that are especially interesting:
 - pairing and the encrypted connection between the phone and the computer,
 - the local API (`127.0.0.1`, token protected),
 - the update mechanism of the Windows and Android apps,
+- Vision Virtual Camera (`VisionCamera.dll`): it runs inside other apps (DirectShow) and inside the Windows Camera Frame Server service (Media Foundation), and talks to Vision through the shared memory `Local\VisionCamera` and `Global\VisionCamera`,
 - importing `.vision` settings files.

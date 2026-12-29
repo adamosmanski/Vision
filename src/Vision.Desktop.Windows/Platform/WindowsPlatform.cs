@@ -48,7 +48,7 @@ public sealed class WindowsPlatform : IDesktopPlatform
 
     public ICameraSource CreateCamera() => new LocalCamera();
 
-    public IVirtualCamera CreateVirtualCamera() => new SoftcamCamera();
+    public IVirtualCamera CreateVirtualCamera() => new VisionCamera();
 
     public bool SupportsSpout => true;
 
@@ -57,6 +57,9 @@ public sealed class WindowsPlatform : IDesktopPlatform
     public string DescribeVirtualCameraError(Exception error) => error is DllNotFoundException
         ? Loc.T("VirtualCam.Missing")
         : Loc.T("VirtualCam.Error", error.Message);
+
+    public byte[] RenderCard(string title, string? subtitle, int width, int height) =>
+        CardRenderer.Render(title, subtitle, width, height);
 
     public object CreateColorBrush(byte red, byte green, byte blue)
     {
@@ -75,5 +78,33 @@ public sealed class WindowsPlatform : IDesktopPlatform
     {
         add => ThemeManager.Changed += value;
         remove => ThemeManager.Changed -= value;
+    }
+
+    private Action<bool>? _sessionLockChanged;
+
+    public bool SupportsSessionLock => true;
+
+    public event Action<bool>? SessionLockChanged
+    {
+        add
+        {
+            if (_sessionLockChanged is null)
+                Microsoft.Win32.SystemEvents.SessionSwitch += OnSessionSwitch;
+            _sessionLockChanged += value;
+        }
+        remove
+        {
+            _sessionLockChanged -= value;
+            if (_sessionLockChanged is null)
+                Microsoft.Win32.SystemEvents.SessionSwitch -= OnSessionSwitch;
+        }
+    }
+
+    private void OnSessionSwitch(object? sender, Microsoft.Win32.SessionSwitchEventArgs e)
+    {
+        if (e.Reason == Microsoft.Win32.SessionSwitchReason.SessionLock)
+            _sessionLockChanged?.Invoke(true);
+        else if (e.Reason == Microsoft.Win32.SessionSwitchReason.SessionUnlock)
+            _sessionLockChanged?.Invoke(false);
     }
 }

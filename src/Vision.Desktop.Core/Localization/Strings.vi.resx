@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Bộ xử lý (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Camera ảo đã sẵn sàng</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Camera ảo đang được dùng</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Thiếu camera ảo (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Thiếu camera ảo (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Camera ảo: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam không thể tạo camera. Có ứng dụng khác đang dùng nó không?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Không thể khởi động Vision Virtual Camera. Hãy cài đặt lại Vision để đăng ký lại camera.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Đang chờ điện thoại</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Đang chờ điện thoại (cổng {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Đã kết nối với {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>camera không cung cấp hình ảnh màu</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>không thể khởi động camera ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>không có quyền truy cập camera – kiểm tra Cài đặt → Quyền riêng tư → Camera</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>một ứng dụng khác (ví dụ Teams) đang dùng camera – hãy tắt nó ở đó và chọn camera “DirectShow Softcam” trong ứng dụng đó</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>một ứng dụng khác (ví dụ Teams) đang dùng camera – hãy tắt nó ở đó và chọn camera “Vision Virtual Camera” trong ứng dụng đó</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>camera đã bị ngắt kết nối</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · xử lý {2:F0} ms · nền {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Điện thoại (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Mời tôi một ly cà phê</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ dự án.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Camera ảo</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Trong Teams, Zoom hoặc Discord, hãy chọn camera “DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Trong Teams, Zoom hoặc Discord, hãy chọn camera “Vision Virtual Camera”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Mở Vision trước, sau đó mới mở ứng dụng gọi.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Camera máy tính</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Mỗi lúc chỉ một ứng dụng có thể dùng camera – đừng chọn nó trong Teams nữa.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Không kiểm tra cập nhật</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Cập nhật</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Kiểm tra ngay</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Thiếu camera ảo — hãy nạp v4l2loopback với card_label="Vision" (xem README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Thiếu camera ảo — hãy nạp v4l2loopback với card_label="Vision Virtual Camera" (xem README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Khởi động cùng hệ thống</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Trong Teams, Zoom, Discord hoặc OBS, hãy chọn camera ảo “Vision” (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Trong Teams, Zoom, Discord hoặc OBS, hãy chọn camera ảo “Vision Virtual Camera” (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Không có hình? Hãy chắc chắn người dùng của bạn thuộc nhóm video và không có ứng dụng khác đang dùng camera.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Kích hoạt bằng cử chỉ tay (giữ ~0,5 giây)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Dấu hiệu chữ V (✌️)</value></data>
@@ -319,4 +319,120 @@ Chi tiết có trong nhật ký: {1}</value></data>
   <data name="Setup.Finish" xml:space="preserve"><value>Xong</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>Khởi động lại ngay</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision không thể tự khởi động lại. Hãy đóng và mở lại.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>Không có bộ lọc</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>Ấm</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>Lạnh</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>Đen trắng</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>Nâu đỏ</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>Cổ điển</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>Rực rỡ</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>Điện ảnh</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>Diện mạo</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>Làm mịn da</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>Làm sáng khi thiếu sáng</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>Khi phòng tối, Vision làm sáng hình ảnh và giảm nhiễu hạt.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>Bộ lọc màu</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>Cường độ bộ lọc</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>Hiện màn hình “Quay lại ngay”</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>sau {0} giây</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>Quay lại ngay</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>Đang hiện “Quay lại ngay”</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>Bạn đã ra khỏi khung hình nên màn hình được hiển thị</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>Bạn đã ra khỏi khung hình – đã bật màn hình “Quay lại ngay”.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>Chào mừng trở lại – hình ảnh đã hiển thị lại.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>Chữ trên màn hình</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>Để trống để hiện “Quay lại ngay”.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>Hiện “Quay lại ngay” khi tôi ra khỏi khung hình</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>Vision tự ẩn hình ảnh khi không có ai trong khung hình và hiện lại khi bạn quay lại.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>Tôi đã quay lại</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Hồ sơ</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>Xóa hồ sơ</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>Tên hồ sơ</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Nhập tên (ví dụ Công việc hoặc Phát trực tiếp) và lưu nền, hiệu ứng, hình ảnh và quyền riêng tư hiện tại. Chọn hồ sơ ở trên hoặc ở đầu cửa sổ để đổi tất cả cùng lúc.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>Bạn có thể lưu tối đa {0} hồ sơ.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>Đã lưu hồ sơ “{0}”.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>Đã xóa hồ sơ “{0}”.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>Đã bật hồ sơ “{0}”.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>Chẩn đoán</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>Kiểm tra điều gì làm chậm hình ảnh và cho bạn biết cách khắc phục.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>Kiểm tra ngay</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>Ẩn</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>Mọi thứ đều ổn.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>Camera ảo không hoạt động</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>Camera ảo đã sẵn sàng</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>Một ứng dụng đang dùng camera này.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>Không có hình ảnh từ điện thoại hoặc camera</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>Kết nối điện thoại trong bảng Điện thoại hoặc chọn camera ở đầu cửa sổ.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{0} khung hình/giây thay vì {1}</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>Hình ảnh mượt: {0} khung hình/giây</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>Camera gửi ít khung hình, thường do phòng quá tối. Hãy thêm ánh sáng hoặc bật làm sáng khi thiếu sáng.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>Máy tính không theo kịp ({0} ms mỗi khung hình)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>Tắt làm mịn da hoặc bộ lọc màu, chọn card đồ họa để xóa nền trong Cài đặt, hoặc dùng 720p và 30 khung hình/giây.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>Máy tính theo kịp ({0} ms mỗi khung hình)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>Kết nối bằng cáp USB</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Kết nối qua Wi-Fi</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>Video H.264 phần cứng</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>Điện thoại gửi JPEG thay vì H.264</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>Máy tính này thiếu bộ giải mã H.264 (FFmpeg). Hãy cài lại Vision để khôi phục.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>Điện thoại không có bộ mã hóa H.264 phần cứng hoặc dùng Vision cũ. Hãy cập nhật ứng dụng trên điện thoại.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>Đã xảy ra lỗi H.264 nên Vision chuyển sang JPEG. Hãy ngắt và kết nối lại điện thoại.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>Cắm điện thoại bằng cáp USB, hoặc đến gần bộ định tuyến và dùng Wi-Fi 5 GHz.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>Thử cáp hoặc cổng USB khác và đóng các ứng dụng khác trên điện thoại.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>Độ trễ thấp: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>Độ trễ cao: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>Điện thoại đang nóng ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>Điện thoại đang ấm ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>Tháo ốp, để điện thoại tránh nắng hoặc giảm chất lượng. Điện thoại nóng sẽ tự chạy chậm lại.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>Pin điện thoại yếu ({0}%)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>Hãy cắm sạc; Android làm chậm camera để tiết kiệm pin.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>Quay lại cài đặt</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>Hồ sơ</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>Bộ nền, hiệu ứng và hình ảnh đã lưu</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>Chung</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>Khởi động, khay hệ thống, ngôn ngữ và cập nhật</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>Camera và hình ảnh</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>Lật gương, độ phân giải và khung hình/giây</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>Quyền riêng tư</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>Rèm riêng tư và màn hình “Quay lại ngay”</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>Dịch chuyển và rèm riêng tư</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS và Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Đầu ra Spout2 và API cục bộ</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>Chuyển máy và trợ giúp</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Xuất, nhập và hướng dẫn bắt đầu</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Đang chuẩn bị nền...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Khởi động với rèm bật</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Không hiển thị gì cho đến khi bạn tự tắt rèm.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Bật rèm khi khóa máy tính</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Khi mở khóa, rèm tự tắt nếu trước đó đang tắt.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision chưa chạy</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Hãy mở Vision trên máy tính này để hiển thị camera.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Camera ảo đang được dùng: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Thông báo khi ứng dụng bắt đầu dùng camera</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} bắt đầu dùng camera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Một ứng dụng bắt đầu dùng camera</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Lần dùng camera gần đây</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Chưa có ứng dụng nào dùng camera kể từ khi mở Vision.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – từ {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Ứng dụng không xác định</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Làm mờ chân dung (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Nền càng xa bạn càng mờ và các điểm sáng biến thành đốm sáng tròn, như ảnh chụp từ máy ảnh.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Hình mờ</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Hiện hình mờ</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Vị trí</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Trên bên trái</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Trên bên phải</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Dưới bên trái</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Dưới bên phải</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Kích thước</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Độ mờ</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Ảnh: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logo Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Ảnh của bạn...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Chọn ảnh hình mờ</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Người khác thấy nó ở góc camera của bạn. PNG nền trong suốt trông đẹp nhất.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Không tải được ảnh hình mờ: {0}</value></data>
 </root>

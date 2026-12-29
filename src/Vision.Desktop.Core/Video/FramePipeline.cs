@@ -21,10 +21,20 @@ public sealed class FramePipeline : IDisposable
     public ImageAdjuster Adjuster { get; } = new();
 
     public FrameCropper Cropper { get; } = new();
-    private BackgroundCompositor? _compositor;
+
+    public ImageEnhancer Enhancer { get; } = new();
+
+    public ColorFilter Filter { get; } = new();
+
+    public Watermark Watermark { get; } = new();
+
+    public long DroppedFrames => Interlocked.Read(ref _dropped);
+    private volatile BackgroundCompositor? _compositor;
+    private volatile bool _resetTeleport;
     private readonly byte[] _output = new byte[OutputFormat.BufferSize];
     private readonly Mat _raw = new();
     private int _busy;
+    private long _dropped;
     private int _userRotation;
     private volatile bool _mirror;
     public double ProcessingMs { get; private set; }
@@ -51,14 +61,22 @@ public sealed class FramePipeline : IDisposable
 
     public void Submit(byte[] jpeg, int deviceRotation)
     {
-        if (Interlocked.Exchange(ref _busy, 1) == 1) return;
+        if (Interlocked.Exchange(ref _busy, 1) == 1)
+        {
+            Interlocked.Increment(ref _dropped);
+            return;
+        }
 
         Process(deviceRotation, (rotation, mirror) => _composer.Compose(jpeg, rotation, mirror, _output));
     }
 
     public void SubmitRaw(byte[] bgra, int width, int height)
     {
-        if (Interlocked.Exchange(ref _busy, 1) == 1) return;
+        if (Interlocked.Exchange(ref _busy, 1) == 1)
+        {
+            Interlocked.Increment(ref _dropped);
+            return;
+        }
 
         try
         {
@@ -76,7 +94,11 @@ public sealed class FramePipeline : IDisposable
 
     public void SubmitDecoded(Mat bgr, int deviceRotation)
     {
-        if (Interlocked.Exchange(ref _busy, 1) == 1) return;
+        if (Interlocked.Exchange(ref _busy, 1) == 1)
+        {
+            Interlocked.Increment(ref _dropped);
+            return;
+        }
 
         try
         {
@@ -93,7 +115,11 @@ public sealed class FramePipeline : IDisposable
 
     public void SubmitBgr(byte[] bgr, int width, int height)
     {
-        if (Interlocked.Exchange(ref _busy, 1) == 1) return;
+        if (Interlocked.Exchange(ref _busy, 1) == 1)
+        {
+            Interlocked.Increment(ref _dropped);
+            return;
+        }
 
         try
         {
@@ -123,6 +149,7 @@ public sealed class FramePipeline : IDisposable
                     ApplyImageStages();
                     PreBackgroundFrame?.Invoke(_output);
                     ApplyBackground();
+                    ApplyWatermark();
                     ProcessingMs = ProcessingMs * 0.9 + Stopwatch.GetElapsedTime(started).TotalMilliseconds * 0.1;
                     FrameReady?.Invoke(_output);
                 }
@@ -140,6 +167,21 @@ public sealed class FramePipeline : IDisposable
             using var frame = Mat.FromPixelData(OutputFormat.Height, OutputFormat.Width, MatType.CV_8UC3, _output);
             Cropper.Apply(frame);
             Adjuster.Apply(frame);
+            Enhancer.Apply(frame);
+            Filter.Apply(frame);
+        }
+        catch (OpenCVException ex)
+        {
+            StageFailed?.Invoke(Loc.T("Pipeline.ImageFailed", ex.Message));
+        }
+    }
+
+    private void ApplyWatermark()
+    {
+        try
+        {
+            using var frame = Mat.FromPixelData(OutputFormat.Height, OutputFormat.Width, MatType.CV_8UC3, _output);
+            Watermark.Apply(frame);
         }
         catch (OpenCVException ex)
         {
@@ -153,14 +195,20 @@ public sealed class FramePipeline : IDisposable
         {
             CurrentAlpha = null;
             CurrentAlphaColor = null;
-            if (_compositor is null) return;
+            if (_resetTeleport)
+            {
+                _resetTeleport = false;
+                Teleport.Reset();
+            }
+            var compositor = _compositor;
+            if (compositor is null) return;
             try
             {
-                _compositor.Apply(_output, Teleport);
-                if (_compositor.HasAlpha)
+                compositor.Apply(_output, Teleport);
+                if (compositor.HasAlpha)
                 {
-                    CurrentAlpha = _compositor.Alpha;
-                    CurrentAlphaColor = _compositor.AlphaColor;
+                    CurrentAlpha = compositor.Alpha;
+                    CurrentAlphaColor = compositor.AlphaColor;
                 }
             }
             catch (Exception ex) when (ex is OnnxRuntimeException or OpenCVException)
@@ -172,11 +220,15 @@ public sealed class FramePipeline : IDisposable
     }
     public void SetBackgroundCompositor(BackgroundCompositor? compositor)
     {
+        _compositor = compositor;
+        if (compositor is null)
+            _resetTeleport = true;
+    }
+
+    public void WaitForCurrentFrame()
+    {
         lock (_stageLock)
         {
-            _compositor = compositor;
-            if (compositor is null)
-                Teleport.Reset();
         }
     }
     public void Dispose()
@@ -186,5 +238,8 @@ public sealed class FramePipeline : IDisposable
         Teleport.Dispose();
         Cropper.Dispose();
         Adjuster.Dispose();
+        Enhancer.Dispose();
+        Filter.Dispose();
+        Watermark.Dispose();
     }
 }

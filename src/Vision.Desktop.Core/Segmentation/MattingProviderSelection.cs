@@ -16,7 +16,7 @@ public static class MattingProviderSelection
             {
                 return (createGpu(), gpuProviderName);
             }
-            catch (Exception ex) when (ex is OnnxRuntimeException or EntryPointNotFoundException or DllNotFoundException)
+            catch (Exception ex) when (ex is OnnxRuntimeException or EntryPointNotFoundException or DllNotFoundException or TypeInitializationException)
             {
                 return (createCpu(), "CPU");
             }

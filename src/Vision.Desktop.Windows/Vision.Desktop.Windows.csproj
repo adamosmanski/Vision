@@ -52,11 +52,37 @@
   </None>
 </ItemGroup>
 
-<ItemGroup>
-  <None Include="..\..\third_party\softcam\softcam.dll" Link="softcam.dll">
-    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-  </None>
-</ItemGroup>
+<PropertyGroup>
+  <VisionCameraProject>..\Vision.Camera.Windows\Vision.Camera.Windows.vcxproj</VisionCameraProject>
+  <VisionCameraDll>..\Vision.Camera.Windows\bin\x64\$(Configuration)\VisionCamera.dll</VisionCameraDll>
+</PropertyGroup>
+
+<Target Name="BuildVisionCamera" BeforeTargets="BeforeBuild;AssignTargetPaths" Condition="'$(MSBuildRuntimeType)' == 'Full'">
+  <MSBuild Projects="$(VisionCameraProject)" Properties="Configuration=$(Configuration);Platform=x64" Targets="Build" />
+</Target>
+
+<Target Name="CopyVisionCamera" AfterTargets="Build">
+  <Error Condition="!Exists('$(VisionCameraDll)')" Text="VisionCamera.dll is missing. Build src\Vision.Camera.Windows\Vision.Camera.Windows.vcxproj (x64, $(Configuration)) in Visual Studio or with msbuild first." />
+  <PropertyGroup>
+    <VisionCameraTarget>$(OutDir)VisionCamera.dll</VisionCameraTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <OldVisionCamera Include="$(OutDir)VisionCamera.dll.*.old" />
+  </ItemGroup>
+  <Delete Files="@(OldVisionCamera)" ContinueOnError="true" />
+  <Copy SourceFiles="$(VisionCameraDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Retries="0" ContinueOnError="true" />
+  <PropertyGroup>
+    <VisionCameraStale Condition="Exists('$(VisionCameraTarget)') And $([System.IO.File]::GetLastWriteTime('$(VisionCameraTarget)').Ticks) &lt; $([System.IO.File]::GetLastWriteTime('$(VisionCameraDll)').Ticks)">true</VisionCameraStale>
+  </PropertyGroup>
+  <Move Condition="'$(VisionCameraStale)' == 'true'" SourceFiles="$(VisionCameraTarget)" DestinationFiles="$(VisionCameraTarget).$([System.DateTime]::UtcNow.Ticks).old" ContinueOnError="true" />
+  <Copy Condition="'$(VisionCameraStale)' == 'true'" SourceFiles="$(VisionCameraDll)" DestinationFolder="$(OutDir)" Retries="0" ContinueOnError="true" />
+  <Message Importance="high" Condition="'$(VisionCameraStale)' == 'true'" Text="VisionCamera.dll updated. The Windows Camera Frame Server still uses the old copy until it restarts: close apps that use the camera and run 'net stop FrameServer' as administrator (or restart the computer)." />
+  <Warning Condition="Exists('$(VisionCameraTarget)') And $([System.IO.File]::GetLastWriteTime('$(VisionCameraTarget)').Ticks) &lt; $([System.IO.File]::GetLastWriteTime('$(VisionCameraDll)').Ticks)" Text="VisionCamera.dll could not be updated in $(OutDir)." />
+</Target>
+
+<Target Name="PublishVisionCamera" AfterTargets="Publish">
+  <Copy SourceFiles="$(VisionCameraDll)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+</Target>
   
 <ItemGroup>
   <None Update="Assets\Backgrounds\black.png">

@@ -92,14 +92,10 @@
         <Grid x:Name="Root" RowDefinitions="Auto,Auto,*">
 
             <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10" Padding="16,10,12,4">
-                <Border WidthRequest="32" HeightRequest="32" StrokeThickness="0"
-                        BackgroundColor="{StaticResource Accent}" StrokeShape="RoundRectangle 9"
-                        VerticalOptions="Center">
-                    <Label Text="V" TextColor="White" FontSize="17" FontAttributes="Bold"
-                           HorizontalOptions="Center" VerticalOptions="Center" />
-                </Border>
+                <Image Source="vision_logo.png" WidthRequest="30" HeightRequest="30" Aspect="AspectFit"
+                       VerticalOptions="Center" SemanticProperties.Description="Vision" />
                 <Label Grid.Column="1" Text="Vision" TextColor="{DynamicResource TextPrimary}" FontSize="20" FontAttributes="Bold"
-                       VerticalOptions="Center" />
+                       VerticalOptions="Center" Margin="-2,0,0,0" SemanticProperties.HeadingLevel="Level1" />
 
                 <Border Grid.Column="2" Padding="10,6" StrokeThickness="0" VerticalOptions="Center" HorizontalOptions="End"
                         BackgroundColor="{DynamicResource Card}" StrokeShape="RoundRectangle 14">

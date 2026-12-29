@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>प्रोसेसर (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>वर्चुअल कैमरा तैयार है</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>वर्चुअल कैमरा उपयोग में है</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>वर्चुअल कैमरा नहीं मिला (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>वर्चुअल कैमरा नहीं मिला (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>वर्चुअल कैमरा: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam कैमरा नहीं बना सका। क्या कोई दूसरा ऐप इसे पहले से उपयोग कर रहा है?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera शुरू नहीं हो सका. कैमरा फिर से रजिस्टर करने के लिए Vision दोबारा इंस्टॉल करें.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>फ़ोन की प्रतीक्षा हो रही है</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>फ़ोन की प्रतीक्षा हो रही है (पोर्ट {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>{0} से कनेक्ट है</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>कैमरा रंगीन छवि नहीं देता</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>कैमरा शुरू नहीं हो सका ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>कैमरे की अनुमति नहीं है – सेटिंग्स → गोपनीयता → कैमरा देखें</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>कोई दूसरा ऐप (जैसे Teams) कैमरा उपयोग कर रहा है – उसे वहाँ बंद करें और उस ऐप में “DirectShow Softcam” कैमरा चुनें</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>कोई दूसरा ऐप (जैसे Teams) कैमरा उपयोग कर रहा है – उसे वहाँ बंद करें और उस ऐप में “Vision Virtual Camera” कैमरा चुनें</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>कैमरा डिस्कनेक्ट हो गया</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · प्रोसेसिंग {2:F0} ms · बैकग्राउंड {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>फ़ोन (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ मुझे एक कॉफ़ी पिलाएँ</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision मुफ़्त है। अगर यह उपयोगी लगे, तो आप प्रोजेक्ट का समर्थन कर सकते हैं.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>वर्चुअल कैमरा</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom या Discord में “DirectShow Softcam” कैमरा चुनें.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom या Discord में “Vision Virtual Camera” कैमरा चुनें.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>पहले Vision शुरू करें, फिर कॉलिंग ऐप.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>कंप्यूटर कैमरा</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>एक समय में केवल एक ऐप कैमरा उपयोग कर सकता है – इसे Teams में भी न चुनें.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>अपडेट न जाँचें</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>अपडेट</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>अभी जाँचें</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>वर्चुअल कैमरा नहीं मिला — card_label="Vision" के साथ v4l2loopback लोड करें (README देखें)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>वर्चुअल कैमरा नहीं मिला — card_label="Vision Virtual Camera" के साथ v4l2loopback लोड करें (README देखें)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>सिस्टम के साथ शुरू करें</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord या OBS में “Vision” वर्चुअल कैमरा (v4l2loopback) चुनें.</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord या OBS में “Vision Virtual Camera” वर्चुअल कैमरा (v4l2loopback) चुनें.</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>तस्वीर नहीं दिख रही? जाँचें कि आपका उपयोगकर्ता video समूह में है और कोई दूसरा ऐप कैमरा उपयोग नहीं कर रहा.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>हाथ के इशारे से चालू करें (~0.5 सेकंड रोकें)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>शांति का निशान (✌️)</value></data>
@@ -319,4 +319,120 @@
   <data name="Setup.Finish" xml:space="preserve"><value>हो गया</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>अभी फिर से शुरू करें</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision खुद फिर से शुरू नहीं हो सका. इसे बंद करके फिर से खोलें.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>कोई फ़िल्टर नहीं</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>गर्म</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>ठंडा</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>श्वेत-श्याम</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>सीपिया</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>विंटेज</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>चटकीला</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>सिनेमाई</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>रूप</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>त्वचा को चिकना करना</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>कम रोशनी में चमक बढ़ाएं</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>कमरे में अंधेरा होने पर Vision तस्वीर को चमकदार बनाता है और दाने कम करता है.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>रंग फ़िल्टर</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>फ़िल्टर की तीव्रता</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>“अभी आता हूं” स्क्रीन दिखाएं</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>{0} सेकंड बाद</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>अभी आता हूं</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>“अभी आता हूं” चालू है</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>आप फ़्रेम से बाहर गए, इसलिए स्क्रीन दिख रही है</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>आप फ़्रेम से बाहर गए – “अभी आता हूं” स्क्रीन चालू है.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>वापसी पर स्वागत है – तस्वीर फिर से दिख रही है.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>स्क्रीन पर टेक्स्ट</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>“अभी आता हूं” के लिए खाली छोड़ें.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>फ़्रेम से बाहर जाने पर “अभी आता हूं” दिखाएं</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>फ़्रेम में कोई न होने पर Vision खुद तस्वीर छिपा देता है और आपके लौटने पर फिर दिखाता है.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>मैं आ गया</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>प्रोफ़ाइल</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>प्रोफ़ाइल हटाएं</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>प्रोफ़ाइल का नाम</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>नाम लिखें (जैसे काम या स्ट्रीम) और मौजूदा बैकग्राउंड, इफ़ेक्ट, तस्वीर और प्राइवेसी सहेजें. सब कुछ एक साथ बदलने के लिए ऊपर या विंडो के शीर्ष पर प्रोफ़ाइल चुनें.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>आप अधिकतम {0} प्रोफ़ाइल रख सकते हैं.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>प्रोफ़ाइल “{0}” सहेजी गई.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>प्रोफ़ाइल “{0}” हटाई गई.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>प्रोफ़ाइल “{0}” चालू है.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>जांच</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>जांचता है कि तस्वीर को क्या धीमा कर रहा है और बताता है कि क्या करें.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>अभी जांचें</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>छिपाएं</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>सब ठीक लग रहा है.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>वर्चुअल कैमरा काम नहीं कर रहा</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>वर्चुअल कैमरा तैयार है</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>अभी कोई ऐप इसका उपयोग कर रहा है.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>फ़ोन या कैमरे से कोई तस्वीर नहीं</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>फ़ोन पैनल में फ़ोन जोड़ें या विंडो के ऊपर कैमरा चुनें.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{1} की जगह {0} फ़्रेम प्रति सेकंड</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>सहज तस्वीर: {0} फ़्रेम प्रति सेकंड</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>कैमरा कम फ़्रेम भेज रहा है, अक्सर कमरे में अंधेरा होने से. रोशनी बढ़ाएं या कम रोशनी में चमक बढ़ाना चालू करें.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>कंप्यूटर साथ नहीं दे पा रहा ({0} ms प्रति फ़्रेम)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>त्वचा चिकनी करना या रंग फ़िल्टर बंद करें, सेटिंग्स में बैकग्राउंड हटाने के लिए ग्राफ़िक्स कार्ड चुनें, या 720p और 30 फ़्रेम प्रति सेकंड इस्तेमाल करें.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>कंप्यूटर साथ दे रहा है ({0} ms प्रति फ़्रेम)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>USB केबल से जुड़ा</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Wi-Fi से जुड़ा</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>हार्डवेयर H.264 वीडियो</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>फ़ोन H.264 की जगह JPEG भेज रहा है</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>इस कंप्यूटर पर H.264 डिकोडर (FFmpeg) नहीं है. इसे वापस लाने के लिए Vision फिर से इंस्टॉल करें.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>फ़ोन में हार्डवेयर H.264 एनकोडर नहीं है या Vision पुराना है. फ़ोन ऐप अपडेट करें.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>H.264 में त्रुटियां हुईं, इसलिए Vision JPEG पर चला गया. फ़ोन डिस्कनेक्ट करके फिर से जोड़ें.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>फ़ोन को USB केबल से जोड़ें, या राउटर के पास जाएं और 5 GHz Wi-Fi इस्तेमाल करें.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>कोई दूसरा USB केबल या पोर्ट आज़माएं और फ़ोन पर दूसरे ऐप बंद करें.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>कम देरी: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>ज़्यादा देरी: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>फ़ोन गर्म है ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>फ़ोन गुनगुना है ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>कवर हटाएं, फ़ोन को धूप से दूर रखें या क्वालिटी घटाएं. गर्म फ़ोन खुद धीमा हो जाता है.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>फ़ोन की बैटरी कम है ({0}%)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>चार्जर लगाएं; बैटरी बचाने के लिए Android कैमरे को धीमा कर देता है.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>सेटिंग्स पर वापस</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>प्रोफ़ाइल</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>बैकग्राउंड, इफ़ेक्ट और तस्वीर के सहेजे सेट</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>सामान्य</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>स्टार्टअप, ट्रे, भाषा और अपडेट</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>कैमरा और तस्वीर</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>मिरर, रिज़ॉल्यूशन और फ़्रेम प्रति सेकंड</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>प्राइवेसी</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>प्राइवेसी पर्दा और “अभी आता हूं” स्क्रीन</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>कीबोर्ड शॉर्टकट</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>टेलीपोर्ट और प्राइवेसी पर्दा</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS और Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 आउटपुट और लोकल API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>स्थानांतरण और मदद</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>निर्यात, आयात और शुरुआती गाइड</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>बैकग्राउंड तैयार हो रहा है...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>पर्दा चालू रखकर शुरू करें</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>जब तक आप खुद पर्दा बंद नहीं करते, कुछ नहीं दिखाया जाता.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>कंप्यूटर लॉक होने पर पर्दा चालू करें</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>अनलॉक करने पर, अगर पर्दा पहले बंद था तो वह फिर से बंद हो जाता है.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision चल नहीं रहा है</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>अपना कैमरा दिखाने के लिए इस कंप्यूटर पर Vision शुरू करें.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>वर्चुअल कैमरा उपयोग में: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>कोई ऐप कैमरा उपयोग करना शुरू करे तो बताएं</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} ने कैमरा उपयोग करना शुरू किया</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>किसी ऐप ने कैमरा उपयोग करना शुरू किया</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>हाल का कैमरा उपयोग</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Vision शुरू होने के बाद किसी ऐप ने कैमरा उपयोग नहीं किया.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} से</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>अज्ञात ऐप</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>पोर्ट्रेट ब्लर (बोकेह)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>पृष्ठभूमि आपसे जितनी दूर होती है उतनी धुंधली होती है और चमकीले बिंदु कैमरे की फ़ोटो जैसी गोल रोशनी बन जाते हैं.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>वॉटरमार्क</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>वॉटरमार्क दिखाएं</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>स्थान</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>ऊपर बाएं</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>ऊपर दाएं</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>नीचे बाएं</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>नीचे दाएं</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>आकार</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>अपारदर्शिता</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>छवि: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision लोगो</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>अपनी छवि...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision लोगो</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>वॉटरमार्क की छवि चुनें</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>दूसरे इसे आपके कैमरे के कोने में देखते हैं. पारदर्शी पृष्ठभूमि वाली PNG सबसे अच्छी दिखती है.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>वॉटरमार्क की छवि लोड नहीं हो सकी: {0}</value></data>
 </root>

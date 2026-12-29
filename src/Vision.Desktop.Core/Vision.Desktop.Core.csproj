@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.32.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.24.4" />
     <PackageReference Include="OpenCvSharp4" Version="4.14.0.20261127" />
     <PackageReference Include="QRCoder" Version="1.6.0" />
   </ItemGroup>
@@ -20,6 +20,10 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Vision.Desktop.Core.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\watermark.png" LogicalName="Vision.Watermark.png" />
   </ItemGroup>
 
 </Project>

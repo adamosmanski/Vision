@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>处理器 (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>虚拟摄像头已就绪</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>虚拟摄像头使用中</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>缺少虚拟摄像头 (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>缺少虚拟摄像头 (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>虚拟摄像头: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam 无法创建摄像头。是否已有其他应用在使用?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>无法启动 Vision Virtual Camera。请重新安装 Vision 以重新注册摄像头。</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>正在等待手机</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>正在等待手机 (端口 {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>已连接到 {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>摄像头未提供彩色画面</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>无法启动摄像头 ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>无权访问摄像头 – 请检查 设置 → 隐私 → 摄像头</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>其他应用 (如 Teams) 正在使用摄像头 – 请在该应用中关闭它，并选择“DirectShow Softcam”摄像头</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>其他应用 (如 Teams) 正在使用摄像头 – 请在该应用中关闭它，并选择“Vision Virtual Camera”摄像头</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>摄像头已断开</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · 处理 {2:F0} ms · 背景 {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>手机 (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ 请我喝杯咖啡</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision 是免费的。如果它对你有帮助，欢迎支持这个项目。</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>虚拟摄像头</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中选择“DirectShow Softcam”摄像头。</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中选择“Vision Virtual Camera”摄像头。</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>请先启动 Vision，再启动通话应用。</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>电脑摄像头</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>一个摄像头同时只能被一个应用使用 – 请不要在 Teams 中同时选择它。</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>不检查更新</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>更新</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>立即检查</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>缺少虚拟摄像头 — 请加载 v4l2loopback 并设置 card_label="Vision"（参见 README）</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>缺少虚拟摄像头 — 请加载 v4l2loopback 并设置 card_label="Vision Virtual Camera"（参见 README）</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>随系统启动</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中选择“Vision”虚拟摄像头（v4l2loopback）。</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中选择“Vision Virtual Camera”虚拟摄像头（v4l2loopback）。</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>没有画面？请确认当前用户在 video 组中，并且没有其他应用正在使用该摄像头。</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>使用手势触发（保持约 0.5 秒）</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>剪刀手 (✌️)</value></data>
@@ -319,4 +319,120 @@
   <data name="Setup.Finish" xml:space="preserve"><value>完成</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>立即重启</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision 无法自行重启。请关闭后重新打开。</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>无滤镜</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>暖色</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>冷色</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>黑白</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>怀旧棕</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>复古</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>鲜艳</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>电影感</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>外观</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>美肤</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>弱光时提亮</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>房间较暗时，Vision 会提亮画面并减少噪点。</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>色彩滤镜</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>滤镜强度</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>显示“马上回来”画面</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>{0} 秒后</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>马上回来</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>正在显示“马上回来”</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>你已离开画面，正在显示提示画面</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>你已离开画面，已显示“马上回来”。</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>欢迎回来，画面已恢复显示。</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>画面文字</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>留空则显示“马上回来”。</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>离开画面时显示“马上回来”</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>画面中无人时 Vision 会自动隐藏画面，你回来后再显示。</value></data>
+  <data name="Break.End" xml:space="preserve"><value>我回来了</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>配置档案</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>删除配置档案</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>配置档案名称</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>输入名称（如“工作”或“直播”），保存当前的背景、效果、画面和隐私设置。在上方或窗口顶部选择配置档案即可一次切换全部设置。</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>最多可保存 {0} 个配置档案。</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>已保存配置档案“{0}”。</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>已删除配置档案“{0}”。</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>已切换到配置档案“{0}”。</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>诊断</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>检查画面变慢的原因并告诉你该怎么做。</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>立即检查</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>隐藏</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>一切正常。</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>虚拟摄像头未工作</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>虚拟摄像头已就绪</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>当前有应用正在使用。</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>没有来自手机或摄像头的画面</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>在“手机”面板中连接手机，或在窗口顶部选择摄像头。</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>每秒 {0} 帧，而不是 {1}</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>画面流畅：每秒 {0} 帧</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>摄像头帧数很少，通常是因为房间太暗。请增加光线或开启“弱光时提亮”。</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>电脑处理不过来（每帧 {0} 毫秒）</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>关闭美肤或色彩滤镜，在设置中为背景移除选择显卡，或改用 720p 和每秒 30 帧。</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>电脑处理正常（每帧 {0} 毫秒）</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>通过 USB 数据线连接</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>通过 Wi-Fi 连接</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>硬件 H.264 视频</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>手机发送的是 JPEG 而不是 H.264</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>此电脑缺少 H.264 解码器（FFmpeg）。请重新安装 Vision。</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>手机没有硬件 H.264 编码器，或 Vision 版本较旧。请更新手机应用。</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>出现了 H.264 错误，Vision 已切换到 JPEG。请断开后重新连接手机。</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>用 USB 数据线连接手机，或靠近路由器并使用 5 GHz Wi-Fi。</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>换一根 USB 数据线或换个接口，并关闭手机上的其他应用。</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>延迟很低：{0} 毫秒</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>延迟较高：{0} 毫秒</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>手机过热（{0} °C）</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>手机有些发热（{0} °C）</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>取下手机壳、避免阳光直射，或降低画质。手机过热时会自动降速。</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>手机电量低（{0}%）</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>请插上充电器，Android 会为省电而降低相机性能。</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>返回设置</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>配置档案</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>保存的背景、效果和画面组合</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>常规</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>启动、托盘、语言和更新</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>摄像头和画面</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>镜像、分辨率和帧率</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>隐私</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>隐私帘和“马上回来”画面</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>键盘快捷键</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>传送和隐私帘</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS 和 Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 输出和本地 API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>迁移和帮助</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>导出、导入和入门向导</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>正在准备背景...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>启动时开启隐私帘</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>在你自己关闭隐私帘之前不会显示任何画面。</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>锁定电脑时开启隐私帘</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>解锁后，如果隐私帘原本是关闭的，就会自动关闭。</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision 未运行</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>在这台电脑上启动 Vision 即可显示摄像头画面。</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>虚拟摄像头正在使用：{0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>有应用开始使用摄像头时通知我</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} 开始使用摄像头</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>有应用开始使用摄像头</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>最近的摄像头使用</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>自 Vision 启动以来，没有应用使用过摄像头。</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – 自 {1} 起</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>未知应用</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>人像虚化（散景）</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>背景离你越远越模糊，亮点会变成圆形光斑，就像相机拍的照片。</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>水印</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>显示水印</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>位置</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>左上</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>右上</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>左下</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>右下</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>大小</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>不透明度</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>图片：{0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>Vision 标志</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>自定义图片...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Vision 标志</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>选择水印图片</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>其他人会在你的摄像头画面角落看到它。透明背景的 PNG 效果最好。</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>无法加载水印图片：{0}</value></data>
 </root>

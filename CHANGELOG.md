@@ -1,5 +1,76 @@
 # Changelog
 
+## 5.0.0
+
+Works with any 3.1 to 5.0 app on the other side.
+
+### Vision Virtual Camera
+
+- **Our own virtual camera** - Softcam is replaced by **Vision Virtual Camera**, made for Vision. It is a DirectShow camera for OBS, Zoom, Discord and other apps, as before, and on Windows 11 also a Media Foundation camera, so it now works in the new Teams, the Windows Camera app and other apps that did not see Softcam. It offers 720p and 1080p at 30 and 60 fps in every app.
+- **Same name everywhere** - the camera is called **Vision Virtual Camera** on Windows and Linux (`sudo scripts/linux/setup-v4l2loopback.sh` sets the new name; the old "Vision" still works).
+- **Camera settings in other apps** - brightness, contrast, white balance, zoom and pan set in OBS, Zoom, Windows camera settings and other apps now change the same sliders in Vision, and the other way round.
+- **Notification when an app starts using the camera** - Windows shows a notification such as “Discord started using the camera”, so you notice an app you did not expect. Settings → Privacy.
+- **Recent camera use** - Settings → Privacy lists which apps used the camera and when since Vision started, for example “OBS Studio – 14:02–15:30”.
+- **Who uses the camera** - the status at the top shows which apps use Vision Virtual Camera, for example “Virtual camera in use: Discord, Google Chrome”. It works for DirectShow apps (OBS, Zoom) and for Media Foundation apps (the new Teams, browsers, Discord).
+- **Clear message when Vision is closed** - instead of a black picture, the camera shows “Vision is not running” in your language, so others in the call know what is going on.
+- The installer removes Softcam and registers Vision Virtual Camera.
+- **For developers** - the camera is a C++ project, `src/Vision.Camera.Windows` (needs the *Desktop development with C++* workload). Visual Studio builds it with the app, GitHub Actions builds it with `msbuild`, and the build replaces `VisionCamera.dll` even while the Windows camera service holds it. See *Building Vision Virtual Camera* in the README.
+
+### Backgrounds
+
+- **Portrait blur (bokeh)** - the Blur background now looks like a photo from a camera: the background gets softer further away from you and bright spots turn into round lights. Turn it off under the blur slider to get the old even blur.
+
+### Image
+
+- **Watermark** - Image → Watermark puts the Vision logo, or your own image (for example your company logo), in a corner of the camera. You choose the corner, size and opacity; a PNG with a transparent background looks best. Off by default and saved in profiles.
+
+### Privacy
+
+- **Curtain when you lock the computer** - on Windows the privacy curtain turns on when you lock the computer (Win+L) and turns off again when you unlock, if it was off before. On by default, Settings → Privacy.
+- **Start with the curtain on** - Settings → Privacy: Vision starts with the privacy curtain on, so nothing is shown until you turn it off yourself.
+
+### Faster backgrounds
+
+- **No more freezing when you pick a background** - the window and the preview keep running while the background is being prepared. Panel Background shows “Preparing the background...” in the meantime.
+- **Ready sooner** - the background removal model warms up in the background right after loading, so the first frames with a background are no longer slow. If you have used backgrounds before, Vision loads the model a few seconds after start, so the first click works at once.
+- **Quick clicking** - clicking several backgrounds in a row prepares only the last one.
+
+## 4.2.0
+
+Works with any 3.1 to 4.2 app on the other side.
+
+### Breaks and privacy
+
+- **“Be right back” screen** - a third privacy curtain mode (Settings → Privacy curtain) shows your blurred picture with a big “Be right back” (or your own text). **I'm back** above the preview turns it off.
+- **Automatic when you leave** - optionally the screen turns on by itself when nobody is in the frame for a few seconds, and turns off by itself when you come back. It works with and without a custom background.
+
+### Look
+
+- **Skin smoothing** - Image → Appearance: a gentle, adjustable smoothing of the skin only.
+- **Brighten in low light** - in a dark room Vision brightens the picture and reduces the grain.
+- **Color filters** - warm, cool, black and white, sepia, vintage, vivid and cinematic, with adjustable strength.
+
+### Clearer settings
+
+- **Settings in sections** - instead of one long list, Settings now opens a short menu: Profiles, General, Camera and picture, Privacy, Keyboard shortcuts, OBS and Stream Deck, Move and help. Each item says what is inside; the arrow or Esc goes back.
+- **Live sliders** - on Windows the picture and the number next to a slider now change while you drag it, not only after you let go.
+
+### Profiles
+
+- **Profiles** - save the background, effect, image, look and privacy settings under a name (for example Work or Stream) and switch everything at once from the list at the top of the window, from Settings or from Stream Deck.
+
+### Diagnostics
+
+- **What slows the picture down?** - Phone → Diagnostics checks the virtual camera, frame rate, H.264 or JPEG (and why), delay, how hard the computer works and the phone's temperature and battery, and says in plain words what to do.
+
+### Phone (Android)
+
+- **Same logo everywhere** - the top of the phone app shows the Vision camera icon, the same as the app icon and the computer app, instead of a “V” in a square.
+
+### Local API
+
+- New addresses: `/api/break` (and `state=off`), `/api/profile?name=Work` and `/api/filter?id=warm&strength=80`. `/api/status` also returns the break, profile and filter.
+
 ## 4.1.0
 
 Works with any 3.1 to 4.1 app on the other side. 60 fps and matching the computer need 4.1 on both sides.

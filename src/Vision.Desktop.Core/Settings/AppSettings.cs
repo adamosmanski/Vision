@@ -8,10 +8,14 @@ public sealed class AppSettings
     public const int CurrentSchema = 2;
     private static readonly Lock SaveLock = new();
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
+    private const int SaveDelayMs = 400;
+    private Timer? _saveTimer;
 
     public int SchemaVersion { get; set; }
 
     public string? LastBackground { get; set; }
+
+    public bool UsedBackgrounds { get; set; }
 
     public string? TeleportStyle { get; set; }
 
@@ -45,6 +49,30 @@ public sealed class AppSettings
 
     public int PrivacyMode { get; set; }
 
+    public string? BreakMessage { get; set; }
+
+    public bool AutoAway { get; set; }
+
+    public int AutoAwaySeconds { get; set; } = 10;
+
+    public bool StartWithCurtain { get; set; }
+
+    public bool CurtainOnLock { get; set; } = true;
+
+    public bool NotifyCameraUse { get; set; } = true;
+
+    public int SkinSmoothing { get; set; }
+
+    public bool LowLight { get; set; }
+
+    public int ColorFilter { get; set; }
+
+    public int ColorFilterStrength { get; set; } = 100;
+
+    public List<SettingsProfile> Profiles { get; set; } = [];
+
+    public string? ActiveProfile { get; set; }
+
     public int OutputHeight { get; set; } = 720;
 
     public int OutputFrameRate { get; set; } = 30;
@@ -66,6 +94,18 @@ public sealed class AppSettings
     public string? LastRunVersion { get; set; }
 
     public int BlurStrength { get; set; } = 60;
+
+    public bool PortraitBlur { get; set; } = true;
+
+    public bool WatermarkEnabled { get; set; }
+
+    public int WatermarkCorner { get; set; } = 3;
+
+    public int WatermarkSize { get; set; } = 14;
+
+    public int WatermarkOpacity { get; set; } = 70;
+
+    public string? WatermarkImage { get; set; }
 
     public string KeyColor { get; set; } = "green";
 
@@ -137,6 +177,7 @@ public sealed class AppSettings
     {
         TeleportColors ??= new();
         PairedPhones ??= [];
+        Profiles ??= [];
         SchemaVersion = CurrentSchema;
     }
 
@@ -146,10 +187,37 @@ public sealed class AppSettings
         Save();
     }
 
+    public void SaveSoon()
+    {
+        var context = SynchronizationContext.Current;
+        lock (SaveLock)
+        {
+            _saveTimer?.Dispose();
+            _saveTimer = new Timer(_ =>
+            {
+                if (context is null)
+                    Save();
+                else
+                    context.Post(_ => Save(), null);
+            }, null, SaveDelayMs, Timeout.Infinite);
+        }
+    }
+
+    public void FlushPendingSave()
+    {
+        bool pending;
+        lock (SaveLock)
+            pending = _saveTimer is not null;
+        if (pending)
+            Save();
+    }
+
     public void Save()
     {
         lock (SaveLock)
         {
+            _saveTimer?.Dispose();
+            _saveTimer = null;
             try
             {
                 Directory.CreateDirectory(AppPaths.UserData);

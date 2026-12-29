@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps hanya bekerja di ponsel yang mendukungnya dan membuat ponsel lebih berat.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Gelapkan layar</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision masih mengirim video. Ketuk untuk menyalakan layar.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>Di Teams, Zoom, atau browser, pilih kamera Vision – di Windows namanya “DirectShow Softcam”.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Di Teams, Zoom, atau browser, pilih kamera Vision – di Windows namanya “Vision Virtual Camera”.</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>Kabel USB</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Aktifkan opsi pengembang: di Setelan → Tentang ponsel, ketuk “Nomor build” 7 kali.
 2. Di opsi pengembang, aktifkan “Debugging USB”.

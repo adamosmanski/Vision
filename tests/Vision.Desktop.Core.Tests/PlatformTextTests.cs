@@ -53,7 +53,7 @@ public class PlatformTextTests
             else if (OperatingSystem.IsLinux())
                 Assert.Equal(Loc.T("Help.VirtualCamPick.Linux"), plain);
             else
-                Assert.Contains("DirectShow Softcam", plain);
+                Assert.Contains("Vision Virtual Camera", plain);
         }
         finally
         {

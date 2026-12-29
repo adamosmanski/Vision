@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Kamera wirtualna gotowa</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Kamera wirtualna w użyciu</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Brak kamery wirtualnej (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Brak kamery wirtualnej (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Kamera wirtualna: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nie utworzył kamery. Czy inna aplikacja już jej używa?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Nie udało się uruchomić Vision Virtual Camera. Zainstaluj Vision ponownie, aby znowu zarejestrować kamerę.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Czekam na telefon</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Czekam na telefon (port {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Połączono z {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>kamera nie daje obrazu kolorowego</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>nie udało się uruchomić kamery ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>brak dostępu do kamery – sprawdź Ustawienia → Prywatność → Aparat</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>kamerę zajmuje inna aplikacja (np. Teams) – wyłącz ją tam, a w tamtej aplikacji wybierz kamerę „DirectShow Softcam”</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>kamerę zajmuje inna aplikacja (np. Teams) – wyłącz ją tam, a w tamtej aplikacji wybierz kamerę „Vision Virtual Camera”</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>kamera została odłączona</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · obróbka {2:F0} ms · tło {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefon (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Postaw kawę</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision jest darmowy. Jeśli Ci się przydaje, możesz wesprzeć projekt.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Kamera wirtualna</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>W Teams, Zoomie lub Discordzie wybierz kamerę „DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>W Teams, Zoomie lub Discordzie wybierz kamerę „Vision Virtual Camera”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Najpierw uruchom Vision, potem aplikację do rozmów.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Kamera w komputerze</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Kamery może naraz używać tylko jedna aplikacja – nie wybieraj jej jednocześnie w Teams.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Nie sprawdzaj aktualizacji</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Aktualizacje</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Sprawdź teraz</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Brak kamery wirtualnej — załaduj v4l2loopback z card_label="Vision" (zobacz README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Brak kamery wirtualnej — załaduj v4l2loopback z card_label="Vision Virtual Camera" (zobacz README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Uruchamiaj razem z systemem</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>W Teams, Zoomie, Discordzie lub OBS wybierz kamerę wirtualną „Vision” (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>W Teams, Zoomie, Discordzie lub OBS wybierz kamerę wirtualną „Vision Virtual Camera” (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Brak obrazu? Sprawdź, czy użytkownik należy do grupy video i czy kamera nie jest używana przez inną aplikację.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Wyzwól gestem dłoni (przytrzymaj ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Znak pokoju (✌️)</value></data>
@@ -319,4 +319,120 @@ Szczegóły są w logu: {1}</value></data>
   <data name="Setup.Finish" xml:space="preserve"><value>Gotowe</value></data>
   <data name="Restart.Now" xml:space="preserve"><value>Uruchom ponownie teraz</value></data>
   <data name="Restart.Failed" xml:space="preserve"><value>Vision nie mógł sam się uruchomić ponownie. Zamknij go i otwórz jeszcze raz.</value></data>
+  <data name="Filter.None" xml:space="preserve"><value>Bez filtra</value></data>
+  <data name="Filter.Warm" xml:space="preserve"><value>Ciepły</value></data>
+  <data name="Filter.Cool" xml:space="preserve"><value>Chłodny</value></data>
+  <data name="Filter.BlackWhite" xml:space="preserve"><value>Czarno-biały</value></data>
+  <data name="Filter.Sepia" xml:space="preserve"><value>Sepia</value></data>
+  <data name="Filter.Vintage" xml:space="preserve"><value>Retro</value></data>
+  <data name="Filter.Vivid" xml:space="preserve"><value>Żywe kolory</value></data>
+  <data name="Filter.Cinematic" xml:space="preserve"><value>Filmowy</value></data>
+  <data name="Image.Look" xml:space="preserve"><value>Wygląd</value></data>
+  <data name="Image.SkinSmoothing" xml:space="preserve"><value>Wygładzanie skóry</value></data>
+  <data name="Image.LowLight" xml:space="preserve"><value>Rozjaśniaj przy słabym świetle</value></data>
+  <data name="Image.LowLightHint" xml:space="preserve"><value>Gdy w pokoju jest ciemno, Vision rozjaśnia obraz i zmniejsza szum.</value></data>
+  <data name="Image.Filter" xml:space="preserve"><value>Filtr kolorów</value></data>
+  <data name="Image.FilterStrength" xml:space="preserve"><value>Siła filtra</value></data>
+  <data name="Privacy.Card" xml:space="preserve"><value>Pokaż planszę „Zaraz wracam”</value></data>
+  <data name="Break.Seconds" xml:space="preserve"><value>po {0} s</value></data>
+  <data name="Break.Title" xml:space="preserve"><value>Zaraz wracam</value></data>
+  <data name="Break.Active" xml:space="preserve"><value>Plansza „Zaraz wracam” jest włączona</value></data>
+  <data name="Break.AwayActive" xml:space="preserve"><value>Wyszedłeś z kadru, więc pokazuję planszę</value></data>
+  <data name="Break.AwayOn" xml:space="preserve"><value>Wyszedłeś z kadru – włączyłem planszę „Zaraz wracam”.</value></data>
+  <data name="Break.AwayOff" xml:space="preserve"><value>Witaj z powrotem – obraz znów jest widoczny.</value></data>
+  <data name="Break.MessageLabel" xml:space="preserve"><value>Tekst na planszy</value></data>
+  <data name="Break.MessageHint" xml:space="preserve"><value>Zostaw puste, aby wyświetlić „Zaraz wracam”.</value></data>
+  <data name="Break.AutoAway" xml:space="preserve"><value>Pokaż planszę „Zaraz wracam”, gdy wyjdę z kadru</value></data>
+  <data name="Break.AutoAwayHint" xml:space="preserve"><value>Vision sam ukrywa obraz, gdy nikogo nie ma w kadrze, i pokazuje go znowu, gdy wrócisz.</value></data>
+  <data name="Break.End" xml:space="preserve"><value>Wróciłem</value></data>
+  <data name="Profile.Title" xml:space="preserve"><value>Profile</value></data>
+  <data name="Profile.Delete" xml:space="preserve"><value>Usuń profil</value></data>
+  <data name="Profile.Save" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="Profile.NameLabel" xml:space="preserve"><value>Nazwa profilu</value></data>
+  <data name="Profile.Hint" xml:space="preserve"><value>Wpisz nazwę (np. Praca albo Stream) i zapisz obecne tło, efekt, obraz i ustawienia prywatności. Wybierz profil powyżej albo u góry okna, aby przełączyć wszystko naraz.</value></data>
+  <data name="Profile.TooMany" xml:space="preserve"><value>Możesz mieć najwyżej {0} profili.</value></data>
+  <data name="Profile.Saved" xml:space="preserve"><value>Zapisano profil „{0}”.</value></data>
+  <data name="Profile.Deleted" xml:space="preserve"><value>Usunięto profil „{0}”.</value></data>
+  <data name="Profile.Applied" xml:space="preserve"><value>Włączono profil „{0}”.</value></data>
+  <data name="Diag.Title" xml:space="preserve"><value>Diagnostyka</value></data>
+  <data name="Diag.Hint" xml:space="preserve"><value>Sprawdza, co spowalnia obraz, i podpowiada, co z tym zrobić.</value></data>
+  <data name="Diag.Run" xml:space="preserve"><value>Sprawdź teraz</value></data>
+  <data name="Diag.Close" xml:space="preserve"><value>Ukryj</value></data>
+  <data name="Diag.AllGood" xml:space="preserve"><value>Wszystko wygląda dobrze.</value></data>
+  <data name="Diag.NoVirtualCamera" xml:space="preserve"><value>Kamera wirtualna nie działa</value></data>
+  <data name="Diag.VirtualCameraOk" xml:space="preserve"><value>Kamera wirtualna jest gotowa</value></data>
+  <data name="Diag.VirtualCameraInUse" xml:space="preserve"><value>Właśnie używa jej jakaś aplikacja.</value></data>
+  <data name="Diag.NoSource" xml:space="preserve"><value>Brak obrazu z telefonu ani kamery</value></data>
+  <data name="Diag.NoSourceHint" xml:space="preserve"><value>Połącz telefon w panelu Telefon albo wybierz kamerę u góry okna.</value></data>
+  <data name="Diag.FpsLow" xml:space="preserve"><value>{0} kl./s zamiast {1}</value></data>
+  <data name="Diag.FpsOk" xml:space="preserve"><value>Płynny obraz: {0} kl./s</value></data>
+  <data name="Diag.CameraFpsHint" xml:space="preserve"><value>Kamera wysyła mało klatek, zwykle dlatego, że w pokoju jest za ciemno. Dodaj światła albo włącz rozjaśnianie przy słabym świetle.</value></data>
+  <data name="Diag.PcSlow" xml:space="preserve"><value>Komputer nie nadąża ({0} ms na klatkę)</value></data>
+  <data name="Diag.PcSlowHint" xml:space="preserve"><value>Wyłącz wygładzanie skóry albo filtr kolorów, wybierz kartę graficzną do usuwania tła w Ustawieniach albo ustaw 720p i 30 kl./s.</value></data>
+  <data name="Diag.PcOk" xml:space="preserve"><value>Komputer nadąża ({0} ms na klatkę)</value></data>
+  <data name="Diag.Usb" xml:space="preserve"><value>Połączenie kablem USB</value></data>
+  <data name="Diag.WiFi" xml:space="preserve"><value>Połączenie przez Wi-Fi</value></data>
+  <data name="Diag.H264" xml:space="preserve"><value>Sprzętowy obraz H.264</value></data>
+  <data name="Diag.Jpeg" xml:space="preserve"><value>Telefon wysyła JPEG zamiast H.264</value></data>
+  <data name="Diag.JpegNoDecoder" xml:space="preserve"><value>Na tym komputerze brakuje dekodera H.264 (FFmpeg). Zainstaluj Vision ponownie, aby go przywrócić.</value></data>
+  <data name="Diag.JpegPhone" xml:space="preserve"><value>Telefon nie ma sprzętowego kodera H.264 albo ma starszą wersję Vision. Zaktualizuj aplikację na telefonie.</value></data>
+  <data name="Diag.JpegFallback" xml:space="preserve"><value>Wystąpiły błędy H.264, więc Vision przełączył się na JPEG. Rozłącz i połącz telefon ponownie.</value></data>
+  <data name="Diag.WiFiHint" xml:space="preserve"><value>Podłącz telefon kablem USB albo przesuń się bliżej routera i użyj Wi-Fi 5 GHz.</value></data>
+  <data name="Diag.UsbHint" xml:space="preserve"><value>Spróbuj innego kabla lub portu USB i zamknij inne aplikacje na telefonie.</value></data>
+  <data name="Diag.PingOk" xml:space="preserve"><value>Małe opóźnienie: {0} ms</value></data>
+  <data name="Diag.PingHigh" xml:space="preserve"><value>Duże opóźnienie: {0} ms</value></data>
+  <data name="Diag.PhoneHot" xml:space="preserve"><value>Telefon jest gorący ({0} °C)</value></data>
+  <data name="Diag.PhoneWarm" xml:space="preserve"><value>Telefon jest ciepły ({0} °C)</value></data>
+  <data name="Diag.PhoneHotHint" xml:space="preserve"><value>Zdejmij etui, nie trzymaj telefonu w słońcu albo obniż jakość. Gorący telefon sam zwalnia.</value></data>
+  <data name="Diag.PhoneBattery" xml:space="preserve"><value>Słaba bateria telefonu ({0}%)</value></data>
+  <data name="Diag.PhoneBatteryHint" xml:space="preserve"><value>Podłącz ładowarkę – Android spowalnia aparat, żeby oszczędzać baterię.</value></data>
+  <data name="SettingsPage.Back" xml:space="preserve"><value>Wróć do ustawień</value></data>
+  <data name="SettingsPage.Profiles" xml:space="preserve"><value>Profile</value></data>
+  <data name="SettingsPage.ProfilesHint" xml:space="preserve"><value>Zapisane zestawy tła, efektu i obrazu</value></data>
+  <data name="SettingsPage.General" xml:space="preserve"><value>Ogólne</value></data>
+  <data name="SettingsPage.GeneralHint" xml:space="preserve"><value>Uruchamianie, zasobnik, język i aktualizacje</value></data>
+  <data name="SettingsPage.Camera" xml:space="preserve"><value>Kamera i obraz</value></data>
+  <data name="SettingsPage.CameraHint" xml:space="preserve"><value>Odbicie lustrzane, rozdzielczość i liczba klatek</value></data>
+  <data name="SettingsPage.Privacy" xml:space="preserve"><value>Prywatność</value></data>
+  <data name="SettingsPage.PrivacyHint" xml:space="preserve"><value>Kurtyna prywatności i plansza „Zaraz wracam”</value></data>
+  <data name="SettingsPage.Hotkeys" xml:space="preserve"><value>Skróty klawiszowe</value></data>
+  <data name="SettingsPage.HotkeysHint" xml:space="preserve"><value>Teleport i kurtyna prywatności</value></data>
+  <data name="SettingsPage.Integrations" xml:space="preserve"><value>OBS i Stream Deck</value></data>
+  <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Wyjście Spout2 i lokalne API</value></data>
+  <data name="SettingsPage.Transfer" xml:space="preserve"><value>Przenoszenie i pomoc</value></data>
+  <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Eksport, import i przewodnik pierwszych kroków</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Przygotowuję tło...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Uruchamiaj z włączoną kurtyną</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nic nie jest pokazywane, dopóki sam nie wyłączysz kurtyny.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Włączaj kurtynę po zablokowaniu komputera</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Po odblokowaniu kurtyna sama się wyłącza, jeśli wcześniej była wyłączona.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision nie jest uruchomiony</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Uruchom Vision na tym komputerze, aby pokazać obraz z kamery.</value></data>
+  <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Kamera wirtualna w użyciu: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Powiadamiaj, gdy aplikacja zaczyna używać kamery</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} zaczyna używać kamery</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Aplikacja zaczyna używać kamery</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Ostatnie użycie kamery</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Od uruchomienia Vision żadna aplikacja nie używała kamery.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – od {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Nieznana aplikacja</value></data>
+  <data name="Backgrounds.Portrait" xml:space="preserve"><value>Rozmycie jak w portrecie (bokeh)</value></data>
+  <data name="Backgrounds.PortraitHint" xml:space="preserve"><value>Tło rozmywa się tym mocniej, im dalej jest od Ciebie, a jasne punkty zmieniają się w okrągłe światła, jak na zdjęciu z aparatu.</value></data>
+  <data name="Image.Watermark" xml:space="preserve"><value>Znak wodny</value></data>
+  <data name="Watermark.Show" xml:space="preserve"><value>Pokaż znak wodny</value></data>
+  <data name="Watermark.Corner" xml:space="preserve"><value>Położenie</value></data>
+  <data name="Watermark.TopLeft" xml:space="preserve"><value>Lewy górny róg</value></data>
+  <data name="Watermark.TopRight" xml:space="preserve"><value>Prawy górny róg</value></data>
+  <data name="Watermark.BottomLeft" xml:space="preserve"><value>Lewy dolny róg</value></data>
+  <data name="Watermark.BottomRight" xml:space="preserve"><value>Prawy dolny róg</value></data>
+  <data name="Watermark.Size" xml:space="preserve"><value>Rozmiar</value></data>
+  <data name="Watermark.Opacity" xml:space="preserve"><value>Krycie</value></data>
+  <data name="Watermark.Image" xml:space="preserve"><value>Obraz: {0}</value></data>
+  <data name="Watermark.VisionLogo" xml:space="preserve"><value>logo Vision</value></data>
+  <data name="Watermark.Choose" xml:space="preserve"><value>Własny obraz...</value></data>
+  <data name="Watermark.UseVision" xml:space="preserve"><value>Logo Vision</value></data>
+  <data name="Watermark.PickTitle" xml:space="preserve"><value>Wybierz obraz znaku wodnego</value></data>
+  <data name="Watermark.Hint" xml:space="preserve"><value>Inni widzą go w rogu Twojej kamery. Najlepiej wygląda PNG z przezroczystym tłem.</value></data>
+  <data name="Watermark.LoadFailed" xml:space="preserve"><value>Nie udało się wczytać obrazu znaku wodnego: {0}</value></data>
 </root>

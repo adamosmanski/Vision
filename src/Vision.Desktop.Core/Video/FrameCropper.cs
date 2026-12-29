@@ -53,8 +53,15 @@ public sealed class FrameCropper : IDisposable
 
     public void ReloadModel() => _tracker.Reload();
 
+    public bool TrackPresence { get; set; }
+
+    public bool? PersonPresent => _tracker.HasMeasurement ? _tracker.IsPersonVisible : null;
+
     public void Apply(Mat frame)
     {
+        if (TrackPresence && !_autoFrame)
+            _tracker.Submit(frame);
+
         var (tx, ty, tw, th) = _autoFrame ? AutoTarget(frame) : ManualTarget();
 
         bool settled = Math.Abs(tw - _width) < 1 && Math.Abs(tx - _x) < 1 && Math.Abs(ty - _y) < 1;
