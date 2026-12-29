@@ -16,26 +16,11 @@ public partial class MainViewModel
 
     public bool IsCameraHistoryEmpty => CameraHistory.Count == 0;
 
-    partial void BeginCameraUse(string? client)
+    private void AddCameraUse(CameraUse use)
     {
-        _cameraUses.Insert(0, new CameraUse(client, DateTime.Now));
+        _cameraUses.Insert(0, use);
         if (_cameraUses.Count > CameraHistoryLimit)
             _cameraUses.RemoveAt(_cameraUses.Count - 1);
-        RefreshCameraHistory();
-    }
-
-    partial void NameCameraUse(string client)
-    {
-        if (_cameraUses.Count > 0 && _cameraUses[0].End is null)
-            _cameraUses[0].App = client;
-        RefreshCameraHistory();
-    }
-
-    partial void FinishCameraUse()
-    {
-        if (_cameraUses.Count > 0 && _cameraUses[0].End is null)
-            _cameraUses[0].End = DateTime.Now;
-        RefreshCameraHistory();
     }
 
     private void RefreshCameraHistory()

@@ -6,6 +6,8 @@ public interface IVirtualCamera : IDisposable
 
     string? ClientName => null;
 
+    IReadOnlyList<string> Clients => ClientName is { } name ? [name] : [];
+
     void SetControls(ReadOnlySpan<int> values)
     {
     }

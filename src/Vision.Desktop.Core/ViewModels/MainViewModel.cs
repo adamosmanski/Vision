@@ -1159,13 +1159,14 @@ public partial class MainViewModel : ObservableObject, IDisposable
         if (_virtualCamera is not { } camera) return;
 
         bool inUse = camera.IsInUse;
-        string? client = inUse ? camera.ClientName : null;
+        IReadOnlyList<string> clients = inUse ? camera.Clients : [];
+        string? client = clients.Count > 0 ? string.Join(", ", clients) : null;
+        _platform.Post(() => TrackCameraUse(inUse, clients));
         if (inUse == IsVirtualCameraInUse && client == _virtualCameraClient) return;
 
         _virtualCameraClient = client;
         IsVirtualCameraInUse = inUse;
         VirtualCameraStatus = _virtualCameraText();
-        _platform.Post(() => TrackCameraUse(inUse, client));
     }
 
     private async Task SwitchSourceAsync(VideoSourceItem item)

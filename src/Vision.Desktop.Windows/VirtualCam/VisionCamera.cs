@@ -46,6 +46,19 @@ public sealed class VisionCamera : IVirtualCamera
         }
     }
 
+    public IReadOnlyList<string> Clients
+    {
+        get
+        {
+            var clients = new List<string>();
+            if (ClientName is { } own) clients.Add(own);
+            foreach (string name in CameraUsers.Active())
+                if (!clients.Contains(name, StringComparer.OrdinalIgnoreCase))
+                    clients.Add(name);
+            return clients;
+        }
+    }
+
     public unsafe string? ClientName
     {
         get
