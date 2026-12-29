@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>A 60 fps csak az ezt támogató telefonokon működik, és jobban terheli a telefont.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Képernyő elsötétítése</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>A Vision továbbra is küldi a videót. Koppints a képernyő felébresztéséhez.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>A Teamsben, a Zoomban vagy a böngészőben válaszd a Vision kamerát – Windowson a neve „DirectShow Softcam”.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>A Teamsben, a Zoomban vagy a böngészőben válaszd a Vision kamerát – Windowson a neve „Vision Virtual Camera”.</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>USB-kábel</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Kapcsold be a fejlesztői beállításokat: a Beállítások → A telefonról menüben koppints 7-szer a „Buildszám” elemre.
 2. A fejlesztői beállításokban kapcsold be az „USB-hibakeresés” opciót.

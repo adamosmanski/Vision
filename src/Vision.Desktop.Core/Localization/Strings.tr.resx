@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>İşlemci (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Sanal kamera hazır</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Sanal kamera kullanımda</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Sanal kamera bulunamadı (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Sanal kamera bulunamadı (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Sanal kamera: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam kamerayı oluşturamadı. Başka bir uygulama zaten kullanıyor olabilir mi?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera başlatılamadı. Kamerayı yeniden kaydetmek için Vision'ı yeniden yükleyin.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Telefon bekleniyor</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Telefon bekleniyor (port {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>{0} ile bağlantı kuruldu</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>kamera renkli görüntü vermiyor</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>kamera başlatılamadı ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>kameraya erişim yok – Ayarlar → Gizlilik → Kamera bölümünü kontrol edin</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>kamerayı başka bir uygulama (ör. Teams) kullanıyor – orada kapatın ve o uygulamada “DirectShow Softcam” kamerasını seçin</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>kamerayı başka bir uygulama (ör. Teams) kullanıyor – orada kapatın ve o uygulamada “Vision Virtual Camera” kamerasını seçin</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>kameranın bağlantısı kesildi</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · işleme {2:F0} ms · arka plan {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefon (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Bana bir kahve ısmarla</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision ücretsizdir. İşinize yarıyorsa projeyi destekleyebilirsiniz.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Sanal kamera</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom veya Discord'da “DirectShow Softcam” kamerasını seçin.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom veya Discord'da “Vision Virtual Camera” kamerasını seçin.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Önce Vision'ı, ardından görüşme uygulamanızı açın.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Bilgisayar kamerası</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Bir kamerayı aynı anda yalnızca bir uygulama kullanabilir – Teams'te ayrıca seçmeyin.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Güncellemeleri denetleme</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Güncellemeler</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Şimdi denetle</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Sanal kamera eksik — v4l2loopback modülünü card_label="Vision" ile yükleyin (README dosyasına bakın)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Sanal kamera eksik — v4l2loopback modülünü card_label="Vision Virtual Camera" ile yükleyin (README dosyasına bakın)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Sistem ile başlat</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord veya OBS içinde “Vision” sanal kamerasını (v4l2loopback) seçin.</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord veya OBS içinde “Vision Virtual Camera” sanal kamerasını (v4l2loopback) seçin.</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Görüntü yok mu? Kullanıcınızın video grubunda olduğundan ve başka bir uygulamanın kamerayı kullanmadığından emin olun.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>El hareketiyle tetikle (~0,5 sn tut)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Zafer işareti (✌️)</value></data>

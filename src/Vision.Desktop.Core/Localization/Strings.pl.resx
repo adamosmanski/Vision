@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Kamera wirtualna gotowa</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Kamera wirtualna w użyciu</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Brak kamery wirtualnej (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Brak kamery wirtualnej (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Kamera wirtualna: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nie utworzył kamery. Czy inna aplikacja już jej używa?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Nie udało się uruchomić Vision Virtual Camera. Zainstaluj Vision ponownie, aby znowu zarejestrować kamerę.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Czekam na telefon</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Czekam na telefon (port {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Połączono z {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>kamera nie daje obrazu kolorowego</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>nie udało się uruchomić kamery ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>brak dostępu do kamery – sprawdź Ustawienia → Prywatność → Aparat</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>kamerę zajmuje inna aplikacja (np. Teams) – wyłącz ją tam, a w tamtej aplikacji wybierz kamerę „DirectShow Softcam”</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>kamerę zajmuje inna aplikacja (np. Teams) – wyłącz ją tam, a w tamtej aplikacji wybierz kamerę „Vision Virtual Camera”</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>kamera została odłączona</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · obróbka {2:F0} ms · tło {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefon (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Postaw kawę</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision jest darmowy. Jeśli Ci się przydaje, możesz wesprzeć projekt.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Kamera wirtualna</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>W Teams, Zoomie lub Discordzie wybierz kamerę „DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>W Teams, Zoomie lub Discordzie wybierz kamerę „Vision Virtual Camera”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Najpierw uruchom Vision, potem aplikację do rozmów.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Kamera w komputerze</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Kamery może naraz używać tylko jedna aplikacja – nie wybieraj jej jednocześnie w Teams.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Nie sprawdzaj aktualizacji</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Aktualizacje</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Sprawdź teraz</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Brak kamery wirtualnej — załaduj v4l2loopback z card_label="Vision" (zobacz README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Brak kamery wirtualnej — załaduj v4l2loopback z card_label="Vision Virtual Camera" (zobacz README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Uruchamiaj razem z systemem</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>W Teams, Zoomie, Discordzie lub OBS wybierz kamerę wirtualną „Vision” (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>W Teams, Zoomie, Discordzie lub OBS wybierz kamerę wirtualną „Vision Virtual Camera” (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Brak obrazu? Sprawdź, czy użytkownik należy do grupy video i czy kamera nie jest używana przez inną aplikację.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Wyzwól gestem dłoni (przytrzymaj ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Znak pokoju (✌️)</value></data>

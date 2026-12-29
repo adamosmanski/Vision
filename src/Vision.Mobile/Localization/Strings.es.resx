@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps solo funciona en teléfonos compatibles y exige más al teléfono.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Oscurecer pantalla</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision sigue enviando vídeo. Toca para activar la pantalla.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>En Teams, Zoom o el navegador, elige la cámara de Vision; en Windows se llama «DirectShow Softcam».</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>En Teams, Zoom o el navegador, elige la cámara de Vision; en Windows se llama «Vision Virtual Camera».</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>Cable USB</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Activa las opciones de desarrollador: en Ajustes → Información del teléfono, toca 7 veces «Número de compilación».
 2. En las opciones de desarrollador, activa «Depuración USB».

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps chỉ hoạt động trên điện thoại hỗ trợ và khiến điện thoại tải nặng hơn.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Tắt tối màn hình</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision vẫn đang gửi video. Chạm để bật lại màn hình.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>Trong Teams, Zoom hoặc trình duyệt, hãy chọn camera Vision – trên Windows nó có tên “DirectShow Softcam”.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Trong Teams, Zoom hoặc trình duyệt, hãy chọn camera Vision – trên Windows nó có tên “Vision Virtual Camera”.</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>Cáp USB</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Bật tùy chọn nhà phát triển: trong Cài đặt → Giới thiệu về điện thoại, chạm “Số bản dựng” 7 lần.
 2. Trong tùy chọn nhà phát triển, bật “Gỡ lỗi USB”.

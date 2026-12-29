@@ -2,6 +2,12 @@
 
 ## 4.3.0
 
+### Vision Virtual Camera
+
+- **Our own virtual camera** - Softcam is replaced by **Vision Virtual Camera**, made for Vision. It is a DirectShow camera for OBS, Zoom, Discord and other apps, as before, and on Windows 11 also a Media Foundation camera, so it now works in the new Teams, the Windows Camera app and other apps that did not see Softcam. It offers 720p and 1080p at 30 and 60 fps in every app.
+- **Same name everywhere** - the camera is called **Vision Virtual Camera** on Windows and Linux (`sudo scripts/linux/setup-v4l2loopback.sh` sets the new name; the old "Vision" still works).
+- The installer removes Softcam and registers Vision Virtual Camera.
+
 ### Faster backgrounds
 
 - **No more freezing when you pick a background** - the window and the preview keep running while the background is being prepared. Panel Background shows “Preparing the background...” in the meantime.

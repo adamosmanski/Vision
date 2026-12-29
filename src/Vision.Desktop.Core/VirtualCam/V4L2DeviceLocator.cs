@@ -26,7 +26,8 @@ public sealed class VirtualCameraException : Exception
 
 public static class V4L2DeviceLocator
 {
-    public const string CardLabel = "Vision";
+    public const string CardLabel = "Vision Virtual Camera";
+    private const string OldCardLabel = "Vision";
     public const string DeviceOverrideVariable = "VISION_V4L2_DEVICE";
     public const string DefaultSysfsRoot = Video4LinuxSysfs.DefaultRoot;
     public const string DefaultDevRoot = Video4LinuxSysfs.DefaultDevRoot;
@@ -70,6 +71,7 @@ public static class V4L2DeviceLocator
 
     public static bool IsVirtualCardLabel(string name) =>
         name.Trim().Equals(CardLabel, StringComparison.OrdinalIgnoreCase) ||
+        name.Trim().Equals(OldCardLabel, StringComparison.OrdinalIgnoreCase) ||
         name.Contains("v4l2loopback", StringComparison.OrdinalIgnoreCase);
 
     private static VirtualCameraException MissingDevice(string message) =>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>处理器 (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>虚拟摄像头已就绪</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>虚拟摄像头使用中</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>缺少虚拟摄像头 (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>缺少虚拟摄像头 (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>虚拟摄像头: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam 无法创建摄像头。是否已有其他应用在使用?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>无法启动 Vision Virtual Camera。请重新安装 Vision 以重新注册摄像头。</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>正在等待手机</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>正在等待手机 (端口 {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>已连接到 {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>摄像头未提供彩色画面</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>无法启动摄像头 ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>无权访问摄像头 – 请检查 设置 → 隐私 → 摄像头</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>其他应用 (如 Teams) 正在使用摄像头 – 请在该应用中关闭它，并选择“DirectShow Softcam”摄像头</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>其他应用 (如 Teams) 正在使用摄像头 – 请在该应用中关闭它，并选择“Vision Virtual Camera”摄像头</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>摄像头已断开</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · 处理 {2:F0} ms · 背景 {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>手机 (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ 请我喝杯咖啡</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision 是免费的。如果它对你有帮助，欢迎支持这个项目。</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>虚拟摄像头</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中选择“DirectShow Softcam”摄像头。</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中选择“Vision Virtual Camera”摄像头。</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>请先启动 Vision，再启动通话应用。</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>电脑摄像头</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>一个摄像头同时只能被一个应用使用 – 请不要在 Teams 中同时选择它。</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>不检查更新</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>更新</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>立即检查</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>缺少虚拟摄像头 — 请加载 v4l2loopback 并设置 card_label="Vision"（参见 README）</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>缺少虚拟摄像头 — 请加载 v4l2loopback 并设置 card_label="Vision Virtual Camera"（参见 README）</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>随系统启动</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中选择“Vision”虚拟摄像头（v4l2loopback）。</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中选择“Vision Virtual Camera”虚拟摄像头（v4l2loopback）。</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>没有画面？请确认当前用户在 video 组中，并且没有其他应用正在使用该摄像头。</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>使用手势触发（保持约 0.5 秒）</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>剪刀手 (✌️)</value></data>

@@ -48,7 +48,7 @@ public sealed class WindowsPlatform : IDesktopPlatform
 
     public ICameraSource CreateCamera() => new LocalCamera();
 
-    public IVirtualCamera CreateVirtualCamera() => new SoftcamCamera();
+    public IVirtualCamera CreateVirtualCamera() => new VisionCamera();
 
     public bool SupportsSpout => true;
 

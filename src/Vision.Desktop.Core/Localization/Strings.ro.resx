@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Camera virtuală e pregătită</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Camera virtuală e în uz</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Lipsește camera virtuală (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Lipsește camera virtuală (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Cameră virtuală: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nu a putut crea camera. O folosește deja altă aplicație?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Vision Virtual Camera nu a putut porni. Reinstalează Vision pentru a înregistra din nou camera.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Se așteaptă telefonul</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Se așteaptă telefonul (portul {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Conectat la {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>camera nu oferă imagine color</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>camera nu a putut porni ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>fără acces la cameră – verifică Setări → Confidențialitate → Cameră</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>altă aplicație (de ex. Teams) folosește camera – oprește-o acolo și alege în acea aplicație camera „DirectShow Softcam”</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>altă aplicație (de ex. Teams) folosește camera – oprește-o acolo și alege în acea aplicație camera „Vision Virtual Camera”</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>camera a fost deconectată</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · procesare {2:F0} ms · fundal {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Telefon (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Fă-mi cinste cu o cafea</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision este gratuit. Dacă îți e util, poți susține proiectul.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Cameră virtuală</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>În Teams, Zoom sau Discord, alege camera „DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>În Teams, Zoom sau Discord, alege camera „Vision Virtual Camera”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Pornește mai întâi Vision, apoi aplicația de apeluri.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Camera computerului</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>O cameră poate fi folosită de o singură aplicație odată – nu o selecta și în Teams.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Nu căuta actualizări</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Actualizări</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Verifică acum</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Lipsește camera virtuală — încarcă v4l2loopback cu card_label="Vision" (vezi README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Lipsește camera virtuală — încarcă v4l2loopback cu card_label="Vision Virtual Camera" (vezi README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Pornește odată cu sistemul</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>În Teams, Zoom, Discord sau OBS, alege camera virtuală „Vision” (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>În Teams, Zoom, Discord sau OBS, alege camera virtuală „Vision Virtual Camera” (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Nu apare imaginea? Verifică dacă utilizatorul tău e în grupul video și dacă altă aplicație nu folosește camera.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Declanșează cu un gest al mâinii (ține ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Semnul păcii (✌️)</value></data>

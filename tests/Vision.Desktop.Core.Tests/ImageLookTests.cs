@@ -9,8 +9,9 @@ public class ImageLookTests
     private static Mat Gradient()
     {
         var mat = new Mat(90, 160, MatType.CV_8UC3);
-        for (int y = 0; y < mat.Rows; y++)
-            for (int x = 0; x < mat.Cols; x++)
+        int rows = mat.Rows, cols = mat.Cols;
+        for (int y = 0; y < rows; y++)
+            for (int x = 0; x < cols; x++)
                 mat.Set(y, x, new Vec3b((byte)(x * 255 / 159), (byte)(y * 255 / 89), 128));
         return mat;
     }

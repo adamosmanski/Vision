@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,9 +12,9 @@
   <data name="Matting.Cpu" xml:space="preserve"><value>Bộ xử lý (CPU)</value></data>
   <data name="VirtualCam.Active" xml:space="preserve"><value>Camera ảo đã sẵn sàng</value></data>
   <data name="VirtualCam.InUse" xml:space="preserve"><value>Camera ảo đang được dùng</value></data>
-  <data name="VirtualCam.Missing" xml:space="preserve"><value>Thiếu camera ảo (softcam.dll)</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Thiếu camera ảo (VisionCamera.dll)</value></data>
   <data name="VirtualCam.Error" xml:space="preserve"><value>Camera ảo: {0}</value></data>
-  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam không thể tạo camera. Có ứng dụng khác đang dùng nó không?</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Không thể khởi động Vision Virtual Camera. Hãy cài đặt lại Vision để đăng ký lại camera.</value></data>
   <data name="Phone.Waiting" xml:space="preserve"><value>Đang chờ điện thoại</value></data>
   <data name="Phone.WaitingPort" xml:space="preserve"><value>Đang chờ điện thoại (cổng {0})</value></data>
   <data name="Phone.Connected" xml:space="preserve"><value>Đã kết nối với {0}</value></data>
@@ -29,7 +29,7 @@
   <data name="Camera.NoColor" xml:space="preserve"><value>camera không cung cấp hình ảnh màu</value></data>
   <data name="Camera.ReaderFailed" xml:space="preserve"><value>không thể khởi động camera ({0})</value></data>
   <data name="Camera.AccessDenied" xml:space="preserve"><value>không có quyền truy cập camera – kiểm tra Cài đặt → Quyền riêng tư → Camera</value></data>
-  <data name="Camera.InUse" xml:space="preserve"><value>một ứng dụng khác (ví dụ Teams) đang dùng camera – hãy tắt nó ở đó và chọn camera “DirectShow Softcam” trong ứng dụng đó</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>một ứng dụng khác (ví dụ Teams) đang dùng camera – hãy tắt nó ở đó và chọn camera “Vision Virtual Camera” trong ứng dụng đó</value></data>
   <data name="Camera.Disconnected" xml:space="preserve"><value>camera đã bị ngắt kết nối</value></data>
   <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · xử lý {2:F0} ms · nền {3:F0} ms</value></data>
   <data name="Source.Phone" xml:space="preserve"><value>Điện thoại (Wi-Fi)</value></data>
@@ -87,7 +87,7 @@
   <data name="Ui.Support" xml:space="preserve"><value>☕ Mời tôi một ly cà phê</value></data>
   <data name="Ui.SupportHint" xml:space="preserve"><value>Vision miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ dự án.</value></data>
   <data name="Help.VirtualCam" xml:space="preserve"><value>Camera ảo</value></data>
-  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Trong Teams, Zoom hoặc Discord, hãy chọn camera “DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Trong Teams, Zoom hoặc Discord, hãy chọn camera “Vision Virtual Camera”.</value></data>
   <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Mở Vision trước, sau đó mới mở ứng dụng gọi.</value></data>
   <data name="Help.LocalCamera" xml:space="preserve"><value>Camera máy tính</value></data>
   <data name="Help.LocalCameraOne" xml:space="preserve"><value>Mỗi lúc chỉ một ứng dụng có thể dùng camera – đừng chọn nó trong Teams nữa.</value></data>
@@ -133,9 +133,9 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Không kiểm tra cập nhật</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Cập nhật</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Kiểm tra ngay</value></data>
-  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Thiếu camera ảo — hãy nạp v4l2loopback với card_label="Vision" (xem README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Thiếu camera ảo — hãy nạp v4l2loopback với card_label="Vision Virtual Camera" (xem README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Khởi động cùng hệ thống</value></data>
-  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Trong Teams, Zoom, Discord hoặc OBS, hãy chọn camera ảo “Vision” (v4l2loopback).</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Trong Teams, Zoom, Discord hoặc OBS, hãy chọn camera ảo “Vision Virtual Camera” (v4l2loopback).</value></data>
   <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Không có hình? Hãy chắc chắn người dùng của bạn thuộc nhóm video và không có ứng dụng khác đang dùng camera.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Kích hoạt bằng cử chỉ tay (giữ ~0,5 giây)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Dấu hiệu chữ V (✌️)</value></data>

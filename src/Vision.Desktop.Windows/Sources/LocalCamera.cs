@@ -32,7 +32,9 @@ public sealed class LocalCamera : ICameraSource
         var groups = await MediaFrameSourceGroup.FindAllAsync();
         return groups
             .Where(g => g.SourceInfos.Any(i => i.SourceKind == MediaFrameSourceKind.Color))
-            .Where(g => !g.DisplayName.Contains("Softcam", StringComparison.OrdinalIgnoreCase))
+            .Where(g => !g.DisplayName.Contains("Softcam", StringComparison.OrdinalIgnoreCase)
+                && !g.DisplayName.StartsWith("Vision Virtual Camera", StringComparison.OrdinalIgnoreCase)
+                && !g.DisplayName.StartsWith("Vision Camera", StringComparison.OrdinalIgnoreCase))
             .Select(g => new CameraInfo(g.Id, g.DisplayName))
             .ToList();
     }

@@ -52,11 +52,24 @@
   </None>
 </ItemGroup>
 
-<ItemGroup>
-  <None Include="..\..\third_party\softcam\softcam.dll" Link="softcam.dll">
-    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-  </None>
-</ItemGroup>
+<PropertyGroup>
+  <VisionCameraProject>..\Vision.Camera.Windows\Vision.Camera.Windows.vcxproj</VisionCameraProject>
+  <VisionCameraDll>..\Vision.Camera.Windows\bin\x64\$(Configuration)\VisionCamera.dll</VisionCameraDll>
+</PropertyGroup>
+
+<Target Name="BuildVisionCamera" BeforeTargets="BeforeBuild;AssignTargetPaths" Condition="'$(MSBuildRuntimeType)' == 'Full'">
+  <MSBuild Projects="$(VisionCameraProject)" Properties="Configuration=$(Configuration);Platform=x64" Targets="Build" />
+</Target>
+
+<Target Name="CopyVisionCamera" AfterTargets="Build">
+  <Error Condition="!Exists('$(VisionCameraDll)')" Text="VisionCamera.dll is missing. Build src\Vision.Camera.Windows\Vision.Camera.Windows.vcxproj (x64, $(Configuration)) in Visual Studio or with msbuild first." />
+  <Copy SourceFiles="$(VisionCameraDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Retries="0" ContinueOnError="true" />
+  <Message Importance="high" Condition="'$(MSBuildLastTaskResult)' == 'false'" Text="VisionCamera.dll is in use by the Windows Camera Frame Server, so the old copy stays. To use the new one, run 'net stop FrameServer' as administrator and build again." />
+</Target>
+
+<Target Name="PublishVisionCamera" AfterTargets="Publish">
+  <Copy SourceFiles="$(VisionCameraDll)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+</Target>
   
 <ItemGroup>
   <None Update="Assets\Backgrounds\black.png">

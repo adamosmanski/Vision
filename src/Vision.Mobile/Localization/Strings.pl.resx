@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -65,7 +65,7 @@
   <data name="FrameRate_Hint" xml:space="preserve"><value>60 kl./s działa tylko na telefonach, które to obsługują, i mocniej obciąża telefon.</value></data>
   <data name="Button_BlackScreen" xml:space="preserve"><value>Wygaś ekran</value></data>
   <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision nadal przesyła obraz. Dotknij, aby wybudzić ekran.</value></data>
-  <data name="Help_Step4" xml:space="preserve"><value>W Teams, Zoomie lub przeglądarce wybierz kamerę Vision – na Windows nazywa się „DirectShow Softcam”.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>W Teams, Zoomie lub przeglądarce wybierz kamerę Vision – na Windows nazywa się „Vision Virtual Camera”.</value></data>
   <data name="Label_Usb" xml:space="preserve"><value>Kabel USB</value></data>
   <data name="Usb_Steps" xml:space="preserve"><value>1. Włącz opcje programisty: w Ustawieniach → Informacje o telefonie stuknij 7 razy „Numer kompilacji”.
 2. W opcjach programisty włącz „Debugowanie USB”.
