@@ -491,10 +491,175 @@ namespace
         vc::FrameSource _frames;
     };
 
+    class ControlChannel
+    {
+    public:
+        LONG Get(uint32_t id)
+        {
+            std::lock_guard lock(_lock);
+            Ensure();
+            return _shared.Control(id);
+        }
+
+        HRESULT Set(uint32_t id, LONG value)
+        {
+            std::lock_guard lock(_lock);
+            if (!Ensure()) return VFW_E_NOT_CONNECTED;
+            return _shared.RequestControl(id, value) ? S_OK : E_FAIL;
+        }
+
+    private:
+        bool Ensure()
+        {
+            if (_shared.IsOpen()) return true;
+            uint64_t now = GetTickCount64();
+            if (_lastOpen != 0 && now - _lastOpen < 500) return false;
+            _lastOpen = now;
+            return _shared.Open(vc::LocalMapping);
+        }
+
+        std::mutex _lock;
+        vc::SharedFrame _shared;
+        uint64_t _lastOpen = 0;
+    };
+
+    HRESULT ControlRange(int id, long* minimum, long* maximum, long* step, long* standard, long* caps, long manual)
+    {
+        if (id < 0) return E_PROP_ID_UNSUPPORTED;
+        if (!minimum || !maximum || !step || !standard || !caps) return E_POINTER;
+        const auto& range = vc::ControlRanges[id];
+        *minimum = range.minimum;
+        *maximum = range.maximum;
+        *step = range.step;
+        *standard = range.standard;
+        *caps = manual;
+        return S_OK;
+    }
+
+    class ProcAmp final : public IAMVideoProcAmp
+    {
+    public:
+        ProcAmp(IUnknown& owner, ControlChannel& channel) : _owner(owner), _channel(channel) {}
+
+        STDMETHODIMP QueryInterface(REFIID riid, void** result) override
+        {
+            if (!result) return E_POINTER;
+            if (riid == IID_IAMVideoProcAmp)
+            {
+                *result = static_cast<IAMVideoProcAmp*>(this);
+                AddRef();
+                return S_OK;
+            }
+            return _owner.QueryInterface(riid, result);
+        }
+
+        STDMETHODIMP_(ULONG) AddRef() override { return _owner.AddRef(); }
+        STDMETHODIMP_(ULONG) Release() override { return _owner.Release(); }
+
+        STDMETHODIMP GetRange(long property, long* minimum, long* maximum, long* step, long* standard, long* caps) override
+        {
+            return ControlRange(Map(property), minimum, maximum, step, standard, caps, VideoProcAmp_Flags_Manual);
+        }
+
+        STDMETHODIMP Set(long property, long value, long) override
+        {
+            int id = Map(property);
+            return id < 0 ? E_PROP_ID_UNSUPPORTED : _channel.Set(static_cast<uint32_t>(id), value);
+        }
+
+        STDMETHODIMP Get(long property, long* value, long* flags) override
+        {
+            int id = Map(property);
+            if (id < 0) return E_PROP_ID_UNSUPPORTED;
+            if (!value || !flags) return E_POINTER;
+            *value = _channel.Get(static_cast<uint32_t>(id));
+            *flags = VideoProcAmp_Flags_Manual;
+            return S_OK;
+        }
+
+    private:
+        static int Map(long property)
+        {
+            switch (property)
+            {
+            case VideoProcAmp_Brightness: return vc::ControlBrightness;
+            case VideoProcAmp_Contrast: return vc::ControlContrast;
+            case VideoProcAmp_WhiteBalance: return vc::ControlWhiteBalance;
+            default: return -1;
+            }
+        }
+
+        IUnknown& _owner;
+        ControlChannel& _channel;
+    };
+
+    class CameraControl final : public IAMCameraControl
+    {
+    public:
+        CameraControl(IUnknown& owner, ControlChannel& channel) : _owner(owner), _channel(channel) {}
+
+        STDMETHODIMP QueryInterface(REFIID riid, void** result) override
+        {
+            if (!result) return E_POINTER;
+            if (riid == IID_IAMCameraControl)
+            {
+                *result = static_cast<IAMCameraControl*>(this);
+                AddRef();
+                return S_OK;
+            }
+            return _owner.QueryInterface(riid, result);
+        }
+
+        STDMETHODIMP_(ULONG) AddRef() override { return _owner.AddRef(); }
+        STDMETHODIMP_(ULONG) Release() override { return _owner.Release(); }
+
+        STDMETHODIMP GetRange(long property, long* minimum, long* maximum, long* step, long* standard, long* caps) override
+        {
+            return ControlRange(Map(property), minimum, maximum, step, standard, caps, CameraControl_Flags_Manual);
+        }
+
+        STDMETHODIMP Set(long property, long value, long) override
+        {
+            int id = Map(property);
+            return id < 0 ? E_PROP_ID_UNSUPPORTED : _channel.Set(static_cast<uint32_t>(id), value);
+        }
+
+        STDMETHODIMP Get(long property, long* value, long* flags) override
+        {
+            int id = Map(property);
+            if (id < 0) return E_PROP_ID_UNSUPPORTED;
+            if (!value || !flags) return E_POINTER;
+            *value = _channel.Get(static_cast<uint32_t>(id));
+            *flags = CameraControl_Flags_Manual;
+            return S_OK;
+        }
+
+    private:
+        static int Map(long property)
+        {
+            switch (property)
+            {
+            case CameraControl_Zoom: return vc::ControlZoom;
+            case CameraControl_Pan: return vc::ControlPan;
+            case CameraControl_Tilt: return vc::ControlTilt;
+            default: return -1;
+            }
+        }
+
+        IUnknown& _owner;
+        ControlChannel& _channel;
+    };
+
     class Filter final : public IBaseFilter, public IAMFilterMiscFlags
     {
     public:
-        Filter() : _pin(*this, _lock) { vc::AddObject(); }
+        Filter()
+            : _pin(*this, _lock),
+              _procAmp(*static_cast<IBaseFilter*>(this), _controls),
+              _cameraControl(*static_cast<IBaseFilter*>(this), _controls)
+        {
+            vc::AddObject();
+        }
 
         ~Filter()
         {
@@ -510,6 +675,10 @@ namespace
                 *result = static_cast<IBaseFilter*>(this);
             else if (riid == IID_IAMFilterMiscFlags)
                 *result = static_cast<IAMFilterMiscFlags*>(this);
+            else if (riid == IID_IAMVideoProcAmp)
+                *result = static_cast<IAMVideoProcAmp*>(&_procAmp);
+            else if (riid == IID_IAMCameraControl)
+                *result = static_cast<IAMCameraControl*>(&_cameraControl);
             else if (riid == IID_IAMStreamConfig || riid == IID_IKsPropertySet)
                 return _pin.QueryInterface(riid, result);
             else
@@ -666,6 +835,9 @@ namespace
         volatile ULONG _refs = 1;
         std::recursive_mutex _lock;
         OutputPin _pin;
+        ControlChannel _controls;
+        ProcAmp _procAmp;
+        CameraControl _cameraControl;
         FILTER_STATE _state = State_Stopped;
         IReferenceClock* _clock = nullptr;
         IFilterGraph* _graph = nullptr;

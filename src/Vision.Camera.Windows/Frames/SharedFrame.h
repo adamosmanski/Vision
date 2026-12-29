@@ -6,6 +6,8 @@
 #include <cwchar>
 #include <iterator>
 
+#include "Frames/Controls.h"
+
 namespace vc
 {
     inline constexpr wchar_t FriendlyName[] = L"Vision Virtual Camera";
@@ -13,7 +15,7 @@ namespace vc
     inline constexpr wchar_t GlobalMapping[] = L"Global\\VisionCamera";
 
     inline constexpr uint32_t Magic = 0x4D435356;
-    inline constexpr uint32_t Version = 2;
+    inline constexpr uint32_t Version = 3;
     inline constexpr uint32_t ReaderNameLength = 64;
     inline constexpr uint32_t MaxWidth = 1920;
     inline constexpr uint32_t MaxHeight = 1080;
@@ -36,6 +38,10 @@ namespace vc
         volatile LONG64 frameTick;
         volatile LONG64 readerTick;
         wchar_t readerName[ReaderNameLength];
+        volatile LONG controls[ControlCount];
+        volatile LONG requested[ControlCount];
+        volatile LONG requestMask;
+        volatile LONG controlsPublished;
     };
 
     static_assert(sizeof(Header) <= HeaderBytes);
@@ -72,7 +78,7 @@ namespace vc
             if (!_mapping) return false;
             bool existed = GetLastError() == ERROR_ALREADY_EXISTS;
             if (!Map()) return false;
-            if (!existed || _header->magic != Magic)
+            if (!existed || _header->magic != Magic || _header->version != Version)
             {
                 _header->width = 0;
                 _header->height = 0;
@@ -81,6 +87,13 @@ namespace vc
                 _header->frameTick = 0;
                 _header->readerTick = 0;
                 _header->readerName[0] = L'\0';
+                for (uint32_t i = 0; i < ControlCount; i++)
+                {
+                    _header->controls[i] = ControlRanges[i].standard;
+                    _header->requested[i] = ControlRanges[i].standard;
+                }
+                _header->requestMask = 0;
+                _header->controlsPublished = 0;
                 _header->version = Version;
                 MemoryBarrier();
                 _header->magic = Magic;
@@ -172,6 +185,40 @@ namespace vc
             copy[ReaderNameLength - 1] = L'\0';
             if (wcsncpy_s(target, length, copy, _TRUNCATE) == EINVAL) return 0;
             return wcslen(target);
+        }
+
+        void PublishControls(const LONG* values, uint32_t count)
+        {
+            if (!_header || !values) return;
+            for (uint32_t i = 0; i < count && i < ControlCount; i++)
+                InterlockedExchange(&_header->controls[i], ClampControl(i, values[i]));
+            InterlockedExchange(&_header->controlsPublished, 1);
+        }
+
+        LONG Control(uint32_t id) const
+        {
+            if (id >= ControlCount) return 0;
+            if (!_header || !_header->controlsPublished) return ControlRanges[id].standard;
+            return ClampControl(id, _header->controls[id]);
+        }
+
+        bool RequestControl(uint32_t id, LONG value)
+        {
+            if (!_header || id >= ControlCount) return false;
+            value = ClampControl(id, value);
+            InterlockedExchange(&_header->requested[id], value);
+            InterlockedExchange(&_header->controls[id], value);
+            InterlockedOr(&_header->requestMask, static_cast<LONG>(1u << id));
+            return true;
+        }
+
+        uint32_t TakeRequests(LONG* values, uint32_t count)
+        {
+            if (!_header || !values) return 0;
+            uint32_t mask = static_cast<uint32_t>(InterlockedExchange(&_header->requestMask, 0));
+            for (uint32_t i = 0; i < count && i < ControlCount; i++)
+                if (mask & (1u << i)) values[i] = ClampControl(i, _header->requested[i]);
+            return mask;
         }
 
         bool HasReader() const

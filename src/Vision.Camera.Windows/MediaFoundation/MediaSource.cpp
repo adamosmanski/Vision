@@ -57,6 +57,118 @@ namespace
         return S_OK;
     }
 
+    HRESULT Describe(void* data, ULONG length, ULONG* returned, ULONG membersFlags, ULONG memberSize, ULONG memberFlags,
+        const void* member)
+    {
+        const ULONG full = sizeof(KSPROPERTY_DESCRIPTION) + sizeof(KSPROPERTY_MEMBERSHEADER) + memberSize;
+        const ULONG access = KSPROPERTY_TYPE_BASICSUPPORT | KSPROPERTY_TYPE_GET | KSPROPERTY_TYPE_SET | KSPROPERTY_TYPE_DEFAULTVALUES;
+        if (length == 0 || !data)
+        {
+            *returned = full;
+            return HRESULT_FROM_WIN32(ERROR_MORE_DATA);
+        }
+        if (length == sizeof(ULONG))
+        {
+            *static_cast<ULONG*>(data) = access;
+            *returned = sizeof(ULONG);
+            return S_OK;
+        }
+        if (length < sizeof(KSPROPERTY_DESCRIPTION)) return HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER);
+
+        auto* description = static_cast<KSPROPERTY_DESCRIPTION*>(data);
+        description->AccessFlags = access;
+        description->DescriptionSize = full;
+        description->PropTypeSet.Set = KSPROPTYPESETID_General;
+        description->PropTypeSet.Id = VT_I4;
+        description->PropTypeSet.Flags = 0;
+        description->MembersListCount = 1;
+        description->Reserved = 0;
+        if (length < full)
+        {
+            *returned = sizeof(KSPROPERTY_DESCRIPTION);
+            return S_OK;
+        }
+
+        auto* header = reinterpret_cast<KSPROPERTY_MEMBERSHEADER*>(description + 1);
+        header->MembersFlags = membersFlags;
+        header->MembersSize = memberSize;
+        header->MembersCount = 1;
+        header->Flags = memberFlags;
+        std::memcpy(header + 1, member, memberSize);
+        *returned = full;
+        return S_OK;
+    }
+
+    HRESULT HandleControl(vc::SharedFrame& shared, uint32_t id, ULONG flags, void* data, ULONG length, ULONG* returned)
+    {
+        ULONG ignored = 0;
+        if (!returned) returned = &ignored;
+        *returned = 0;
+        const auto& range = vc::ControlRanges[id];
+
+        if (flags & KSPROPERTY_TYPE_BASICSUPPORT)
+        {
+            KSPROPERTY_STEPPING_LONG stepping = {};
+            stepping.SteppingDelta = static_cast<ULONG>(range.step);
+            stepping.Bounds.SignedMinimum = range.minimum;
+            stepping.Bounds.SignedMaximum = range.maximum;
+            return Describe(data, length, returned, KSPROPERTY_MEMBER_STEPPEDRANGES, sizeof(stepping), 0, &stepping);
+        }
+
+        if (flags & KSPROPERTY_TYPE_DEFAULTVALUES)
+        {
+            LONG standard = range.standard;
+            return Describe(data, length, returned, KSPROPERTY_MEMBER_VALUES, sizeof(standard), KSPROPERTY_MEMBER_FLAG_DEFAULT, &standard);
+        }
+
+        if (flags & (KSPROPERTY_TYPE_GET | KSPROPERTY_TYPE_SET))
+        {
+            if (length == 0 || !data)
+            {
+                *returned = sizeof(KSPROPERTY_VIDEOPROCAMP_S);
+                return HRESULT_FROM_WIN32(ERROR_MORE_DATA);
+            }
+            if (length < sizeof(KSPROPERTY_VIDEOPROCAMP_S)) return HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER);
+
+            auto* value = static_cast<KSPROPERTY_VIDEOPROCAMP_S*>(data);
+            if (flags & KSPROPERTY_TYPE_SET)
+                return shared.RequestControl(id, value->Value) ? S_OK : HRESULT_FROM_WIN32(ERROR_NOT_READY);
+
+            value->Value = shared.Control(id);
+            value->Flags = KSPROPERTY_VIDEOPROCAMP_FLAGS_MANUAL;
+            value->Capabilities = KSPROPERTY_VIDEOPROCAMP_FLAGS_MANUAL;
+            *returned = sizeof(KSPROPERTY_VIDEOPROCAMP_S);
+            return S_OK;
+        }
+
+        return E_INVALIDARG;
+    }
+
+    int ControlFor(const KSPROPERTY& property)
+    {
+        if (IsEqualGUID(property.Set, PROPSETID_VIDCAP_VIDEOPROCAMP))
+        {
+            switch (property.Id)
+            {
+            case KSPROPERTY_VIDEOPROCAMP_BRIGHTNESS: return vc::ControlBrightness;
+            case KSPROPERTY_VIDEOPROCAMP_CONTRAST: return vc::ControlContrast;
+            case KSPROPERTY_VIDEOPROCAMP_WHITEBALANCE: return vc::ControlWhiteBalance;
+            default: return -1;
+            }
+        }
+        if (IsEqualGUID(property.Set, PROPSETID_VIDCAP_CAMERACONTROL))
+        {
+            switch (property.Id)
+            {
+            case KSPROPERTY_CAMERACONTROL_ZOOM: return vc::ControlZoom;
+            case KSPROPERTY_CAMERACONTROL_PAN: return vc::ControlPan;
+            case KSPROPERTY_CAMERACONTROL_TILT: return vc::ControlTilt;
+            default: return -1;
+            }
+        }
+        return -1;
+    }
+
     bool OpenFrames(vc::SharedFrame& shared)
     {
         PSECURITY_DESCRIPTOR descriptor = nullptr;
@@ -125,6 +237,13 @@ namespace
         }
 
         IMFStreamDescriptor* Descriptor() const { return _descriptor.Get(); }
+
+        HRESULT Control(uint32_t id, ULONG flags, void* data, ULONG length, ULONG* returned)
+        {
+            std::lock_guard lock(_lock);
+            if (!_shared.IsOpen()) OpenFrames(_shared);
+            return HandleControl(_shared, id, flags, data, length, returned);
+        }
 
         void SetAllocator(IMFVideoSampleAllocatorEx* allocator)
         {
@@ -273,10 +392,13 @@ namespace
             return S_OK;
         }
 
-        STDMETHODIMP KsProperty(PKSPROPERTY, ULONG, LPVOID, ULONG, ULONG* returned) override
+        STDMETHODIMP KsProperty(PKSPROPERTY property, ULONG propertyLength, LPVOID data, ULONG dataLength, ULONG* returned) override
         {
             if (returned) *returned = 0;
-            return NotFound();
+            if (!property || propertyLength < sizeof(KSPROPERTY)) return E_INVALIDARG;
+            int id = ControlFor(*property);
+            if (id < 0) return NotFound();
+            return Control(static_cast<uint32_t>(id), property->Flags, data, dataLength, returned);
         }
 
         STDMETHODIMP KsMethod(PKSMETHOD, ULONG, LPVOID, ULONG, ULONG* returned) override
@@ -539,10 +661,15 @@ namespace
             return MF_E_UNSUPPORTED_SERVICE;
         }
 
-        STDMETHODIMP KsProperty(PKSPROPERTY, ULONG, LPVOID, ULONG, ULONG* returned) override
+        STDMETHODIMP KsProperty(PKSPROPERTY property, ULONG propertyLength, LPVOID data, ULONG dataLength, ULONG* returned) override
         {
             if (returned) *returned = 0;
-            return NotFound();
+            if (!property || propertyLength < sizeof(KSPROPERTY)) return E_INVALIDARG;
+            int id = ControlFor(*property);
+            if (id < 0) return NotFound();
+            std::lock_guard lock(_lock);
+            if (!_stream) return MF_E_SHUTDOWN;
+            return _stream->Control(static_cast<uint32_t>(id), property->Flags, data, dataLength, returned);
         }
 
         STDMETHODIMP KsMethod(PKSMETHOD, ULONG, LPVOID, ULONG, ULONG* returned) override

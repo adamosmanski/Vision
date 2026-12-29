@@ -74,6 +74,19 @@ namespace
 
         bool IsConnected() const { return _local.HasReader() || _global.HasReader(); }
 
+        void SetControls(const LONG* values, uint32_t count)
+        {
+            _local.PublishControls(values, count);
+            if (_global.IsOpen()) _global.PublishControls(values, count);
+        }
+
+        uint32_t TakeControlRequests(LONG* values, uint32_t count)
+        {
+            uint32_t mask = _local.TakeRequests(values, count);
+            if (_global.IsOpen()) mask |= _global.TakeRequests(values, count);
+            return mask;
+        }
+
         int ClientName(wchar_t* buffer, int length) const
         {
             if (!buffer || length <= 0) return 0;
@@ -176,6 +189,26 @@ extern "C"
     __declspec(dllexport) bool __cdecl vcIsConnected(void* camera)
     {
         return camera && static_cast<Sender*>(camera)->IsConnected();
+    }
+
+    __declspec(dllexport) void __cdecl vcSetControls(void* camera, const int* values, int count)
+    {
+        if (!camera || !values || count <= 0) return;
+        LONG copy[vc::ControlCount] = {};
+        uint32_t n = static_cast<uint32_t>(count) < vc::ControlCount ? static_cast<uint32_t>(count) : vc::ControlCount;
+        for (uint32_t i = 0; i < n; i++) copy[i] = values[i];
+        static_cast<Sender*>(camera)->SetControls(copy, n);
+    }
+
+    __declspec(dllexport) int __cdecl vcTakeControlRequests(void* camera, int* values, int count)
+    {
+        if (!camera || !values || count <= 0) return 0;
+        LONG copy[vc::ControlCount] = {};
+        uint32_t n = static_cast<uint32_t>(count) < vc::ControlCount ? static_cast<uint32_t>(count) : vc::ControlCount;
+        uint32_t mask = static_cast<Sender*>(camera)->TakeControlRequests(copy, n);
+        for (uint32_t i = 0; i < n; i++)
+            if (mask & (1u << i)) values[i] = copy[i];
+        return static_cast<int>(mask);
     }
 
     __declspec(dllexport) int __cdecl vcGetClientName(void* camera, wchar_t* buffer, int length)

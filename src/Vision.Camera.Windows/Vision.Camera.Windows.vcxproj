@@ -72,6 +72,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Frames\Controls.h" />
     <ClInclude Include="Frames\FrameSource.h" />
     <ClInclude Include="Frames\PixelFormats.h" />
     <ClInclude Include="Frames\ProcessName.h" />

@@ -942,6 +942,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         cropper.PanX = _settings.PanX;
         cropper.PanY = _settings.PanY;
         cropper.TrackPresence = _settings.AutoAway;
+        PublishCameraControls(_virtualCamera);
 
         ApplyLookSettings();
     }
@@ -1077,6 +1078,45 @@ public partial class MainViewModel : ObservableObject, IDisposable
         VirtualCameraStatus = _virtualCameraText();
     }
 
+    private const int CameraControlCount = 6;
+    private const int CameraFramingControls = 0b111000;
+    private static readonly TimeSpan CameraControlPoll = TimeSpan.FromMilliseconds(100);
+    private long _lastCameraControlPoll;
+
+    private void PollCameraControls(IVirtualCamera camera)
+    {
+        long now = Environment.TickCount64;
+        if (now - Interlocked.Read(ref _lastCameraControlPoll) < CameraControlPoll.TotalMilliseconds) return;
+        Interlocked.Exchange(ref _lastCameraControlPoll, now);
+
+        Span<int> requested = stackalloc int[CameraControlCount];
+        int mask = camera.TakeControlRequests(requested);
+        if (mask != 0)
+        {
+            int[] values = requested.ToArray();
+            _platform.Post(() => ApplyCameraControls(mask, values));
+            return;
+        }
+        PublishCameraControls(camera);
+    }
+
+    private void PublishCameraControls(IVirtualCamera? camera)
+    {
+        camera?.SetControls([_settings.Brightness, _settings.Contrast, _settings.WhiteBalance, _settings.Zoom, _settings.PanX, _settings.PanY]);
+    }
+
+    private void ApplyCameraControls(int mask, int[] values)
+    {
+        if ((mask & CameraFramingControls) != 0 && AutoFrame)
+            AutoFrame = false;
+        if ((mask & 1) != 0) Brightness = values[0];
+        if ((mask & 2) != 0) Contrast = values[1];
+        if ((mask & 4) != 0) WhiteBalance = values[2];
+        if ((mask & 8) != 0) Zoom = values[3];
+        if ((mask & 16) != 0) PanX = values[4];
+        if ((mask & 32) != 0) PanY = values[5];
+    }
+
     private void SendVirtualCamera(byte[] frame)
     {
         var camera = _virtualCamera;
@@ -1085,6 +1125,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         try
         {
             camera.Send(frame);
+            PollCameraControls(camera);
         }
         catch (VirtualCameraException ex)
         {

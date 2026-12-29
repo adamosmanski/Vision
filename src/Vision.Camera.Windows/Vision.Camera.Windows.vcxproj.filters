@@ -12,6 +12,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Frames\Controls.h"><Filter>Frames</Filter></ClInclude>
     <ClInclude Include="Frames\FrameSource.h"><Filter>Frames</Filter></ClInclude>
     <ClInclude Include="Frames\PixelFormats.h"><Filter>Frames</Filter></ClInclude>
     <ClInclude Include="Frames\ProcessName.h"><Filter>Frames</Filter></ClInclude>

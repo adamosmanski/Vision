@@ -60,6 +60,26 @@ public sealed class VisionCamera : IVirtualCamera
         }
     }
 
+    public unsafe void SetControls(ReadOnlySpan<int> values)
+    {
+        lock (_lock)
+        {
+            if (_disposed) return;
+            fixed (int* pointer = values)
+                VisionCameraNative.vcSetControls(_handle, pointer, values.Length);
+        }
+    }
+
+    public unsafe int TakeControlRequests(Span<int> values)
+    {
+        lock (_lock)
+        {
+            if (_disposed) return 0;
+            fixed (int* pointer = values)
+                return VisionCameraNative.vcTakeControlRequests(_handle, pointer, values.Length);
+        }
+    }
+
     public void Dispose()
     {
         lock (_lock)
