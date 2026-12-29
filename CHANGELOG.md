@@ -8,6 +8,7 @@
 - **Same name everywhere** - the camera is called **Vision Virtual Camera** on Windows and Linux (`sudo scripts/linux/setup-v4l2loopback.sh` sets the new name; the old "Vision" still works).
 - **Camera settings in other apps** - brightness, contrast, white balance, zoom and pan set in OBS, Zoom, Windows camera settings and other apps now change the same sliders in Vision, and the other way round.
 - **Notification when an app starts using the camera** - Windows shows a notification such as “Discord started using the camera”, so you notice an app you did not expect. Settings → Privacy.
+- **Recent camera use** - Settings → Privacy lists which apps used the camera and when since Vision started, for example “OBS Studio – 14:02–15:30”.
 - **Who uses the camera** - the status at the top shows which app uses Vision Virtual Camera, for example “Virtual camera in use: OBS Studio” (OBS, Zoom, Discord and other DirectShow apps; for the new Teams and browsers it says only that the camera is in use).
 - **Clear message when Vision is closed** - instead of a black picture, the camera shows “Vision is not running” in your language, so others in the call know what is going on.
 - The installer removes Softcam and registers Vision Virtual Camera.

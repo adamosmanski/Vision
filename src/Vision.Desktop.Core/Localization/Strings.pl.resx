@@ -412,4 +412,9 @@ Szczegóły są w logu: {1}</value></data>
   <data name="Privacy.NotifyUse" xml:space="preserve"><value>Powiadamiaj, gdy aplikacja zaczyna używać kamery</value></data>
   <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} zaczyna używać kamery</value></data>
   <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Aplikacja zaczyna używać kamery</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Ostatnie użycie kamery</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Od uruchomienia Vision żadna aplikacja nie używała kamery.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – od {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Nieznana aplikacja</value></data>
 </root>

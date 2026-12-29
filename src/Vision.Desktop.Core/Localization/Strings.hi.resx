@@ -412,4 +412,9 @@
   <data name="Privacy.NotifyUse" xml:space="preserve"><value>कोई ऐप कैमरा उपयोग करना शुरू करे तो बताएं</value></data>
   <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} ने कैमरा उपयोग करना शुरू किया</value></data>
   <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>किसी ऐप ने कैमरा उपयोग करना शुरू किया</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>हाल का कैमरा उपयोग</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Vision शुरू होने के बाद किसी ऐप ने कैमरा उपयोग नहीं किया.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} से</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>अज्ञात ऐप</value></data>
 </root>

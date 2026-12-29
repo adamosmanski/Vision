@@ -412,4 +412,9 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="Privacy.NotifyUse" xml:space="preserve"><value>Bir uygulama kamerayı kullanmaya başlayınca bildir</value></data>
   <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} kamerayı kullanmaya başladı</value></data>
   <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Bir uygulama kamerayı kullanmaya başladı</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Son kamera kullanımı</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Vision başladığından beri hiçbir uygulama kamerayı kullanmadı.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} itibarıyla</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Bilinmeyen uygulama</value></data>
 </root>

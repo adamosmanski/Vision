@@ -412,4 +412,9 @@ Chi tiết có trong nhật ký: {1}</value></data>
   <data name="Privacy.NotifyUse" xml:space="preserve"><value>Thông báo khi ứng dụng bắt đầu dùng camera</value></data>
   <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} bắt đầu dùng camera</value></data>
   <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Một ứng dụng bắt đầu dùng camera</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Lần dùng camera gần đây</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Chưa có ứng dụng nào dùng camera kể từ khi mở Vision.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – từ {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Ứng dụng không xác định</value></data>
 </root>

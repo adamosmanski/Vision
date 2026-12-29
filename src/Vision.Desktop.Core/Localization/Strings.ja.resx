@@ -412,4 +412,9 @@
   <data name="Privacy.NotifyUse" xml:space="preserve"><value>アプリがカメラの使用を始めたら通知する</value></data>
   <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} がカメラの使用を開始しました</value></data>
   <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>アプリがカメラの使用を開始しました</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>最近のカメラ使用</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Vision の起動以降、カメラを使用したアプリはありません。</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – {1} から</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}～{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>不明なアプリ</value></data>
 </root>

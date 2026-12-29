@@ -412,4 +412,9 @@ Podrobnosti jsou v protokolu: {1}</value></data>
   <data name="Privacy.NotifyUse" xml:space="preserve"><value>Upozornit, když aplikace začne používat kameru</value></data>
   <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} začal používat kameru</value></data>
   <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Aplikace začala používat kameru</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Nedávné použití kamery</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Od spuštění Vision žádná aplikace kameru nepoužila.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – od {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Neznámá aplikace</value></data>
 </root>

@@ -999,6 +999,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private void OnLanguageChanged()
     {
+        RefreshCameraHistory();
         VirtualCameraStatus = _virtualCameraText();
         OnPropertyChanged(nameof(TeleportHint));
         OnPropertyChanged(nameof(GlobalTeleportHotkeyLabel));

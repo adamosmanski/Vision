@@ -412,4 +412,9 @@ Details staan in het logboek: {1}</value></data>
   <data name="Privacy.NotifyUse" xml:space="preserve"><value>Melden als een app de camera gaat gebruiken</value></data>
   <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} gebruikt nu de camera</value></data>
   <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Een app gebruikt nu de camera</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Recent cameragebruik</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Sinds de start van Vision heeft geen app de camera gebruikt.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – sinds {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Onbekende app</value></data>
 </root>

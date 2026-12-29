@@ -941,6 +941,19 @@
                                               IsChecked="{Binding StartWithCurtain}" />
                                     <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                                Text="{loc:T Privacy.StartOnHint}" />
+                                    <StackPanel Visibility="{Binding SupportsCameraUseTracking, Converter={StaticResource BoolToVisibility}}">
+                                        <TextBlock Text="{loc:T Privacy.History}" Style="{StaticResource SectionTitle}" Margin="4,12,0,6" />
+                                        <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
+                                                   Text="{loc:T Privacy.HistoryEmpty}"
+                                                   Visibility="{Binding IsCameraHistoryEmpty, Converter={StaticResource BoolToVisibility}}" />
+                                        <ItemsControl ItemsSource="{Binding CameraHistory}" AutomationProperties.Name="{loc:T Privacy.History}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" Style="{StaticResource PanelText}" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
                                 </StackPanel>
 
                                 <StackPanel Visibility="{Binding IsSettingsHotkeys, Converter={StaticResource BoolToVisibility}}">

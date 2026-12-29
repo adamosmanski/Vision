@@ -412,4 +412,9 @@ Detailnya ada di log: {1}</value></data>
   <data name="Privacy.NotifyUse" xml:space="preserve"><value>Beri tahu saat aplikasi mulai memakai kamera</value></data>
   <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} mulai memakai kamera</value></data>
   <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Sebuah aplikasi mulai memakai kamera</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Pemakaian kamera terbaru</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Belum ada aplikasi yang memakai kamera sejak Vision dimulai.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – sejak {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Aplikasi tidak dikenal</value></data>
 </root>

@@ -412,4 +412,9 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="Privacy.NotifyUse" xml:space="preserve"><value>Anunță-mă când o aplicație începe să folosească camera</value></data>
   <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} a început să folosească camera</value></data>
   <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>O aplicație a început să folosească camera</value></data>
+  <data name="Privacy.History" xml:space="preserve"><value>Utilizarea recentă a camerei</value></data>
+  <data name="Privacy.HistoryEmpty" xml:space="preserve"><value>Nicio aplicație nu a folosit camera de la pornirea Vision.</value></data>
+  <data name="Privacy.HistoryNow" xml:space="preserve"><value>{0} – din {1}</value></data>
+  <data name="Privacy.HistoryRange" xml:space="preserve"><value>{0} – {1}–{2}</value></data>
+  <data name="Privacy.UnknownApp" xml:space="preserve"><value>Aplicație necunoscută</value></data>
 </root>
