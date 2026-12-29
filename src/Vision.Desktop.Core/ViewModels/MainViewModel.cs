@@ -1164,6 +1164,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _virtualCameraClient = client;
         IsVirtualCameraInUse = inUse;
         VirtualCameraStatus = _virtualCameraText();
+        _platform.Post(() => TrackCameraUse(inUse, client));
     }
 
     private async Task SwitchSourceAsync(VideoSourceItem item)

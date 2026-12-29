@@ -409,4 +409,7 @@
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision चल नहीं रहा है</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>अपना कैमरा दिखाने के लिए इस कंप्यूटर पर Vision शुरू करें.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>वर्चुअल कैमरा उपयोग में: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>कोई ऐप कैमरा उपयोग करना शुरू करे तो बताएं</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} ने कैमरा उपयोग करना शुरू किया</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>किसी ऐप ने कैमरा उपयोग करना शुरू किया</value></data>
 </root>

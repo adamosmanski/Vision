@@ -409,4 +409,7 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>A Vision nem fut</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Indítsd el a Visiont ezen a számítógépen a kamera megjelenítéséhez.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>A virtuális kamera használatban: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Értesítés, amikor egy alkalmazás használni kezdi a kamerát</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} használni kezdte a kamerát</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Egy alkalmazás használni kezdte a kamerát</value></data>
 </root>

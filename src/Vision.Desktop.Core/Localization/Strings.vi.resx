@@ -409,4 +409,7 @@ Chi tiết có trong nhật ký: {1}</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision chưa chạy</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Hãy mở Vision trên máy tính này để hiển thị camera.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Camera ảo đang được dùng: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Thông báo khi ứng dụng bắt đầu dùng camera</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} bắt đầu dùng camera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Một ứng dụng bắt đầu dùng camera</value></data>
 </root>

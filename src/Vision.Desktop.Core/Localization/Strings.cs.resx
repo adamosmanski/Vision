@@ -409,4 +409,7 @@ Podrobnosti jsou v protokolu: {1}</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision není spuštěný</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Spusťte Vision na tomto počítači, aby se zobrazil obraz z kamery.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtuální kamera se používá: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Upozornit, když aplikace začne používat kameru</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} začal používat kameru</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Aplikace začala používat kameru</value></data>
 </root>

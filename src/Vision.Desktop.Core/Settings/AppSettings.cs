@@ -59,6 +59,8 @@ public sealed class AppSettings
 
     public bool CurtainOnLock { get; set; } = true;
 
+    public bool NotifyCameraUse { get; set; } = true;
+
     public int SkinSmoothing { get; set; }
 
     public bool LowLight { get; set; }

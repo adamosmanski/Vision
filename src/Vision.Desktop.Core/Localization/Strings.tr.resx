@@ -409,4 +409,7 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision çalışmıyor</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Kameranızı göstermek için bu bilgisayarda Vision'ı başlatın.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Sanal kamera kullanımda: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Bir uygulama kamerayı kullanmaya başlayınca bildir</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} kamerayı kullanmaya başladı</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Bir uygulama kamerayı kullanmaya başladı</value></data>
 </root>

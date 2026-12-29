@@ -409,4 +409,7 @@
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision が起動していません</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>カメラを表示するには、このコンピューターで Vision を起動してください。</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>仮想カメラを使用中: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>アプリがカメラの使用を始めたら通知する</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} がカメラの使用を開始しました</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>アプリがカメラの使用を開始しました</value></data>
 </root>

@@ -409,4 +409,7 @@ Les détails sont dans le journal : {1}</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision n'est pas lancé</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Lancez Vision sur cet ordinateur pour afficher votre caméra.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Caméra virtuelle utilisée par : {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Me prévenir quand une app commence à utiliser la caméra</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} utilise maintenant la caméra</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Une app utilise maintenant la caméra</value></data>
 </root>

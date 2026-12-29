@@ -409,4 +409,7 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision nu rulează</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Pornește Vision pe acest calculator pentru a afișa camera.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Camera virtuală este folosită: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Anunță-mă când o aplicație începe să folosească camera</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} a început să folosească camera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>O aplicație a început să folosească camera</value></data>
 </root>

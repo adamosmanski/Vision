@@ -409,4 +409,7 @@
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision 未執行</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>在這台電腦上啟動 Vision 即可顯示攝影機畫面。</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>虛擬攝影機使用中：{0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>有應用程式開始使用攝影機時通知我</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} 開始使用攝影機</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>有應用程式開始使用攝影機</value></data>
 </root>

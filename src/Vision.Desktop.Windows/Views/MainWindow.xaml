@@ -934,6 +934,9 @@
                                     <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                                Text="{loc:T Privacy.OnLockHint}"
                                                Visibility="{Binding SupportsCurtainOnLock, Converter={StaticResource BoolToVisibility}}" />
+                                    <CheckBox Content="{loc:T Privacy.NotifyUse}" Style="{StaticResource PanelCheckBox}" Margin="4,8,4,0"
+                                              IsChecked="{Binding NotifyCameraUse}"
+                                              Visibility="{Binding SupportsCameraUseTracking, Converter={StaticResource BoolToVisibility}}" />
                                     <CheckBox Content="{loc:T Privacy.StartOn}" Style="{StaticResource PanelCheckBox}" Margin="4,8,4,0"
                                               IsChecked="{Binding StartWithCurtain}" />
                                     <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"

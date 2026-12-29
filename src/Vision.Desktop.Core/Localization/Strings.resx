@@ -409,4 +409,7 @@ Details are in the log: {1}</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision is not running</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Start Vision on this computer to show your camera.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtual camera in use: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Tell me when an app starts using the camera</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} started using the camera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>An app started using the camera</value></data>
 </root>

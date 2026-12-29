@@ -409,4 +409,7 @@ Details stehen im Protokoll: {1}</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision läuft nicht</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Starte Vision auf diesem Computer, um deine Kamera zu zeigen.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Virtuelle Kamera wird verwendet: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Benachrichtigen, wenn eine App die Kamera verwendet</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} verwendet jetzt die Kamera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Eine App verwendet jetzt die Kamera</value></data>
 </root>

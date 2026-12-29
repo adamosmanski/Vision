@@ -409,4 +409,7 @@ Detailnya ada di log: {1}</value></data>
   <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision tidak berjalan</value></data>
   <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Jalankan Vision di komputer ini untuk menampilkan kamera Anda.</value></data>
   <data name="VirtualCam.InUseBy" xml:space="preserve"><value>Kamera virtual sedang dipakai: {0}</value></data>
+  <data name="Privacy.NotifyUse" xml:space="preserve"><value>Beri tahu saat aplikasi mulai memakai kamera</value></data>
+  <data name="VirtualCam.StartedBy" xml:space="preserve"><value>{0} mulai memakai kamera</value></data>
+  <data name="VirtualCam.StartedUnknown" xml:space="preserve"><value>Sebuah aplikasi mulai memakai kamera</value></data>
 </root>
