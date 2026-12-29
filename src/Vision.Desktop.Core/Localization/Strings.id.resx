@@ -406,4 +406,6 @@ Detailnya ada di log: {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Tidak ada yang ditampilkan sampai Anda mematikan tirai sendiri.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Aktifkan tirai saat komputer dikunci</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Saat dibuka, tirai mati lagi jika sebelumnya mati.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision tidak berjalan</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Jalankan Vision di komputer ini untuk menampilkan kamera Anda.</value></data>
 </root>

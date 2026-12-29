@@ -406,4 +406,6 @@
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>在你自己關閉隱私簾之前不會顯示任何畫面。</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>鎖定電腦時開啟隱私簾</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>解除鎖定後，如果隱私簾原本是關閉的，就會自動關閉。</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision 未執行</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>在這台電腦上啟動 Vision 即可顯示攝影機畫面。</value></data>
 </root>

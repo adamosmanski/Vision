@@ -406,4 +406,6 @@
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>직접 커튼을 끌 때까지 아무것도 보이지 않습니다.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>컴퓨터를 잠그면 커튼 켜기</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>잠금을 해제하면 원래 꺼져 있던 커튼이 다시 꺼집니다.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision이 실행 중이 아닙니다</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>카메라를 표시하려면 이 컴퓨터에서 Vision을 실행하세요.</value></data>
 </root>

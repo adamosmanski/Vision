@@ -406,4 +406,6 @@ Los detalles están en el registro: {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>No se muestra nada hasta que desactives la cortina tú mismo.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Activar la cortina al bloquear el equipo</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Al desbloquear, la cortina se desactiva si antes estaba desactivada.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision no se está ejecutando</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Inicia Vision en este equipo para mostrar tu cámara.</value></data>
 </root>

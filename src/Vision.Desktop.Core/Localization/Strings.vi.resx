@@ -406,4 +406,6 @@ Chi tiết có trong nhật ký: {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Không hiển thị gì cho đến khi bạn tự tắt rèm.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Bật rèm khi khóa máy tính</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Khi mở khóa, rèm tự tắt nếu trước đó đang tắt.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision chưa chạy</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Hãy mở Vision trên máy tính này để hiển thị camera.</value></data>
 </root>

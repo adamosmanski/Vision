@@ -95,6 +95,9 @@ Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 Type: files; Name: "{app}\softcam.dll"
 Type: files; Name: "{app}\licenses\softcam-LICENSE.txt"
 
+[UninstallDelete]
+Type: filesandordirs; Name: "{commonappdata}\Vision\VisionCamera"
+
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon

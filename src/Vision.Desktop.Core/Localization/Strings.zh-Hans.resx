@@ -406,4 +406,6 @@
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>在你自己关闭隐私帘之前不会显示任何画面。</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>锁定电脑时开启隐私帘</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>解锁后，如果隐私帘原本是关闭的，就会自动关闭。</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision 未运行</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>在这台电脑上启动 Vision 即可显示摄像头画面。</value></data>
 </root>

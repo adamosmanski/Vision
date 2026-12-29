@@ -19,6 +19,9 @@ namespace vc
     inline constexpr size_t HeaderBytes = 256;
     inline constexpr size_t MappingBytes = HeaderBytes + MaxFrameBytes;
     inline constexpr uint64_t StaleMs = 1500;
+    inline constexpr wchar_t PlaceholderPath[] = L"%ProgramData%\\Vision\\VisionCamera\\placeholder.bgr";
+    inline constexpr uint32_t PlaceholderMagic = 0x48504356;
+    inline constexpr uint64_t PlaceholderCheckMs = 5000;
 
     struct Header
     {

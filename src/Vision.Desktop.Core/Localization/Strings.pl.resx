@@ -406,4 +406,6 @@ Szczegóły są w logu: {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nic nie jest pokazywane, dopóki sam nie wyłączysz kurtyny.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Włączaj kurtynę po zablokowaniu komputera</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Po odblokowaniu kurtyna sama się wyłącza, jeśli wcześniej była wyłączona.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision nie jest uruchomiony</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Uruchom Vision na tym komputerze, aby pokazać obraz z kamery.</value></data>
 </root>

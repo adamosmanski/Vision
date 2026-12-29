@@ -406,4 +406,6 @@ Podrobnosti sú v protokole: {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nič sa nezobrazí, kým clonu sám nevypneš.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Zapnúť clonu pri zamknutí počítača</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Po odomknutí sa clona vypne, ak bola predtým vypnutá.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision nie je spustený</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Spusti Vision na tomto počítači, aby sa zobrazil obraz z kamery.</value></data>
 </root>

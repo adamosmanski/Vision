@@ -406,4 +406,6 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Perdeyi kendiniz kapatana kadar hiçbir şey gösterilmez.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Bilgisayar kilitlenince perdeyi aç</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Kilidi açınca perde önceden kapalıysa yeniden kapanır.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision çalışmıyor</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Kameranızı göstermek için bu bilgisayarda Vision'ı başlatın.</value></data>
 </root>

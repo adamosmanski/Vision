@@ -406,4 +406,6 @@ Details stehen im Protokoll: {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nichts wird gezeigt, bis du den Vorhang selbst ausschaltest.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Vorhang einschalten, wenn der Computer gesperrt wird</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Beim Entsperren schaltet sich der Vorhang wieder aus, wenn er vorher aus war.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision läuft nicht</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Starte Vision auf diesem Computer, um deine Kamera zu zeigen.</value></data>
 </root>

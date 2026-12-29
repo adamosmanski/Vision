@@ -6,6 +6,7 @@
 
 - **Our own virtual camera** - Softcam is replaced by **Vision Virtual Camera**, made for Vision. It is a DirectShow camera for OBS, Zoom, Discord and other apps, as before, and on Windows 11 also a Media Foundation camera, so it now works in the new Teams, the Windows Camera app and other apps that did not see Softcam. It offers 720p and 1080p at 30 and 60 fps in every app.
 - **Same name everywhere** - the camera is called **Vision Virtual Camera** on Windows and Linux (`sudo scripts/linux/setup-v4l2loopback.sh` sets the new name; the old "Vision" still works).
+- **Clear message when Vision is closed** - instead of a black picture, the camera shows “Vision is not running” in your language, so others in the call know what is going on.
 - The installer removes Softcam and registers Vision Virtual Camera.
 
 ### Privacy

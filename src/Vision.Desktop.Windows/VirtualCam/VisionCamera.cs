@@ -19,6 +19,9 @@ public sealed class VisionCamera : IVirtualCamera
 
         string kind = VisionCameraNative.vcGetKind(_handle) == 1 ? "Media Foundation and DirectShow" : "DirectShow";
         AppLog.Info($"Vision Virtual Camera started ({kind}, {OutputFormat.Width}x{OutputFormat.Height}@{OutputFormat.FrameRate})");
+
+        CameraPlaceholder.Update();
+        Loc.LanguageChanged += CameraPlaceholder.Update;
     }
 
     public void Send(byte[] frame)
@@ -47,6 +50,7 @@ public sealed class VisionCamera : IVirtualCamera
         {
             if (_disposed) return;
             _disposed = true;
+            Loc.LanguageChanged -= CameraPlaceholder.Update;
             VisionCameraNative.vcDeleteCamera(_handle);
         }
     }

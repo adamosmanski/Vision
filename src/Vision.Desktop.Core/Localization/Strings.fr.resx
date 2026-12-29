@@ -406,4 +406,6 @@ Les détails sont dans le journal : {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Rien n'est montré tant que vous ne désactivez pas le rideau vous-même.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Activer le rideau quand l'ordinateur est verrouillé</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Au déverrouillage, le rideau se désactive s'il l'était avant.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision n'est pas lancé</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Lancez Vision sur cet ordinateur pour afficher votre caméra.</value></data>
 </root>

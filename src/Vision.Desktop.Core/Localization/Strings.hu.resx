@@ -406,4 +406,6 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Semmi sem látszik, amíg magad ki nem kapcsolod a függönyt.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Függöny bekapcsolása a számítógép zárolásakor</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>Feloldáskor a függöny kikapcsol, ha előtte ki volt kapcsolva.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>A Vision nem fut</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Indítsd el a Visiont ezen a számítógépen a kamera megjelenítéséhez.</value></data>
 </root>

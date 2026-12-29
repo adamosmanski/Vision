@@ -406,4 +406,6 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nu se afișează nimic până nu dezactivezi tu cortina.</value></data>
   <data name="Privacy.OnLock" xml:space="preserve"><value>Activează cortina când calculatorul este blocat</value></data>
   <data name="Privacy.OnLockHint" xml:space="preserve"><value>La deblocare, cortina se dezactivează dacă înainte era dezactivată.</value></data>
+  <data name="Camera.PlaceholderTitle" xml:space="preserve"><value>Vision nu rulează</value></data>
+  <data name="Camera.PlaceholderHint" xml:space="preserve"><value>Pornește Vision pe acest calculator pentru a afișa camera.</value></data>
 </root>
