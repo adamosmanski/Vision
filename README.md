@@ -168,6 +168,41 @@ To appear over your game or scene without your room:
 
 With Spout2 the edges are smooth (no colored fringe in the hair) and teleport effects such as smoke or lightning stay visible around you.
 
+## Vision Virtual Camera (Windows)
+
+Since 5.0 Vision has its own virtual camera, **Vision Virtual Camera** (`VisionCamera.dll`, source in `src/Vision.Camera.Windows`, C++). It replaces Softcam and is registered by the installer.
+
+- **Two cameras in one library**:
+  - a **DirectShow filter**, seen by OBS, Zoom, Discord and other DirectShow apps on Windows 10 and 11;
+  - on Windows 11 also a **Media Foundation virtual camera**, seen by the new Teams, the Camera app and browsers. It appears while Vision is running and disappears when Vision closes. Windows adds “(Windows Virtual Camera)” to its name and this cannot be turned off.
+- **Formats**: 1280x720 and 1920x1080 at 30 and 60 fps (NV12 and RGB32 for Media Foundation, RGB24 for DirectShow). When an app picks a size other than the one set in Vision, the picture is scaled.
+- **When Vision is closed** the camera shows “Vision is not running” in your language instead of a black picture.
+- **Who uses it**: Vision shows which app uses the camera, can notify you when an app starts using it, and lists recent use (Settings → Privacy).
+- **Camera settings**: brightness, contrast, white balance, zoom and pan set in OBS (*Configure Video*), Zoom or Windows camera settings change the same sliders in Vision, and the other way round.
+
+How it works:
+
+```
+Vision ──► shared memory Local\VisionCamera  ──► DirectShow filter (inside OBS, Zoom, Discord...)
+       └─► shared memory Global\VisionCamera ──► Media Foundation source (inside the Windows Camera Frame Server) ──► Teams, Camera, browsers
+```
+
+- Vision writes every frame (BGR24) to shared memory. The Media Foundation source runs inside the Windows Camera Frame Server service, so it creates the `Global\` memory itself and Vision opens it.
+- The apps send camera settings back through the same memory, and the DirectShow filter writes the name of the app it runs in.
+- The names of Media Foundation apps come from the Windows sensor activity monitor (`MFCreateSensorActivityMonitor`).
+- The “Vision is not running” card is drawn by Vision and saved to `C:\ProgramData\Vision\VisionCamera\placeholder.bgr` (about 2.7 MB, written only when it changes), because the camera service cannot read your user folder.
+
+Source layout:
+
+```
+src/Vision.Camera.Windows/
+  Frames/            shared by both cameras: shared memory, frame scaling, pixel formats, camera settings, app names
+  MediaFoundation/   the Windows 11 camera (media source, stream, camera settings over KS properties)
+  DirectShow/        the DirectShow filter (pin, formats, IAMStreamConfig, IAMVideoProcAmp, IAMCameraControl)
+  Module.*           COM class factory and registration (regsvr32)
+  Sender.cpp         API used by Vision: vcCreateCamera, vcSendFrame, vcIsConnected, vcGetClients, vcSetControls...
+```
+
 ## Stream Deck and the local API
 
 Vision can be controlled by Stream Deck, Touch Portal, AutoHotkey, scripts or any tool that sends HTTP requests on the same computer.
@@ -378,6 +413,10 @@ sudo firewall-cmd --list-ports
 - Close the application (for example, also exit Discord from the system tray) and launch it again - the camera list is loaded at startup.
 - 32-bit applications cannot detect the 64-bit virtual camera.
 
+**An app shows a black picture or “Vision is not running”**
+- “Vision is not running” means Vision is closed - start it.
+- A black picture right after updating Vision: fully quit the app (Discord also from the tray) and open it again, so it loads the new camera.
+
 ### macOS
 
 **Virtual camera pill says "Virtual camera missing"**
@@ -435,7 +474,7 @@ sudo firewall-cmd --list-ports
 
 Want to help? Branches, pull requests and translations are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Requirements (Windows): Visual Studio 2026 with the **.NET desktop development** and **.NET Multi-platform App UI development (MAUI)** workloads, along with the Android SDK. The .NET SDK version is specified in `global.json`.
+Requirements (Windows): Visual Studio 2026 with the **.NET desktop development**, **Desktop development with C++** and **.NET Multi-platform App UI development (MAUI)** workloads, along with the Android SDK. The .NET SDK version is specified in `global.json`.
 
 ```bash
 git clone https://github.com/adamosmanski/Vision.git
@@ -446,13 +485,27 @@ dotnet test
 
 On Linux use `Vision.Avalonia.slnx` as shown in [Linux build and run](#linux-build-and-run), and on macOS as shown in [macOS build and run](#macos-build-and-run).
 
-The Windows virtual camera is `src/Vision.Camera.Windows` (C++, needs the *Desktop development with C++* workload). Visual Studio builds it together with the app; from the command line build it first with `msbuild src/Vision.Camera.Windows/Vision.Camera.Windows.vcxproj /p:Configuration=Debug /p:Platform=x64`. Register it once (run as administrator; again after moving the build folder):
+#### Building Vision Virtual Camera (VisionCamera.dll)
 
-```bash
-regsvr32 src\Vision.Desktop.Windows\bin\Debug\net10.0-windows10.0.19041.0\VisionCamera.dll
-```
+The camera (see [Vision Virtual Camera](#vision-virtual-camera-windows)) is a C++ project, `src/Vision.Camera.Windows/Vision.Camera.Windows.vcxproj`, and needs the **Desktop development with C++** workload in Visual Studio (MSVC and the Windows SDK). The project uses the build tools of the Visual Studio you open it in.
 
-It is a DirectShow filter for apps such as OBS, Zoom and Discord, and on Windows 11 also a Media Foundation virtual camera (new Teams, Camera app, browsers) that appears while Vision is running.
+1. **Build:** Visual Studio builds it together with the app and copies `VisionCamera.dll` next to `Vision.exe`. `dotnet build` cannot build C++, so from the command line build the camera first:
+   ```bash
+   msbuild src/Vision.Camera.Windows/Vision.Camera.Windows.vcxproj /p:Configuration=Debug /p:Platform=x64
+   dotnet build src/Vision.Desktop.Windows
+   ```
+2. **Register** once (as administrator), and again after moving the build folder:
+   ```bash
+   regsvr32 src\Vision.Desktop.Windows\bin\Debug\net10.0-windows10.0.19041.0\VisionCamera.dll
+   ```
+   `regsvr32 /u` removes it again.
+3. **After every change in the C++ code** the old library is still loaded in the apps that had the camera open and in the Windows Camera Frame Server:
+   - fully quit those apps (Discord also from the tray);
+   - run `net stop FrameServer` as administrator, or restart the computer.
+
+   The build replaces `VisionCamera.dll` even while it is in use: it renames the old one to `VisionCamera.dll.<number>.old` and deletes those files later. If `vision.log` says `VisionCamera.dll is older than Vision`, the app still runs an old copy.
+
+GitHub Actions builds the camera with `msbuild` before `dotnet build` and `dotnet publish`, and the installer registers it with `regsvr32`.
 
 ### Building a release
 
