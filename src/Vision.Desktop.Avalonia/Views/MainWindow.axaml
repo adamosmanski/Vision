@@ -853,6 +853,10 @@
                                                       AutomationProperties.Name="{loc:T Break.AutoAway}" IsVisible="{Binding AutoAway}" />
                                             <TextBlock Text="{loc:T Break.AutoAwayHint}" Classes="panelText"
                                                        Foreground="{DynamicResource MutedTextBrush}" />
+                                            <CheckBox Classes="panel" Content="{loc:T Privacy.StartOn}" Margin="4,8,4,0"
+                                                      IsChecked="{Binding StartWithCurtain, Mode=TwoWay}" />
+                                            <TextBlock Text="{loc:T Privacy.StartOnHint}" Classes="panelText"
+                                                       Foreground="{DynamicResource MutedTextBrush}" />
                                         </StackPanel>
 
                                         <StackPanel IsVisible="{Binding IsSettingsHotkeys}">

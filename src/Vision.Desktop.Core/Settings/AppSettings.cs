@@ -55,6 +55,8 @@ public sealed class AppSettings
 
     public int AutoAwaySeconds { get; set; } = 10;
 
+    public bool StartWithCurtain { get; set; }
+
     public int SkinSmoothing { get; set; }
 
     public bool LowLight { get; set; }

@@ -402,4 +402,6 @@
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>옮기기와 도움말</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>내보내기, 가져오기, 시작 가이드</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>배경을 준비하는 중...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>커튼을 켠 상태로 시작</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>직접 커튼을 끌 때까지 아무것도 보이지 않습니다.</value></data>
 </root>

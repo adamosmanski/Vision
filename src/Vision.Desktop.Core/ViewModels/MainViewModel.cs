@@ -478,6 +478,18 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     public bool IsCardMode => PrivacyModeIndex == (int)PrivacyMode.Card;
 
+    public bool StartWithCurtain
+    {
+        get => _settings.StartWithCurtain;
+        set
+        {
+            if (_settings.StartWithCurtain == value) return;
+            _settings.StartWithCurtain = value;
+            _settings.Save();
+            OnPropertyChanged();
+        }
+    }
+
     public bool ShowBreakMessage => IsCardMode || AutoAway;
 
     public bool SupportsSpout => _platform.SupportsSpout;
@@ -713,6 +725,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
             _settings.LastSource = null;
         }
 
+        if (_settings.StartWithCurtain)
+            IsPrivacyOn = true;
         ShowSetupOnFirstRun();
         CheckUpdated();
         StartVirtualCamera();

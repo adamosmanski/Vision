@@ -8,6 +8,10 @@
 - **Same name everywhere** - the camera is called **Vision Virtual Camera** on Windows and Linux (`sudo scripts/linux/setup-v4l2loopback.sh` sets the new name; the old "Vision" still works).
 - The installer removes Softcam and registers Vision Virtual Camera.
 
+### Privacy
+
+- **Start with the curtain on** - Settings → Privacy: Vision starts with the privacy curtain on, so nothing is shown until you turn it off yourself.
+
 ### Faster backgrounds
 
 - **No more freezing when you pick a background** - the window and the preview keep running while the background is being prepared. Panel Background shows “Preparing the background...” in the meantime.

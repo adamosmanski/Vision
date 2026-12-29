@@ -402,4 +402,6 @@ Details staan in het logboek: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Overzetten en hulp</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Exporteren, importeren en introductiegids</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Achtergrond voorbereiden...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Starten met het gordijn aan</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Er wordt niets getoond tot je het gordijn zelf uitzet.</value></data>
 </root>

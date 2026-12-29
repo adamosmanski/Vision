@@ -402,4 +402,6 @@ Detailnya ada di log: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Pindah dan bantuan</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Ekspor, impor, dan panduan memulai</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Menyiapkan latar belakang...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Mulai dengan tirai aktif</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Tidak ada yang ditampilkan sampai Anda mematikan tirai sendiri.</value></data>
 </root>

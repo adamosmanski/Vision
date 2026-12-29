@@ -928,6 +928,10 @@
                                               Visibility="{Binding AutoAway, Converter={StaticResource BoolToVisibility}}" />
                                     <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                                Text="{loc:T Break.AutoAwayHint}" />
+                                    <CheckBox Content="{loc:T Privacy.StartOn}" Style="{StaticResource PanelCheckBox}" Margin="4,8,4,0"
+                                              IsChecked="{Binding StartWithCurtain}" />
+                                    <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
+                                               Text="{loc:T Privacy.StartOnHint}" />
                                 </StackPanel>
 
                                 <StackPanel Visibility="{Binding IsSettingsHotkeys, Converter={StaticResource BoolToVisibility}}">

@@ -402,4 +402,6 @@ Szczegóły są w logu: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Przenoszenie i pomoc</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Eksport, import i przewodnik pierwszych kroków</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Przygotowuję tło...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Uruchamiaj z włączoną kurtyną</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nic nie jest pokazywane, dopóki sam nie wyłączysz kurtyny.</value></data>
 </root>

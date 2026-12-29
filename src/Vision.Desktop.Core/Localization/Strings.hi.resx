@@ -402,4 +402,6 @@
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>स्थानांतरण और मदद</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>निर्यात, आयात और शुरुआती गाइड</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>बैकग्राउंड तैयार हो रहा है...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>पर्दा चालू रखकर शुरू करें</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>जब तक आप खुद पर्दा बंद नहीं करते, कुछ नहीं दिखाया जाता.</value></data>
 </root>

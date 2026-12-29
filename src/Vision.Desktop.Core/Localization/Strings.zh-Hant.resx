@@ -402,4 +402,6 @@
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>移轉和說明</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>匯出、匯入和入門精靈</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>正在準備背景...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>啟動時開啟隱私簾</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>在你自己關閉隱私簾之前不會顯示任何畫面。</value></data>
 </root>

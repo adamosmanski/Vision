@@ -402,4 +402,6 @@ Podrobnosti sú v protokole: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Prenos a pomoc</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, import a sprievodca začiatkom</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Pripravujem pozadie...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Spúšťať so zapnutou clonou</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nič sa nezobrazí, kým clonu sám nevypneš.</value></data>
 </root>

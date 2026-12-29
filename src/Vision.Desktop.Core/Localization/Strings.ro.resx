@@ -402,4 +402,6 @@ Detaliile sunt în jurnal: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Transfer și ajutor</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, import și ghidul de început</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Se pregătește fundalul...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Pornește cu cortina activată</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nu se afișează nimic până nu dezactivezi tu cortina.</value></data>
 </root>

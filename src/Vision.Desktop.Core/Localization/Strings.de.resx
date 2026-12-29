@@ -402,4 +402,6 @@ Details stehen im Protokoll: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Übertragen und Hilfe</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, Import und Einführung</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Hintergrund wird vorbereitet...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Mit eingeschaltetem Vorhang starten</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nichts wird gezeigt, bis du den Vorhang selbst ausschaltest.</value></data>
 </root>

@@ -402,4 +402,6 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Taşıma ve yardım</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Dışa aktarma, içe aktarma ve başlangıç rehberi</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Arka plan hazırlanıyor...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Perde açık olarak başlat</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>Perdeyi kendiniz kapatana kadar hiçbir şey gösterilmez.</value></data>
 </root>

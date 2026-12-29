@@ -402,4 +402,6 @@
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>迁移和帮助</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>导出、导入和入门向导</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>正在准备背景...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>启动时开启隐私帘</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>在你自己关闭隐私帘之前不会显示任何画面。</value></data>
 </root>

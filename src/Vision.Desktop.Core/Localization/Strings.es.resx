@@ -402,4 +402,6 @@ Los detalles están en el registro: {1}</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Traslado y ayuda</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Exportar, importar y guía de inicio</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Preparando el fondo...</value></data>
+  <data name="Privacy.StartOn" xml:space="preserve"><value>Iniciar con la cortina activada</value></data>
+  <data name="Privacy.StartOnHint" xml:space="preserve"><value>No se muestra nada hasta que desactives la cortina tú mismo.</value></data>
 </root>
