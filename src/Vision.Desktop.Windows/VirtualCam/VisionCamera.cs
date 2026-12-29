@@ -10,6 +10,8 @@ public sealed class VisionCamera : IVirtualCamera
     private readonly nint _handle;
     private readonly Lock _lock = new();
     private bool _disposed;
+    private bool _hasControls = true;
+    private bool _hasClientName = true;
 
     public VisionCamera()
     {
@@ -52,9 +54,19 @@ public sealed class VisionCamera : IVirtualCamera
             lock (_lock)
             {
                 if (_disposed) return null;
+                if (!_hasClientName) return null;
                 int length;
-                fixed (char* pointer = buffer)
-                    length = VisionCameraNative.vcGetClientName(_handle, pointer, buffer.Length);
+                try
+                {
+                    fixed (char* pointer = buffer)
+                        length = VisionCameraNative.vcGetClientName(_handle, pointer, buffer.Length);
+                }
+                catch (EntryPointNotFoundException)
+                {
+                    _hasClientName = false;
+                    ReportOldLibrary();
+                    return null;
+                }
                 return length > 0 ? new string(buffer[..Math.Min(length, buffer.Length)]) : null;
             }
         }
@@ -64,9 +76,17 @@ public sealed class VisionCamera : IVirtualCamera
     {
         lock (_lock)
         {
-            if (_disposed) return;
-            fixed (int* pointer = values)
-                VisionCameraNative.vcSetControls(_handle, pointer, values.Length);
+            if (_disposed || !_hasControls) return;
+            try
+            {
+                fixed (int* pointer = values)
+                    VisionCameraNative.vcSetControls(_handle, pointer, values.Length);
+            }
+            catch (EntryPointNotFoundException)
+            {
+                _hasControls = false;
+                ReportOldLibrary();
+            }
         }
     }
 
@@ -74,11 +94,23 @@ public sealed class VisionCamera : IVirtualCamera
     {
         lock (_lock)
         {
-            if (_disposed) return 0;
-            fixed (int* pointer = values)
-                return VisionCameraNative.vcTakeControlRequests(_handle, pointer, values.Length);
+            if (_disposed || !_hasControls) return 0;
+            try
+            {
+                fixed (int* pointer = values)
+                    return VisionCameraNative.vcTakeControlRequests(_handle, pointer, values.Length);
+            }
+            catch (EntryPointNotFoundException)
+            {
+                _hasControls = false;
+                ReportOldLibrary();
+                return 0;
+            }
         }
     }
+
+    private static void ReportOldLibrary() =>
+        AppLog.Warn("VisionCamera.dll is older than Vision. Stop the Windows Camera Frame Server (net stop FrameServer), rebuild and register the camera again.");
 
     public void Dispose()
     {
