@@ -29,6 +29,15 @@ public sealed class BackgroundMatter : IDisposable
 
     public double LastMs { get; private set; }
 
+    public void WarmUp()
+    {
+        var blank = new byte[Width * Height * 3];
+        Process(blank);
+        Process(blank);
+        (_r1, _r2, _r3, _r4) = (EmptyState("r1i"), EmptyState("r2i"), EmptyState("r3i"), EmptyState("r4i"));
+        LastMs = 0;
+    }
+
     public byte[] Process(byte[] bgr)
     {
         var started = Stopwatch.GetTimestamp();

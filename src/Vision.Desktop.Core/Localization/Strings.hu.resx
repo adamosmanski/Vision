@@ -401,4 +401,5 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 kimenet és helyi API</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Áthelyezés és súgó</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Exportálás, importálás és első lépések</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Háttér előkészítése...</value></data>
 </root>

@@ -401,4 +401,5 @@
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 出力とローカル API</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>移行とヘルプ</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>エクスポート、インポート、はじめにガイド</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>背景を準備しています...</value></data>
 </root>

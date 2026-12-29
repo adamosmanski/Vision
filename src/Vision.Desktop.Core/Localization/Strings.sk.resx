@@ -401,4 +401,5 @@ Podrobnosti sú v protokole: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Výstup Spout2 a lokálne API</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Prenos a pomoc</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, import a sprievodca začiatkom</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Pripravujem pozadie...</value></data>
 </root>

@@ -401,4 +401,5 @@ Details are in the log: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 output and the local API</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Move and help</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Export, import and the getting started guide</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Preparing the background...</value></data>
 </root>

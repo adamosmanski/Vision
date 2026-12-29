@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -10,6 +11,7 @@ using Vision.Desktop.Core.Services;
 using Vision.Desktop.Core.Settings;
 using Vision.Desktop.Core.Video;
 using Vision.Desktop.Core.Localization;
+using Vision.Protocol.Diagnostics;
 
 namespace Vision.Desktop.Core.ViewModels;
 
@@ -27,10 +29,12 @@ public sealed partial class BackgroundsViewModel(
 {
     private const string BlurKey = "blur";
     private const string ColorKey = "color";
+    private static readonly TimeSpan PreloadDelay = TimeSpan.FromSeconds(5);
 
     private readonly SemaphoreSlim _applyLock = new(1, 1);
     private BackgroundCompositor? _compositor;
     private bool _suppressApply;
+    private int _request;
 
     public event Action<string>? StatusChanged;
 
@@ -47,11 +51,17 @@ public sealed partial class BackgroundsViewModel(
             OnPropertyChanged(nameof(IsColorSelected));
             OnPropertyChanged(nameof(IsMaskSelected));
             if (!_suppressApply)
-                _ = ApplyAsync(value ?? BackgroundItem.None);
+                _ = ApplyAsync(value ?? BackgroundItem.None, Interlocked.Increment(ref _request));
         }
     }
 
     public bool IsActive => _compositor is not null && SelectedItem is { IsImage: true } or { IsColor: true };
+
+    public bool IsPreparing
+    {
+        get;
+        private set => SetProperty(ref field, value);
+    }
 
     public bool IsBlurSelected => SelectedItem is { IsBlur: true };
 
@@ -71,7 +81,7 @@ public sealed partial class BackgroundsViewModel(
             settings.KeyColor = value.Color.Id;
             settings.Save();
             if (_compositor is not null && IsColorSelected)
-                _compositor.ReplaceBackground(new SolidColorBackground(value.Color))?.Dispose();
+                DisposeLater(_compositor.ReplaceBackground(new SolidColorBackground(value.Color)));
             OnPropertyChanged();
         }
     }
@@ -134,7 +144,30 @@ public sealed partial class BackgroundsViewModel(
         if (last is { IsNone: false })
             SelectedItem = last;
         else
+        {
             SelectWithoutApplying(BackgroundItem.None);
+            if (settings.UsedBackgrounds)
+                _ = PreloadAsync();
+        }
+    }
+
+    private async Task PreloadAsync()
+    {
+        await Task.Delay(PreloadDelay);
+        await _applyLock.WaitAsync();
+        try
+        {
+            if (_compositor is null)
+                _compositor = await CreateCompositorAsync();
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("Background model preload failed", ex);
+        }
+        finally
+        {
+            _applyLock.Release();
+        }
     }
 
     public void ApplyFromSettings()
@@ -158,7 +191,7 @@ public sealed partial class BackgroundsViewModel(
         if (!ReferenceEquals(target, SelectedItem))
             SelectedItem = target;
         else if (!target.IsNone)
-            _ = ApplyAsync(target);
+            _ = ApplyAsync(target, Interlocked.Increment(ref _request));
     }
 
     public void Reset()
@@ -187,15 +220,24 @@ public sealed partial class BackgroundsViewModel(
         }
     }
 
-    private async Task ApplyAsync(BackgroundItem item)
+    private async Task ApplyAsync(BackgroundItem item, int request)
     {
         await _applyLock.WaitAsync();
+        if (request != Volatile.Read(ref _request))
+        {
+            _applyLock.Release();
+            return;
+        }
+
+        bool needsPreparing = !item.IsNone && (_compositor is null || !item.IsBlur && !item.IsColor);
+        if (needsPreparing)
+            IsPreparing = true;
         try
         {
             if (item.IsNone)
             {
                 pipeline.SetBackgroundCompositor(null);
-                _compositor?.ReplaceBackground(null)?.Dispose();
+                DisposeLater(_compositor?.ReplaceBackground(null));
                 Save(null);
                 StatusChanged?.Invoke(Loc.T("Backgrounds.Off"));
                 return;
@@ -206,7 +248,7 @@ public sealed partial class BackgroundsViewModel(
             if (item.IsBlur)
             {
                 _compositor!.ProduceAlpha = false;
-                _compositor.ReplaceBackground(null)?.Dispose();
+                DisposeLater(_compositor.ReplaceBackground(null));
                 _compositor.BlurStrength = settings.BlurStrength;
                 pipeline.Teleport.Reset();
                 pipeline.SetBackgroundCompositor(_compositor);
@@ -220,21 +262,30 @@ public sealed partial class BackgroundsViewModel(
                 var color = KeyColor.Find(settings.KeyColor);
                 _compositor!.BlurStrength = 0;
                 _compositor.ProduceAlpha = true;
-                _compositor.ReplaceBackground(new SolidColorBackground(color))?.Dispose();
+                DisposeLater(_compositor.ReplaceBackground(new SolidColorBackground(color)));
                 pipeline.SetBackgroundCompositor(_compositor);
                 Save(ColorKey);
                 StatusChanged?.Invoke(Loc.T("Backgrounds.ColorActive", color.Name, _compositor.Provider));
                 return;
             }
 
+            var started = Stopwatch.GetTimestamp();
             IBackgroundSource source = await Task.Run<IBackgroundSource>(() => item.IsVideo
                 ? new VideoBackground(item.FilePath!)
                 : new StaticBackground(item.FilePath!));
+            AppLog.Info($"Background image loaded in {Stopwatch.GetElapsedTime(started).TotalMilliseconds:0} ms");
+
+            if (request != Volatile.Read(ref _request))
+            {
+                source.Dispose();
+                return;
+            }
 
             _compositor!.BlurStrength = 0;
             _compositor.ProduceAlpha = false;
-            _compositor.ReplaceBackground(source)?.Dispose();
+            var previous = _compositor.ReplaceBackground(source);
             pipeline.SetBackgroundCompositor(_compositor);
+            DisposeLater(previous);
 
             Save(item.FilePath);
             StatusChanged?.Invoke(Loc.T("Backgrounds.Active", item.Name, _compositor!.Provider));
@@ -247,6 +298,8 @@ public sealed partial class BackgroundsViewModel(
         }
         finally
         {
+            if (needsPreparing)
+                IsPreparing = false;
             OnPropertyChanged(nameof(IsActive));
             _applyLock.Release();
         }
@@ -258,8 +311,15 @@ public sealed partial class BackgroundsViewModel(
         try
         {
             pipeline.SetBackgroundCompositor(null);
-            _compositor?.Dispose();
-            _compositor = null;
+            if (_compositor is { } old)
+            {
+                _compositor = null;
+                await Task.Run(() =>
+                {
+                    pipeline.WaitForCurrentFrame();
+                    old.Dispose();
+                });
+            }
         }
         finally
         {
@@ -268,7 +328,13 @@ public sealed partial class BackgroundsViewModel(
 
         OnPropertyChanged(nameof(IsActive));
         if (SelectedItem is { IsNone: false } item)
-            await ApplyAsync(item);
+            await ApplyAsync(item, Interlocked.Increment(ref _request));
+    }
+
+    private static void DisposeLater(IBackgroundSource? source)
+    {
+        if (source is not null)
+            _ = Task.Run(source.Dispose);
     }
 
     private void SelectWithoutApplying(BackgroundItem item)
@@ -287,6 +353,7 @@ public sealed partial class BackgroundsViewModel(
     public void Dispose()
     {
         pipeline.SetBackgroundCompositor(null);
+        pipeline.WaitForCurrentFrame();
         _compositor?.Dispose();
         _applyLock.Dispose();
     }
@@ -296,8 +363,37 @@ public sealed partial class BackgroundsViewModel(
         if (_compositor is not null) return;
 
         StatusChanged?.Invoke(Loc.T("Backgrounds.LoadingModel"));
-        var matter = await Task.Run(() => new BackgroundMatter(AppPaths.MattingModel, settings.UseGpu));
-        _compositor = new BackgroundCompositor(matter) { EdgeSmoothing = settings.EdgeSmoothing, MaskFill = settings.MaskFill };
+        _compositor = await CreateCompositorAsync();
         StatusChanged?.Invoke(Loc.T("Backgrounds.ModelReady", _compositor.Provider));
+    }
+
+    private async Task<BackgroundCompositor> CreateCompositorAsync()
+    {
+        var matter = await Task.Run(() =>
+        {
+            var started = Stopwatch.GetTimestamp();
+            var created = new BackgroundMatter(AppPaths.MattingModel, settings.UseGpu);
+            var loaded = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+            try
+            {
+                created.WarmUp();
+            }
+            catch
+            {
+                created.Dispose();
+                throw;
+            }
+            var warmed = Stopwatch.GetElapsedTime(started).TotalMilliseconds - loaded;
+            AppLog.Info($"Background model ({created.Provider}) loaded in {loaded:0} ms, first frames in {warmed:0} ms");
+            return created;
+        });
+
+        if (!settings.UsedBackgrounds)
+        {
+            settings.UsedBackgrounds = true;
+            settings.Save();
+        }
+
+        return new BackgroundCompositor(matter) { EdgeSmoothing = settings.EdgeSmoothing, MaskFill = settings.MaskFill };
     }
 }

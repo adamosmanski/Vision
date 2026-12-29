@@ -401,4 +401,5 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 çıkışı ve yerel API</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Taşıma ve yardım</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Dışa aktarma, içe aktarma ve başlangıç rehberi</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Arka plan hazırlanıyor...</value></data>
 </root>

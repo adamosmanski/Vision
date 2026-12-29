@@ -401,4 +401,5 @@
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Spout2 출력과 로컬 API</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>옮기기와 도움말</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>내보내기, 가져오기, 시작 가이드</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>배경을 준비하는 중...</value></data>
 </root>

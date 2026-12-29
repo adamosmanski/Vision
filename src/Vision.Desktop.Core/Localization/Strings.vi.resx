@@ -401,4 +401,5 @@ Chi tiết có trong nhật ký: {1}</value></data>
   <data name="SettingsPage.IntegrationsHint" xml:space="preserve"><value>Đầu ra Spout2 và API cục bộ</value></data>
   <data name="SettingsPage.Transfer" xml:space="preserve"><value>Chuyển máy và trợ giúp</value></data>
   <data name="SettingsPage.TransferHint" xml:space="preserve"><value>Xuất, nhập và hướng dẫn bắt đầu</value></data>
+  <data name="Backgrounds.Preparing" xml:space="preserve"><value>Đang chuẩn bị nền...</value></data>
 </root>

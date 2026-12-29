@@ -14,8 +14,8 @@
 
     <ApplicationTitle>Vision</ApplicationTitle>
     <ApplicationId>com.adamosmanski.vision</ApplicationId>
-    <ApplicationDisplayVersion>4.2.0</ApplicationDisplayVersion>
-    <ApplicationVersion>8</ApplicationVersion>
+    <ApplicationDisplayVersion>4.3.0</ApplicationDisplayVersion>
+    <ApplicationVersion>9</ApplicationVersion>
   </PropertyGroup>
 
   <ItemGroup>

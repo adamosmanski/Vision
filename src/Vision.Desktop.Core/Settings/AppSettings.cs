@@ -15,6 +15,8 @@ public sealed class AppSettings
 
     public string? LastBackground { get; set; }
 
+    public bool UsedBackgrounds { get; set; }
+
     public string? TeleportStyle { get; set; }
 
     public string? TeleportColor { get; set; }
