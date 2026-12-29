@@ -63,8 +63,21 @@
 
 <Target Name="CopyVisionCamera" AfterTargets="Build">
   <Error Condition="!Exists('$(VisionCameraDll)')" Text="VisionCamera.dll is missing. Build src\Vision.Camera.Windows\Vision.Camera.Windows.vcxproj (x64, $(Configuration)) in Visual Studio or with msbuild first." />
+  <PropertyGroup>
+    <VisionCameraTarget>$(OutDir)VisionCamera.dll</VisionCameraTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <OldVisionCamera Include="$(OutDir)VisionCamera.dll.*.old" />
+  </ItemGroup>
+  <Delete Files="@(OldVisionCamera)" ContinueOnError="true" />
   <Copy SourceFiles="$(VisionCameraDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Retries="0" ContinueOnError="true" />
-  <Warning Condition="'$(MSBuildLastTaskResult)' == 'false'" Text="VisionCamera.dll was NOT updated: the Windows Camera Frame Server is using the old copy. Close apps that use the camera, run 'net stop FrameServer' as administrator and build again." />
+  <PropertyGroup>
+    <VisionCameraStale Condition="Exists('$(VisionCameraTarget)') And $([System.IO.File]::GetLastWriteTimeUtc('$(VisionCameraTarget)').Ticks) &lt; $([System.IO.File]::GetLastWriteTimeUtc('$(VisionCameraDll)').Ticks)">true</VisionCameraStale>
+  </PropertyGroup>
+  <Move Condition="'$(VisionCameraStale)' == 'true'" SourceFiles="$(VisionCameraTarget)" DestinationFiles="$(VisionCameraTarget).$([System.DateTime]::UtcNow.Ticks).old" ContinueOnError="true" />
+  <Copy Condition="'$(VisionCameraStale)' == 'true'" SourceFiles="$(VisionCameraDll)" DestinationFolder="$(OutDir)" Retries="0" ContinueOnError="true" />
+  <Message Importance="high" Condition="'$(VisionCameraStale)' == 'true'" Text="VisionCamera.dll updated. The Windows Camera Frame Server still uses the old copy until it restarts: close apps that use the camera and run 'net stop FrameServer' as administrator (or restart the computer)." />
+  <Warning Condition="Exists('$(VisionCameraTarget)') And $([System.IO.File]::GetLastWriteTimeUtc('$(VisionCameraTarget)').Ticks) &lt; $([System.IO.File]::GetLastWriteTimeUtc('$(VisionCameraDll)').Ticks)" Text="VisionCamera.dll could not be updated in $(OutDir)." />
 </Target>
 
 <Target Name="PublishVisionCamera" AfterTargets="Publish">
