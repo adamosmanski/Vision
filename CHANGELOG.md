@@ -10,6 +10,7 @@
 
 ### Privacy
 
+- **Curtain when you lock the computer** - on Windows the privacy curtain turns on when you lock the computer (Win+L) and turns off again when you unlock, if it was off before. On by default, Settings → Privacy.
 - **Start with the curtain on** - Settings → Privacy: Vision starts with the privacy curtain on, so nothing is shown until you turn it off yourself.
 
 ### Faster backgrounds

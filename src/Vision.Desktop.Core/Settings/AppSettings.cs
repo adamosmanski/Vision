@@ -57,6 +57,8 @@ public sealed class AppSettings
 
     public bool StartWithCurtain { get; set; }
 
+    public bool CurtainOnLock { get; set; } = true;
+
     public int SkinSmoothing { get; set; }
 
     public bool LowLight { get; set; }

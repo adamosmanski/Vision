@@ -67,6 +67,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _pairing = new PairingService(_settings, platform.Secrets);
         _receiver = new FrameReceiver(platform.FramePorts, _pairing.Identity, _pairing);
         platform.ThemeChanged += () => _platform.Post(() => OnPropertyChanged(nameof(IsDarkTheme)));
+        platform.SessionLockChanged += locked => _platform.Post(() => OnSessionLockChanged(locked));
         _usb = new AdbBridge(() => _receiver.Port);
         Phone = new PhoneViewModel(_pairing, () => _receiver.Port, _settings, _usb);
         _usb.Changed += () => _platform.Post(Phone.RefreshUsb);
@@ -477,6 +478,37 @@ public partial class MainViewModel : ObservableObject, IDisposable
     }
 
     public bool IsCardMode => PrivacyModeIndex == (int)PrivacyMode.Card;
+
+    private bool _curtainFromLock;
+
+    public bool SupportsCurtainOnLock => _platform.SupportsSessionLock;
+
+    public bool CurtainOnLock
+    {
+        get => _settings.CurtainOnLock;
+        set
+        {
+            if (_settings.CurtainOnLock == value) return;
+            _settings.CurtainOnLock = value;
+            _settings.Save();
+            OnPropertyChanged();
+        }
+    }
+
+    private void OnSessionLockChanged(bool locked)
+    {
+        if (locked)
+        {
+            if (!_settings.CurtainOnLock || IsPrivacyOn) return;
+            _curtainFromLock = true;
+            IsPrivacyOn = true;
+        }
+        else if (_curtainFromLock)
+        {
+            _curtainFromLock = false;
+            IsPrivacyOn = false;
+        }
+    }
 
     public bool StartWithCurtain
     {

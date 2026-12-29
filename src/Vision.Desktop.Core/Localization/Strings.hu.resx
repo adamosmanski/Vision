@@ -404,4 +404,6 @@ A részletek a naplóban vannak: {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Háttér előkészítése...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Indítás bekapcsolt függönnyel</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Semmi sem látszik, amíg magad ki nem kapcsolod a függönyt.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Függöny bekapcsolása a számítógép zárolásakor</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Feloldáskor a függöny kikapcsol, ha előtte ki volt kapcsolva.</value></data>
 </root>

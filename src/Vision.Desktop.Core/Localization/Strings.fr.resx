@@ -404,4 +404,6 @@ Les détails sont dans le journal : {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Préparation de l'arrière-plan...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Démarrer avec le rideau activé</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Rien n'est montré tant que vous ne désactivez pas le rideau vous-même.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Activer le rideau quand l'ordinateur est verrouillé</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Au déverrouillage, le rideau se désactive s'il l'était avant.</value></data>
 </root>

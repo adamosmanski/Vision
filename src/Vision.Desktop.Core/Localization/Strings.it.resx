@@ -404,4 +404,6 @@ I dettagli sono nel log: {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Preparazione dello sfondo...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Avvia con la tenda attiva</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Non viene mostrato nulla finché non disattivi tu la tenda.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Attiva la tenda quando il computer è bloccato</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Allo sblocco la tenda si disattiva, se prima era disattivata.</value></data>
 </root>

@@ -404,4 +404,6 @@
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>बैकग्राउंड तैयार हो रहा है...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>पर्दा चालू रखकर शुरू करें</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>जब तक आप खुद पर्दा बंद नहीं करते, कुछ नहीं दिखाया जाता.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>कंप्यूटर लॉक होने पर पर्दा चालू करें</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>अनलॉक करने पर, अगर पर्दा पहले बंद था तो वह फिर से बंद हो जाता है.</value></data>
 </root>

@@ -404,4 +404,6 @@ Szczegóły są w logu: {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Przygotowuję tło...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Uruchamiaj z włączoną kurtyną</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nic nie jest pokazywane, dopóki sam nie wyłączysz kurtyny.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Włączaj kurtynę po zablokowaniu komputera</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Po odblokowaniu kurtyna sama się wyłącza, jeśli wcześniej była wyłączona.</value></data>
 </root>

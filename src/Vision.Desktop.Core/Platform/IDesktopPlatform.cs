@@ -45,6 +45,14 @@ public interface IDesktopPlatform
 
     event Action? ThemeChanged;
 
+    bool SupportsSessionLock => false;
+
+    event Action<bool>? SessionLockChanged
+    {
+        add { }
+        remove { }
+    }
+
     void SetStartupEnabled(bool enabled);
 
     byte[] RenderCard(string title, string? subtitle, int width, int height);

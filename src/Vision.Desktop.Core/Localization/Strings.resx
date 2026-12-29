@@ -404,4 +404,6 @@ Details are in the log: {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Preparing the background...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Start with the privacy curtain on</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nothing is shown until you turn the curtain off yourself.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Turn the curtain on when the computer is locked</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>When you unlock, the curtain turns off again if it was off before.</value></data>
 </root>

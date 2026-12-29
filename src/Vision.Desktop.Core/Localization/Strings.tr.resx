@@ -404,4 +404,6 @@ Ayrıntılar günlükte: {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Arka plan hazırlanıyor...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Perde açık olarak başlat</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Perdeyi kendiniz kapatana kadar hiçbir şey gösterilmez.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Bilgisayar kilitlenince perdeyi aç</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Kilidi açınca perde önceden kapalıysa yeniden kapanır.</value></data>
 </root>

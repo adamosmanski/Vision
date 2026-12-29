@@ -404,4 +404,6 @@ Os detalhes estão no log: {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Preparando o fundo...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Iniciar com a cortina ativada</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nada é mostrado até você desativar a cortina.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Ativar a cortina ao bloquear o computador</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Ao desbloquear, a cortina é desativada se antes estava desativada.</value></data>
 </root>

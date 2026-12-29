@@ -404,4 +404,6 @@ Chi tiết có trong nhật ký: {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Đang chuẩn bị nền...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Khởi động với rèm bật</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Không hiển thị gì cho đến khi bạn tự tắt rèm.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Bật rèm khi khóa máy tính</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Khi mở khóa, rèm tự tắt nếu trước đó đang tắt.</value></data>
 </root>

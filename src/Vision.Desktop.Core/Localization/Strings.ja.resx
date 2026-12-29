@@ -404,4 +404,6 @@
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>背景を準備しています...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>カーテンをオンにして起動</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>自分でカーテンをオフにするまで何も表示されません。</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>PC のロック時にカーテンをオン</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>ロック解除時、元々オフだった場合はカーテンが自動でオフになります。</value></data>
 </root>

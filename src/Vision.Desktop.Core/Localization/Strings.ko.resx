@@ -404,4 +404,6 @@
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>배경을 준비하는 중...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>커튼을 켠 상태로 시작</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>직접 커튼을 끌 때까지 아무것도 보이지 않습니다.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>컴퓨터를 잠그면 커튼 켜기</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>잠금을 해제하면 원래 꺼져 있던 커튼이 다시 꺼집니다.</value></data>
 </root>

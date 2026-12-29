@@ -404,4 +404,6 @@ Podrobnosti sú v protokole: {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Pripravujem pozadie...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Spúšťať so zapnutou clonou</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nič sa nezobrazí, kým clonu sám nevypneš.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Zapnúť clonu pri zamknutí počítača</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Po odomknutí sa clona vypne, ak bola predtým vypnutá.</value></data>
 </root>

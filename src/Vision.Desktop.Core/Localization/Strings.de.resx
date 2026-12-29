@@ -404,4 +404,6 @@ Details stehen im Protokoll: {1}</value></data>
   <data name="Backgrounds.Preparing" xml:space="preserve"><value>Hintergrund wird vorbereitet...</value></data>
   <data name="Privacy.StartOn" xml:space="preserve"><value>Mit eingeschaltetem Vorhang starten</value></data>
   <data name="Privacy.StartOnHint" xml:space="preserve"><value>Nichts wird gezeigt, bis du den Vorhang selbst ausschaltest.</value></data>
+  <data name="Privacy.OnLock" xml:space="preserve"><value>Vorhang einschalten, wenn der Computer gesperrt wird</value></data>
+  <data name="Privacy.OnLockHint" xml:space="preserve"><value>Beim Entsperren schaltet sich der Vorhang wieder aus, wenn er vorher aus war.</value></data>
 </root>
