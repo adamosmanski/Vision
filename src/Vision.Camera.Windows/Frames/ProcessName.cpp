@@ -47,7 +47,24 @@ namespace vc
         DWORD length = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()));
         if (length == 0 || length >= path.size()) return {};
         path.resize(length);
+        return ProcessNameFromPath(path);
+    }
 
+    std::wstring ProcessName(DWORD processId)
+    {
+        HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, processId);
+        if (!process) return {};
+        std::wstring path(1024, L'\0');
+        DWORD length = static_cast<DWORD>(path.size());
+        BOOL ok = QueryFullProcessImageNameW(process, 0, path.data(), &length);
+        CloseHandle(process);
+        if (!ok || length == 0) return {};
+        path.resize(length);
+        return ProcessNameFromPath(path);
+    }
+
+    std::wstring ProcessNameFromPath(const std::wstring& path)
+    {
         std::wstring description = Description(path);
         if (!description.empty()) return description;
 

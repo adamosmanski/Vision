@@ -34,6 +34,10 @@ internal static partial class VisionCameraNative
 
     [LibraryImport(Library)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    internal static unsafe partial int vcGetClients(nint camera, char* buffer, int length);
+
+    [LibraryImport(Library)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     internal static unsafe partial void vcSetControls(nint camera, int* values, int count);
 
     [LibraryImport(Library)]

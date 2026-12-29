@@ -1,4 +1,5 @@
 #include "Module.h"
+#include "Frames/ProcessName.h"
 #include "Frames/SharedFrame.h"
 
 #include <mfapi.h>
@@ -8,14 +9,75 @@
 #include <ksmedia.h>
 
 #include <atomic>
+#include <functional>
+#include <algorithm>
 #include <chrono>
 #include <condition_variable>
 #include <mutex>
 #include <new>
+#include <string>
 #include <thread>
+#include <vector>
+
+#include <wrl.h>
 
 namespace
 {
+    using Microsoft::WRL::ClassicCom;
+    using Microsoft::WRL::ComPtr;
+    using Microsoft::WRL::Make;
+    using Microsoft::WRL::RuntimeClass;
+    using Microsoft::WRL::RuntimeClassFlags;
+
+    using CreateActivityMonitor = HRESULT(WINAPI*)(IMFSensorActivitiesReportCallback*, IMFSensorActivityMonitor**);
+
+    class ActivityCallback final : public RuntimeClass<RuntimeClassFlags<ClassicCom>, IMFSensorActivitiesReportCallback>
+    {
+    public:
+        explicit ActivityCallback(std::function<void(std::vector<std::wstring>)> report) : _report(std::move(report)) {}
+
+        STDMETHODIMP OnActivitiesReport(IMFSensorActivitiesReport* report) override
+        {
+            std::vector<std::wstring> names;
+            ULONG devices = 0;
+            if (report && SUCCEEDED(report->GetCount(&devices)))
+            {
+                const DWORD own = GetCurrentProcessId();
+                const size_t prefix = wcslen(vc::FriendlyName);
+                for (ULONG i = 0; i < devices; i++)
+                {
+                    ComPtr<IMFSensorActivityReport> device;
+                    if (FAILED(report->GetActivityReport(i, &device))) continue;
+
+                    wchar_t name[256] = {};
+                    ULONG written = 0;
+                    if (FAILED(device->GetFriendlyName(name, 256, &written)) || _wcsnicmp(name, vc::FriendlyName, prefix) != 0)
+                        continue;
+
+                    ULONG processes = 0;
+                    if (FAILED(device->GetProcessCount(&processes))) continue;
+                    for (ULONG j = 0; j < processes; j++)
+                    {
+                        ComPtr<IMFSensorProcessActivity> activity;
+                        if (FAILED(device->GetProcessActivity(j, &activity))) continue;
+                        BOOL streaming = FALSE;
+                        ULONG processId = 0;
+                        if (FAILED(activity->GetStreamingState(&streaming)) || !streaming) continue;
+                        if (FAILED(activity->GetProcessId(&processId)) || processId == own) continue;
+                        std::wstring process = vc::ProcessName(processId);
+                        if (!process.empty() && std::find(names.begin(), names.end(), process) == names.end())
+                            names.push_back(process);
+                    }
+                }
+            }
+            _report(std::move(names));
+            return S_OK;
+        }
+
+    private:
+        std::function<void(std::vector<std::wstring>)> _report;
+    };
+
     using CreateVirtualCamera = HRESULT(WINAPI*)(MFVirtualCameraType, MFVirtualCameraLifetime, MFVirtualCameraAccess,
         LPCWSTR, LPCWSTR, const GUID*, ULONG, IMFVirtualCamera**);
 
@@ -87,6 +149,29 @@ namespace
             return mask;
         }
 
+        int Clients(wchar_t* buffer, int length)
+        {
+            if (!buffer || length <= 0) return 0;
+            std::vector<std::wstring> names;
+            wchar_t own[vc::ReaderNameLength] = {};
+            if (_local.ReaderName(own, vc::ReaderNameLength) > 0) names.push_back(own);
+            {
+                std::lock_guard lock(_clientsLock);
+                for (const auto& name : _mediaClients)
+                    if (std::find(names.begin(), names.end(), name) == names.end())
+                        names.push_back(name);
+            }
+
+            std::wstring joined;
+            for (const auto& name : names)
+            {
+                if (!joined.empty()) joined += L'\n';
+                joined += name;
+            }
+            if (wcsncpy_s(buffer, static_cast<size_t>(length), joined.c_str(), _TRUNCATE) == EINVAL) return 0;
+            return static_cast<int>(wcslen(buffer));
+        }
+
         int ClientName(wchar_t* buffer, int length) const
         {
             if (!buffer || length <= 0) return 0;
@@ -119,6 +204,22 @@ namespace
                 }
             }
 
+            IMFSensorActivityMonitor* monitor = nullptr;
+            if (camera && library)
+            {
+                auto createMonitor = reinterpret_cast<CreateActivityMonitor>(GetProcAddress(library, "MFCreateSensorActivityMonitor"));
+                auto callback = Make<ActivityCallback>([this](std::vector<std::wstring> names)
+                {
+                    std::lock_guard lock(_clientsLock);
+                    _mediaClients = std::move(names);
+                });
+                if (createMonitor && callback && SUCCEEDED(createMonitor(callback.Get(), &monitor)) && FAILED(monitor->Start()))
+                {
+                    monitor->Release();
+                    monitor = nullptr;
+                }
+            }
+
             {
                 std::lock_guard lock(_stateLock);
                 if (camera) _kind = Kind::MediaFoundation;
@@ -129,6 +230,12 @@ namespace
             {
                 std::unique_lock lock(_stateLock);
                 _changed.wait(lock, [this] { return _stopping; });
+            }
+
+            if (monitor)
+            {
+                monitor->Stop();
+                monitor->Release();
             }
 
             if (camera)
@@ -155,6 +262,8 @@ namespace
         bool _ready = false;
         bool _stopping = false;
         std::atomic<Kind> _kind = Kind::None;
+        std::mutex _clientsLock;
+        std::vector<std::wstring> _mediaClients;
     };
 }
 
@@ -209,6 +318,11 @@ extern "C"
         for (uint32_t i = 0; i < n; i++)
             if (mask & (1u << i)) values[i] = copy[i];
         return static_cast<int>(mask);
+    }
+
+    __declspec(dllexport) int __cdecl vcGetClients(void* camera, wchar_t* buffer, int length)
+    {
+        return camera ? static_cast<Sender*>(camera)->Clients(buffer, length) : 0;
     }
 
     __declspec(dllexport) int __cdecl vcGetClientName(void* camera, wchar_t* buffer, int length)

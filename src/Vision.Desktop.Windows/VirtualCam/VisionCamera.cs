@@ -12,6 +12,7 @@ public sealed class VisionCamera : IVirtualCamera
     private bool _disposed;
     private bool _hasControls = true;
     private bool _hasClientName = true;
+    private bool _hasClients = true;
 
     public VisionCamera()
     {
@@ -46,16 +47,30 @@ public sealed class VisionCamera : IVirtualCamera
         }
     }
 
-    public IReadOnlyList<string> Clients
+    public unsafe IReadOnlyList<string> Clients
     {
         get
         {
-            var clients = new List<string>();
-            if (ClientName is { } own) clients.Add(own);
-            foreach (string name in CameraUsers.Active())
-                if (!clients.Contains(name, StringComparer.OrdinalIgnoreCase))
-                    clients.Add(name);
-            return clients;
+            Span<char> buffer = stackalloc char[512];
+            lock (_lock)
+            {
+                if (_disposed) return [];
+                if (!_hasClients) return ClientName is { } own ? [own] : [];
+                int length;
+                try
+                {
+                    fixed (char* pointer = buffer)
+                        length = VisionCameraNative.vcGetClients(_handle, pointer, buffer.Length);
+                }
+                catch (EntryPointNotFoundException)
+                {
+                    _hasClients = false;
+                    ReportOldLibrary();
+                    return [];
+                }
+                if (length <= 0) return [];
+                return new string(buffer[..Math.Min(length, buffer.Length)]).Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            }
         }
     }
 
