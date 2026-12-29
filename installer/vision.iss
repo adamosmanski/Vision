@@ -1,5 +1,5 @@
 ﻿#ifndef AppVersion
-  #define AppVersion "3.1.0"
+  #define AppVersion "5.0.0"
 #endif
 
 #define AppName "Vision"
@@ -139,6 +139,7 @@ begin
   Adb := ExpandConstant('{app}\adb\adb.exe');
   if FileExists(Adb) then
     Exec(Adb, 'kill-server', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec(ExpandConstant('{sys}\net.exe'), 'stop FrameServer /y', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   OldCamera := ExpandConstant('{app}\softcam.dll');
   if FileExists(OldCamera) then
     Exec(ExpandConstant('{sys}\regsvr32.exe'), '/u /s "' + OldCamera + '"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
